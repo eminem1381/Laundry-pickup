@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Пральня — Кабінет клієнта</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#f7fbff;
+      --bg1:#eef7ff;
+      --card:rgba(255,255,255,.78);
+      --stroke:rgba(15,23,42,.10);
+      --text:#0f172a;
+      --muted:rgba(15,23,42,.62);
+      --brand:#0ea5e9;
+      --brand2:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 18px 60px rgba(2, 8, 23, .08);
+      --shadow2:0 10px 26px rgba(2, 8, 23, .08);
+      --r:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 12% 10%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(900px 500px at 88% 18%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .pattern{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.45;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230ea5e9' stroke-opacity='.10'%3E%3Cpath d='M90 120c0-26 21-47 47-47h70c26 0 47 21 47 47v78c0 26-21 47-47 47h-70c-26 0-47-21-47-47v-78z'/%3E%3Cpath d='M150 118h44c16 0 29 13 29 29v22c0 16-13 29-29 29h-44c-16 0-29-13-29-29v-22c0-16 13-29 29-29z'/%3E%3Cpath d='M320 130c0-30 24-54 54-54s54 24 54 54-24 54-54 54-54-24-54-54z'/%3E%3Cpath d='M330 340h150'/%3E%3Cpath d='M74 350h210'/%3E%3Cpath d='M360 380c0-18 15-33 33-33h58c18 0 33 15 33 33v60c0 18-15 33-33 33h-58c-18 0-33-15-33-33v-60z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:22px 18px 44px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 16px;
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 6px);
+      background:linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.62));
+      box-shadow:var(--shadow2);
+      backdrop-filter: blur(14px);
+      position:sticky;
+      top:12px;
+      z-index:5;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width:240px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      background:conic-gradient(from 210deg, var(--brand), #38bdf8, #34d399, var(--brand));
+      box-shadow:0 10px 22px rgba(14,165,233,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform:rotate(22deg);
+    }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      line-height:1.2;
+      letter-spacing:-0.02em;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .top-actions{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+    }
+    .pill label{font-size:12px; color:var(--muted)}
+    .pill input{
+      border:none;
+      background:transparent;
+      font:inherit;
+      padding:0;
+      outline:none;
+      color:var(--text);
+      min-width:220px;
+    }
+
+    .liveBadge{
+      display:flex; align-items:center; gap:6px;
+      padding:8px 10px;
+      border:1px solid rgba(34,197,94,.25);
+      border-radius:999px;
+      background:rgba(34,197,94,.10);
+      font-size:11px;
+      font-weight:800;
+      color:var(--text);
+    }
+    .liveBadge .dot{
+      width:6px; height:6px;
+      border-radius:50%;
+      background:var(--brand2);
+      animation:pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%, 100%{ opacity:1; transform:scale(1) }
+      50%{ opacity:0.5; transform:scale(0.85) }
+    }
+
+    .btn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.78);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      transition:.18s transform, .18s box-shadow, .18s background;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{
+      border-color:rgba(14,165,233,.25);
+      background:linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.08));
+    }
+    .btn.green{
+      border-color:rgba(34,197,94,.25);
+      background:linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.08));
+    }
+    .btn.warn{
+      border-color:rgba(245,158,11,.25);
+      background:linear-gradient(180deg, rgba(245,158,11,.16), rgba(245,158,11,.06));
+    }
+    .btn.danger{
+      border-color:rgba(239,68,68,.25);
+      background:linear-gradient(180deg, rgba(239,68,68,.16), rgba(239,68,68,.06));
+    }
+    .btn.small{padding:8px 10px; font-weight:600; font-size:12px}
+    .btn.link{background:transparent}
+    .btn.toggled{
+      border-color:rgba(34,197,94,.35) !important;
+      background:linear-gradient(180deg, rgba(34,197,94,.22), rgba(34,197,94,.12)) !important;
+      box-shadow:0 0 0 3px rgba(34,197,94,.14) !important;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 8px);
+      background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+    }
+    .card .hd h2{
+      margin:0;
+      font-size:14px;
+      letter-spacing:-0.02em;
+    }
+    .card .hd .sub{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:500;
+    }
+    .card .bd{padding:14px 16px 16px}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .field{
+      display:flex; flex-direction:column; gap:6px;
+      flex:1;
+      min-width:180px;
+    }
+    .field label{font-size:12px; color:var(--muted)}
+    .input, select, textarea{
+      width:100%;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.84);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font:inherit;
+      transition:.18s border-color, .18s box-shadow;
+    }
+    textarea{min-height:84px; resize:vertical}
+    .input:focus, select:focus, textarea:focus{
+      border-color:rgba(14,165,233,.35);
+      box-shadow:0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,.08);
+      border-radius:16px;
+      background:rgba(255,255,255,.72);
+    }
+    .table th, .table td{
+      padding:10px 10px;
+      font-size:12.5px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      vertical-align:top;
+    }
+    .table th{
+      text-align:left;
+      color:rgba(15,23,42,.65);
+      font-weight:700;
+      background:rgba(14,165,233,.06);
+    }
+    .table tr:last-child td{border-bottom:none}
+
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      font-weight:700;
+      display:inline-flex; align-items:center; gap:6px;
+      white-space:nowrap;
+    }
+    .b-new{border-color:rgba(14,165,233,.25); background:rgba(14,165,233,.08)}
+    .b-accepted{border-color:rgba(34,197,94,.25); background:rgba(34,197,94,.10)}
+    .b-onway{border-color:rgba(245,158,11,.25); background:rgba(245,158,11,.10)}
+    .b-inwork{border-color:rgba(59,130,246,.25); background:rgba(59,130,246,.08)}
+    .b-ready{border-color:rgba(147,51,234,.25); background:rgba(147,51,234,.08)}
+    .b-delivered{border-color:rgba(16,185,129,.25); background:rgba(16,185,129,.10)}
+    .b-canceled{border-color:rgba(239,68,68,.25); background:rgba(239,68,68,.10)}
+
+    .muted{color:var(--muted)}
+    .hint{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.45}
+    .kpi{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:10px;
+    }
+    .kpi .k{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:16px;
+      padding:12px;
+    }
+    .k .v{font-size:18px; font-weight:800; letter-spacing:-.03em}
+    .k .t{font-size:12px; color:var(--muted); margin-top:4px}
+
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.86);
+      color:white;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      display:none;
+      z-index:50;
+      max-width:min(640px, calc(100vw - 28px));
+    }
+
+    /* MODAL */
+    .modalBack{
+      position:fixed; inset:0;
+      background:rgba(2,8,23,.45);
+      backdrop-filter: blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:40;
+      padding:18px;
+    }
+    .modal{
+      width:min(980px, 100%);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.75));
+      box-shadow:0 26px 90px rgba(2,8,23,.22);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      max-height:calc(100vh - 40px);
+    }
+    .modal .mh{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .mh .ttl{display:flex; flex-direction:column; gap:2px}
+    .mh h3{margin:0; font-size:14px; letter-spacing:-0.02em}
+    .mh p{margin:0; font-size:12px; color:var(--muted)}
+    .modal .mb{
+      padding:14px 16px 16px;
+      overflow-y:auto;
+      max-height:70vh;
+    }
+    .modal .mf{
+      padding:12px 16px;
+      border-top:1px solid rgba(15,23,42,.06);
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .itemsBox{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.72);
+      border-radius:16px;
+      padding:12px;
+    }
+
+    .itemRow{
+      display:grid;
+      grid-template-columns: 1.25fr .55fr .55fr .55fr auto;
+      gap:8px;
+      align-items:center;
+      padding:8px 0;
+      border-bottom:1px dashed rgba(15,23,42,.10);
+    }
+    .itemRow:last-child{border-bottom:none}
+    .itemRow .mini{padding:9px 10px; border-radius:14px}
+    .itemRow .xbtn{
+      border:1px solid rgba(239,68,68,.25);
+      background:rgba(239,68,68,.08);
+      color:#7f1d1d;
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .box{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.72);
+      border-radius:16px;
+      padding:12px;
+      overflow:auto;
+    }
+    .box h4{margin:0 0 8px; font-size:13px}
+    .box .line{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed rgba(15,23,42,.10)}
+    .box .line:last-child{border-bottom:none}
+    .money{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .chip{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .chip.good{border-color:rgba(34,197,94,.25); background:rgba(34,197,94,.10)}
+    .chip.bad{border-color:rgba(239,68,68,.25); background:rgba(239,68,68,.10)}
+    .chip.warn{border-color:rgba(245,158,11,.25); background:rgba(245,158,11,.10)}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      header{position:relative; top:auto}
+      .split{grid-template-columns:1fr}
+      .itemRow{grid-template-columns: 1fr 1fr; gap:10px}
+      .itemRow .xbtn{grid-column: 1 / -1}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pattern"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL: Draft edit -->
+  <div class="modalBack" id="draftBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="draftTitle">Редагування драфту</h3>
+          <p id="draftSub">Можна змінювати до забору водієм</p>
+        </div>
+        <button class="btn" id="draftClose">✕ Закрити</button>
+      </div>
+
+      <div class="mb">
+        <form id="draftForm">
+          <input type="hidden" name="requestId" id="draftRequestId" />
+
+          <div class="row">
+            <div class="field">
+              <label>Місто</label>
+              <input class="input" id="dCity" placeholder="Київ" required minlength="2" />
+            </div>
+            <div class="field">
+              <label>Адреса точки</label>
+              <input class="input" id="dAddress" placeholder="Вулиця, будинок, вхід" required minlength="5" />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="field">
+              <label>Дата забору брудного</label>
+              <input class="input" id="dPickup" type="date" required />
+            </div>
+            <div class="field">
+              <label>Дата повернення чистого</label>
+              <input class="input" id="dReturn" type="date" />
+            </div>
+            <div class="field">
+              <label>Кількість мішків</label>
+              <input class="input" id="dBags" type="number" min="0" step="1" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="field" style="min-width:260px">
+              <label>Примітка (нюанси доставки)</label>
+              <textarea id="dNote" placeholder="Код домофону, охорона, час, контакт…"></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="itemsBox">
+            <div class="row" style="justify-content:space-between; align-items:center">
+              <div>
+                <strong style="font-size:13px">Здано на прання (драфт)</strong>
+                <div class="muted" style="font-size:12px;margin-top:3px">
+                  Додавай позиції як у накладній (шт).
+                </div>
+              </div>
+              <button class="btn small green" type="button" id="btnAddItem">＋ Додати позицію</button>
+            </div>
+
+            <div class="row" style="margin-top:10px" id="catalogRow">
+              <div class="field">
+                <label>Позиції із прайсу</label>
+                <select id="catalogSelect" class="input"></select>
+              </div>
+              <div class="field">
+                <label>К-сть (шт)</label>
+                <input class="input" id="catalogQty" type="number" min="0" step="1" placeholder="0" />
+              </div>
+              <div class="field" style="align-self:flex-end">
+                <button class="btn small green" type="button" id="btnAddFromCatalog">＋ Додати з каталогу</button>
+              </div>
+            </div>
+
+            <div id="itemsWrap" style="margin-top:10px"></div>
+
+            <div class="hint">
+              Після того як водій забере/статус стане <b>“Курʼєр виїхав / В роботі…”</b> — редагування блокується.
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="draftCancel" type="button">Скасувати</button>
+        <button class="btn primary" id="draftSave" type="button">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Schedule preference -->
+  <div class="modalBack" id="scheduleModalBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="scheduleTitle">Графік формування заявок</h3>
+          <p id="scheduleSub">Виберіть як часто буде виконуватися забір та повернення білизни</p>
+        </div>
+        <button class="btn" id="scheduleClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <div class="row" style="flex-direction:column; gap:12px; margin-top:12px">
+          <label class="scheduleOption" style="padding:16px; border:2px solid rgba(14,165,233,.25); border-radius:16px; background:rgba(14,165,233,.08); cursor:pointer; display:flex; align-items:center; gap:12px; transition:.18s all">
+            <input type="radio" name="scheduleType" value="automatic" style="width:18px; height:18px; cursor:pointer">
+            <div style="flex:1">
+              <div style="font-weight:900; font-size:14px">📅 Автоматично щодня</div>
+              <div class="muted" style="font-size:12px; margin-top:4px">Заявки будуть формуватись щодня автоматично о 00:01 часу дня заявки на наступний день, до моменту вкладання у маршрут Ви можете їх відмінити.</div>
+            </div>
+          </label>
+
+          <label class="scheduleOption" style="padding:16px; border:2px solid rgba(245,158,11,.25); border-radius:16px; background:rgba(245,158,11,.08); cursor:pointer; display:flex; align-items:center; gap:12px; transition:.18s all">
+            <input type="radio" name="scheduleType" value="on_demand" style="width:18px; height:18px; cursor:pointer">
+            <div style="flex:1">
+              <div style="font-weight:900; font-size:14px">📞 По запиту</div>
+              <div class="muted" style="font-size:12px; margin-top:4px">Заявки формуються користувачем до 23:59 для заявок на наступний день</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="scheduleCancel">Скасувати</button>
+        <button class="btn primary" id="scheduleSave">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Schedule preference -->
+  <div class="modalBack" id="scheduleModalBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="scheduleTitle">Графік формування заявок</h3>
+          <p id="scheduleSub">Виберіть як часто буде виконуватися забір та повернення білизни</p>
+        </div>
+        <button class="btn" id="scheduleClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <div class="row" style="flex-direction:column; gap:12px; margin-top:12px">
+          <label class="scheduleOption" style="padding:16px; border:2px solid rgba(14,165,233,.25); border-radius:16px; background:rgba(14,165,233,.08); cursor:pointer; display:flex; align-items:center; gap:12px; transition:.18s all">
+            <input type="radio" name="scheduleType" value="automatic" style="width:18px; height:18px; cursor:pointer">
+            <div style="flex:1">
+              <div style="font-weight:900; font-size:14px">📅 Автоматично щодня</div>
+              <div class="muted" style="font-size:12px; margin-top:4px">Заявки будуть формуватись щодня автоматично о 00:01 часу дня заявки на наступний день, до моменту вкладання у маршрут Ви можете їх відмінити.</div>
+            </div>
+          </label>
+
+          <label class="scheduleOption" style="padding:16px; border:2px solid rgba(245,158,11,.25); border-radius:16px; background:rgba(245,158,11,.08); cursor:pointer; display:flex; align-items:center; gap:12px; transition:.18s all">
+            <input type="radio" name="scheduleType" value="on_demand" style="width:18px; height:18px; cursor:pointer">
+            <div style="flex:1">
+              <div style="font-weight:900; font-size:14px">📞 По запиту</div>
+              <div class="muted" style="font-size:12px; margin-top:4px">Заявки формуються користувачем до 23:59 для заявок на наступний день</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="scheduleCancel">Скасувати</button>
+        <button class="btn primary" id="scheduleSave">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Invoice -->
+  <div class="modalBack" id="invBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="invTitle">Накладна</h3>
+          <p id="invSub">Драфт + перерахунок + борг/переплата</p>
+        </div>
+        <button class="btn" id="invClose">✕ Закрити</button>
+      </div>
+
+      <div class="mb">
+        <div class="row" style="justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap">
+          <div>
+            <div style="font-weight:800" id="invClient">—</div>
+            <div class="muted" style="font-size:12px" id="invAddr">—</div>
+            <div class="muted" style="font-size:12px;margin-top:4px" id="invDates">—</div>
+            <div class="muted" style="font-size:12px;margin-top:4px" id="invNote">—</div>
+          </div>
+
+          <div class="money" style="justify-content:flex-end">
+            <span class="chip" id="chipTotal">До оплати: 0 грн</span>
+            <span class="chip" id="chipDebt">Борг: 0 грн</span>
+            <span class="chip" id="chipBags">Мішки: 0</span>
+          </div>
+        </div>
+
+        <div class="split" style="margin-top:12px">
+          <div class="box">
+            <h4>🧾 Здано на прання (клієнт)</h4>
+            <div id="invClientItems" class="muted" style="font-size:12px">—</div>
+          </div>
+
+          <div class="box">
+            <h4>🧺 При перерахунку (пральня)</h4>
+            <div id="invLaundryItems" class="muted" style="font-size:12px">—</div>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:12px">
+          <h4>🚗 Локація водія (якщо “у доставці”)</h4>
+          <div id="driverLoc" class="muted" style="font-size:12px">—</div>
+        </div>
+
+        <div class="box" style="margin-top:12px">
+          <h4>📷 Фото до накладної</h4>
+          <div id="invPhotoBox" class="muted" style="font-size:12px">Поки без фото</div>
+          <div class="row" style="margin-top:10px; align-items:center">
+            <input class="input" id="invPhotoInput" type="file" accept="image/*,.pdf,.doc,.docx" />
+            <button class="btn primary" type="button" id="btnInvUpload">📤 Додати фото</button>
+          </div>
+          <div class="hint">Фото зберігається в накладній та допомагає водію/пральні.</div>
+        </div>
+      </div>
+
+      <div class="mf">
+        <a class="btn" id="btnInvMaps" href="#" target="_blank" rel="noopener" style="display:none">🧭 Відкрити в Google Maps</a>
+        <button class="btn" id="invOk">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Пральня • Кабінет клієнта</h1>
+          <p>Свіжість • контроль • прозорі накладні ✨</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="liveBadge" id="liveBadge" title="Автоматичне оновлення кожні 10 секунд">
+          <div class="dot"></div>
+          <span>Live</span>
+        </div>
+        <div class="pill">
+          <label for="clientNameTop">Клієнт:</label>
+          <input id="clientNameTop" placeholder="Напр. Готель Славутич" />
+        </div>
+        <button class="btn primary" id="btnSaveClient">💾 Зберегти</button>
+        <button class="btn" id="btnRefresh">⟳ Оновити</button>
+        <a class="btn" href="/laundry" target="_blank" rel="noopener">🧺 Пральня</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Create Request -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Створити заявку (1 заявка = 1 накладна)</h2>
+            <p class="sub">Адреса точки = одна база даних для заявок і накладних</p>
+          </div>
+        </div>
+        <div class="bd">
+          <form id="requestForm">
+            <div class="row">
+              <div class="field">
+                <label>Місто</label>
+                <input class="input" name="city" placeholder="Київ" required minlength="2" />
+              </div>
+              <div class="field">
+                <label>Адреса точки доставки</label>
+                <input class="input" name="address" placeholder="Вулиця, будинок, вхід" required minlength="5" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px">
+              <div class="field">
+                <label>Дата забору брудного</label>
+                <input class="input" name="pickupDate" type="date" required />
+              </div>
+              <div class="field">
+                <label>Дата повернення чистого</label>
+                <input class="input" name="returnDate" type="date" />
+              </div>
+              <div class="field">
+                <label>Кількість мішків</label>
+                <input class="input" name="bagsCount" type="number" min="0" step="1" placeholder="0" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px">
+              <div class="field" style="min-width:260px">
+                <label>Примітка</label>
+                <textarea name="note" placeholder="Код/охорона/час/контакт…"></textarea>
+              </div>
+              <div class="field">
+                <label>Фото (опційно)</label>
+                <input class="input" name="photo" type="file" accept="image/*,.pdf,.doc,.docx" />
+                <div class="hint">Можна фото точки для водія (або файл).</div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px">
+              <button class="btn green" type="submit">＋ Створити заявку</button>
+              <button class="btn link" type="button" id="btnDemoFill">Заповнити приклад</button>
+            </div>
+
+            <div class="hint">
+              Після створення — можна одразу натиснути <b>“Редагувати драфт”</b> і заповнити “здано на прання”.
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Delivery Addresses -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Точки доставки</h2>
+            <p class="sub">Збережи всі адреси мережі та підставляй у заявку</p>
+          </div>
+          <button class="btn small primary" type="button" id="btnRefreshAddresses">⟳ Оновити адреси</button>
+        </div>
+
+        <div class="bd">
+          <form id="addressForm">
+            <div class="row">
+              <div class="field">
+                <label>Назва точки</label>
+                <input class="input" name="label" placeholder="Готель 1 / Рецепція" required minlength="2" />
+              </div>
+              <div class="field">
+                <label>Місто</label>
+                <input class="input" name="city" placeholder="Київ" required minlength="2" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Адреса</label>
+                <input class="input" name="address" placeholder="Вулиця, будинок, корпус, вхід" required minlength="5" />
+              </div>
+              <div class="field">
+                <label>Примітка (код, охорона, час)</label>
+                <input class="input" name="defaultNote" placeholder="Код 1234, охорона, дзвінок за 5 хв" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Контактна особа</label>
+                <input class="input" name="contactName" placeholder="Адміністратор / Менеджер" />
+              </div>
+              <div class="field">
+                <label>Телефон контакту</label>
+                <input class="input" name="contactPhone" placeholder="+380..." />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <button class="btn green" type="submit">＋ Додати точку</button>
+            </div>
+          </form>
+
+          <div class="hint" style="margin-top:10px">Наприклад: мережа 10 готелів → одна кабінетна назва клієнта, декілька адрес.</div>
+
+          <div id="addressesList" style="margin-top:12px">
+            <div class="muted">Немає збережених точок</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Requests -->
+      <aside class="card">
+        <div class="hd">
+          <div>
+            <h2>Мої заявки</h2>
+            <p class="sub">Статус з Telegram + накладна + драфт</p>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="kpi" style="margin-bottom:12px">
+            <div class="k"><div class="v" id="kAll">0</div><div class="t">Всього</div></div>
+            <div class="k"><div class="v" id="kActive">0</div><div class="t">Активні</div></div>
+            <div class="k"><div class="v" id="kOnway">0</div><div class="t">У водія</div></div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label style="font-size:12px;color:rgba(15,23,42,.62)">Фільтри</label>
+            <div class="row" style="flex-wrap:wrap; gap:10px; margin-bottom:10px">
+              <div class="field" style="flex:1; min-width:150px">
+                <label style="font-size:11px">Дата забору</label>
+                <input class="input" id="filterPickupDate" type="date" style="padding:8px" />
+              </div>
+              <div class="field" style="flex:1; min-width:150px">
+                <label style="font-size:11px">Дата доставки</label>
+                <input class="input" id="filterReturnDate" type="date" style="padding:8px" />
+              </div>
+              <div class="field" style="flex:1; min-width:180px">
+                <label style="font-size:11px">Адреса (пошук)</label>
+                <input class="input" id="filterAddress" type="text" placeholder="місто або адреса" style="padding:8px" />
+              </div>
+              <div class="field" style="flex:1; min-width:150px">
+                <label style="font-size:11px">Статус</label>
+                <select id="clientStatusFilter" class="input" style="padding:8px">
+                  <option value="">Усі заявки</option>
+                  <option value="new">🆕 Забір брудної білизни</option>
+                  <option value="accepted">✅ Водій забрав брудну білизну</option>
+                  <option value="onway">🚗 Курʼєр виїхав</option>
+                  <option value="inwork">🧺 В роботі</option>
+                  <option value="ready">📦 Готово</option>
+                  <option value="delivered">🏁 Доставлено</option>
+                  <option value="pickup_postponed">⏳ Забір перенесений</option>
+                  <option value="canceled">❌ Скасовано</option>
+                </select>
+              </div>
+              <div style="align-self:flex-end; display:flex; gap:8px">
+                <button class="btn small primary" id="btnClearClientFilters" style="padding:8px 10px; font-size:11px">✕ Очистити</button>
+              </div>
+            </div>
+          </div>
+
+          <table class="table" id="tbl">
+            <thead>
+              <tr>
+                <th style="width:88px">Статус</th>
+                <th>ID</th>
+                <th style="width:110px">Забір</th>
+                <th style="width:110px">Повернення</th>
+                <th style="width:180px">Дії</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr><td colspan="5" class="muted">Натисни «Зберегти» або «Оновити»…</td></tr>
+            </tbody>
+          </table>
+
+          <div class="hint">
+            Порада: якщо ти вводиш різні назви клієнта — це буде виглядати як різні кабінети (бо зараз без логіна).
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+
+    // ---------- toast ----------
+    const toast = (msg) => {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> el.style.display="none", 2600);
+    };
+
+    function badgeFor(status){
+      const map = {
+        new: ["b-new","🆕 Забір брудної білизни"],
+        accepted: ["b-accepted","✅ Водій забрав брудну білизну"],
+        onway: ["b-onway","🚗 У водія"],
+        inwork: ["b-inwork","🧺 В роботі"],
+        ready: ["b-ready","📦 Готово"],
+        delivered: ["b-delivered","🏁 Доставлено"],
+        pickup_postponed: ["b-canceled","⏳ Забір перенесений"],
+        canceled: ["b-canceled","❌ Скасовано"],
+      };
+      const x = map[status] || ["","—"];
+      return `<span class="badge ${x[0]}">${x[1]}</span>`;
+    }
+
+    function tomorrow(){
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const mm = String(d.getMonth()+1).padStart(2,"0");
+      const dd = String(d.getDate()).padStart(2,"0");
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    }
+
+    function canEditStatus(status){
+      const s = (status || "new").toLowerCase();
+      return !["onway","inwork","ready","delivered","canceled"].includes(s);
+    }
+
+    // ---------- client identity (без логіна) ----------
+    function getClientName(){
+      return ($("#clientNameTop").value || "").trim();
+    }
+    function saveClientName(){
+      const v = getClientName();
+      if(v.length < 2){ toast("Вкажи назву клієнта (мін. 2)"); return false; }
+      localStorage.setItem("laundry_client_name", v);
+      toast("✅ Збережено");
+      return true;
+    }
+    function restoreClientName(){
+      const v = localStorage.getItem("laundry_client_name") || "";
+      $("#clientNameTop").value = v;
+    }
+
+    // ---------- Addresses ----------
+    let addressCache = [];
+    let productsCache = [];
+
+    async function loadAddresses(){
+      try{
+        const r = await fetch("/api/client/addresses");
+        const list = await r.json().catch(()=>[]);
+        if(!Array.isArray(list)) throw new Error("Формат адрес некоректний");
+        addressCache = list;
+        renderAddresses();
+      }catch(e){
+        toast(e.message || "Помилка адрес");
+      }
+    }
+
+    function renderAddresses(){
+      const el = $("#addressesList");
+      if(!el) return;
+      if(!addressCache.length){
+        el.innerHTML = `<div class="muted">Немає збережених точок</div>`;
+        return;
+      }
+
+      el.innerHTML = addressCache.map(a => {
+        const note = (a.defaultNote || "").trim();
+        const contact = [a.contactName, a.contactPhone].filter(Boolean).join(" • ");
+        return `
+          <div class="user-card" data-id="${a.id}">
+            <div class="info">
+              <b>${escapeHtml(a.label || "Точка")}</b>
+              <span class="sub">${escapeHtml(a.city || "")} ${escapeHtml(a.address || "")}</span>
+              ${contact ? `<span class="sub">👤 ${escapeHtml(contact)}</span>` : ""}
+              ${note ? `<span class="sub">📝 ${escapeHtml(note)}</span>` : ""}
+            </div>
+            <div class="actions">
+              <button class="btn small primary" data-action="apply" data-id="${a.id}">↻ Підставити у заявку</button>
+              <button class="btn small" data-action="schedule" data-id="${a.id}">📅 Графік формування заявок</button>
+              <button class="btn small danger" data-action="del" data-id="${a.id}">🗑 Видалити</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-action='apply']").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.dataset.id;
+          const a = addressCache.find(x=>x.id === id);
+          if(!a) return;
+          $("#requestForm").city.value = a.city || "";
+          $("#requestForm").address.value = a.address || "";
+          const note = (a.defaultNote || "").trim();
+          if(note) $("#requestForm").note.value = note;
+          toast("Підставлено адресу у форму заявки");
+        });
+      });
+
+      el.querySelectorAll("[data-action='schedule']").forEach(btn=>{
+        btn.addEventListener("click", async ()=>{
+          const id = btn.dataset.id;
+          const a = addressCache.find(x=>x.id === id);
+          if(!a) return;
+          
+          window.openScheduleModal(id, a.label);
+        });
+      });
+
+      el.querySelectorAll("[data-action='del']").forEach(btn=>{
+        btn.addEventListener("click", async ()=>{
+          const id = btn.dataset.id;
+          if(!confirm("Видалити цю точку?")) return;
+          const r = await fetch(`/api/client/address/${encodeURIComponent(id)}`, { method:"DELETE" });
+          if(!r.ok){
+            const j = await r.json().catch(()=>({}));
+            toast(j.error || "Помилка видалення");
+            return;
+          }
+          addressCache = addressCache.filter(x=>x.id !== id);
+          renderAddresses();
+          toast("✅ Видалено");
+        });
+      });
+    }
+
+    // ---------- Products (номенклатура) ----------
+    async function loadProducts(){
+      try{
+        const r = await fetch("/api/client/products");
+        const list = await r.json().catch(()=>[]);
+        if(!Array.isArray(list)) throw new Error("Формат номенклатури некоректний");
+        productsCache = list;
+        renderProductsSelect();
+      }catch(e){
+        console.warn("Products load error", e);
+      }
+    }
+
+    function renderProductsSelect(){
+      const sel = $("#catalogSelect");
+      const btn = $("#btnAddFromCatalog");
+      if(!sel || !btn) return;
+
+      if(!productsCache.length){
+        sel.innerHTML = `<option value="">Немає номенклатури</option>`;
+        sel.disabled = true;
+        btn.disabled = true;
+        return;
+      }
+
+      sel.disabled = false;
+      btn.disabled = false;
+      sel.innerHTML = productsCache.map(p => `<option value="${p.id}" data-unit="${p.unit}">${escapeHtml(p.name)} (${p.unit})</option>`).join("");
+      updateCatalogFields();
+    }
+
+    function updateCatalogFields(){
+      const sel = $("#catalogSelect");
+      const qty = $("#catalogQty");
+      const kg = $("#catalogKg");
+      const p = productsCache.find(x => x.id === (sel?.value || ""));
+
+      if(!p){
+        if(qty) qty.disabled = true;
+        if(kg) kg.disabled = true;
+        return;
+      }
+
+      if(p.unit === "pcs"){
+        qty.disabled = false;
+        kg.disabled = true;
+        kg.value = "";
+        qty.placeholder = "К-сть шт";
+      }else{
+        kg.disabled = false;
+        qty.disabled = true;
+        qty.value = "";
+        kg.placeholder = "Вага кг";
+      }
+    }
+
+    async function addFromCatalog(){
+      const sel = $("#catalogSelect");
+      const qtyEl = $("#catalogQty");
+      const kgEl = $("#catalogKg");
+      const product = productsCache.find(x => x.id === (sel?.value || ""));
+
+      if(!product){ toast("Додай номенклатуру в адмінці"); return; }
+
+      if(product.unit === "pcs"){
+        const qty = Number(qtyEl?.value || 0);
+        if(!(qty > 0)) { toast("Вкажи кількість (шт)"); return; }
+        __draftItems.push({ name: product.name, unit: "pcs", qty: Math.round(qty), weightKg: 0, note: "" });
+      } else {
+        const kg = Number(kgEl?.value || 0);
+        if(!(kg > 0)) { toast("Вкажи вагу (кг)"); return; }
+        __draftItems.push({ name: product.name, unit: "kg", qty: 0, weightKg: kg, note: "" });
+      }
+
+      renderDraftItems();
+    }
+
+    // ---------- Requests ----------
+    async function loadMyRequests(){
+      const r = await fetch("/api/client/requests");
+      const rows = await r.json();
+      const statusFilter = $("#clientStatusFilter").value || "";
+      const pickupFilter = $("#filterPickupDate").value || "";
+      const returnFilter = $("#filterReturnDate").value || "";
+      const addressFilter = $("#filterAddress").value.trim().toLowerCase() || "";
+
+      // Оновлюємо datalist з унікальними адресами
+      const uniqueAddresses = new Set();
+      rows.forEach(x => {
+        const addr = `${String(x.city || "").trim()} ${String(x.address || "").trim()}`.trim();
+        if(addr) uniqueAddresses.add(addr);
+      });
+      const datalist = $("#addressSuggestions");
+      if(datalist){
+        datalist.innerHTML = Array.from(uniqueAddresses).sort().map(a => {
+          const escaped = String(a || "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+          return `<option value="${escaped}">`;
+        }).join("");
+      }
+
+      let filtered = rows;
+      if(statusFilter) filtered = filtered.filter(x => (x.status || "new") === statusFilter);
+      if(pickupFilter) filtered = filtered.filter(x => x.pickupDate === pickupFilter);
+      if(returnFilter) filtered = filtered.filter(x => x.returnDate === returnFilter);
+      if(addressFilter) filtered = filtered.filter(x => {
+        const addr = `${String(x.city || "").toLowerCase()} ${String(x.address || "").toLowerCase()}`;
+        return addr.includes(addressFilter);
+      });
+
+      filtered.sort((a,b)=> String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+
+      // KPI
+      $("#kAll").textContent = rows.length;
+      $("#kActive").textContent = rows.filter(x => !["delivered","canceled"].includes(String(x.status||"new"))).length;
+      $("#kOnway").textContent = rows.filter(x => String(x.status||"") === "onway").length;
+
+      if(!filtered.length){
+        $("#tbody").innerHTML = `<tr><td colspan="5" class="muted">Немає заявок по фільтру</td></tr>`;
+        return;
+      }
+
+      filtered.sort((a,b)=> String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+
+      $("#tbody").innerHTML = filtered.map((x) => {
+        const pickup = x.pickupDate || "—";
+        const ret = x.returnDate || "—";
+        const invBtn = x.invoiceId
+          ? `<button class="btn small" data-action="invoice" data-inv="${x.invoiceId}" data-req="${x.id}">Накладна</button>`
+          : `<button class="btn small green" data-action="mkInv" data-req="${x.id}">＋ Накладна</button>`;
+
+        const editBtn = canEditStatus(x.status)
+          ? `<button class="btn small warn" data-action="edit" data-req="${x.id}">Редагувати</button>`
+          : `<button class="btn small" disabled title="Драфт заблоковано">🔒 Драфт</button>`;
+
+        const deleteBtn = (x.status || "new") === "new"
+          ? `<button class="btn small danger" data-action="delete" data-req="${x.id}">🗑 Видалити</button>`
+          : "";
+
+        return `
+          <tr>
+            <td>${badgeFor(x.status || "new")}</td>
+            <td>
+              <div style="font-weight:800">${(x.city||"")} ${(x.address||"")}</div>
+              <div class="muted" style="font-size:12px;margin-top:2px">
+                ID: ${x.id.slice(0,8)}
+              </div>
+            </td>
+            <td><span class="muted">${pickup}</span></td>
+            <td><span class="muted">${ret}</span></td>
+            <td>
+              <div class="row" style="gap:8px">
+                ${invBtn}
+                ${editBtn}
+                ${deleteBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // actions
+      $("#tbody").querySelectorAll("button[data-action]").forEach(btn=>{
+        btn.addEventListener("click", async (e)=>{
+          e.stopPropagation();
+          const action = btn.dataset.action;
+          const reqId = btn.dataset.req;
+          if(action === "mkInv"){
+            const j = await createInvoiceForRequest(reqId);
+            if(j?.ok){
+              await loadMyRequests();
+              await openDraftModal(reqId);
+            }
+          }
+          if(action === "edit"){
+            await openDraftModal(reqId);
+          }
+          if(action === "invoice"){
+            await openInvoiceModal(btn.dataset.inv, reqId);
+          }
+          if(action === "delete"){
+            if(!confirm("Ви впевнені? Видалена заявка не може бути відновлена!")) return;
+            const r = await fetch(`/api/client/request/${encodeURIComponent(reqId)}`, {
+              method: "DELETE",
+              credentials: "include"
+            });
+            const j = await r.json().catch(()=>({}));
+            if(!r.ok){
+              toast(j.error || "Помилка видалення заявки");
+              return;
+            }
+            toast("✅ Заявку видалено");
+            await loadMyRequests();
+          }
+        });
+      });
+    }
+
+    async function createInvoiceForRequest(requestId){
+      const r = await fetch("/api/client/invoice", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({requestId})
+      });
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok){ toast(j.error || "Помилка створення накладної"); return; }
+      toast(j.already ? "ℹ️ Накладна вже існує" : "✅ Накладну створено");
+      return j;
+    }
+
+    // ---------- Draft modal ----------
+    let __draftItems = [];
+    function showDraftModal(show){
+      $("#draftBack").style.display = show ? "flex" : "none";
+    }
+
+    function renderDraftItems(){
+      const wrap = $("#itemsWrap");
+      if(!__draftItems.length){
+        wrap.innerHTML = `<div class="muted" style="font-size:12px;padding:8px 0">Поки без позицій. Натисни “Додати позицію”.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = __draftItems.map((it, idx) => {
+        const qty = Number(it.qty || 0);
+
+        return `
+          <div class="itemRow" data-idx="${idx}">
+            <input class="input mini" data-k="name" placeholder="Найменування" value="${escapeHtml(it.name||"")}" />
+            <div style="display:flex; align-items:center; gap:8px; min-width:120px">
+              <span style="font-size:12px; font-weight:700; color:rgba(15,23,42,.65)">шт</span>
+              <input class="input mini" data-k="qty" type="number" min="0" step="1" placeholder="0" value="${qty}" style="flex:1" />
+            </div>
+            <button class="xbtn" type="button" data-del="1">Видалити</button>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".itemRow").forEach(row=>{
+        const idx = Number(row.dataset.idx);
+        row.querySelectorAll("[data-k]").forEach(inp=>{
+          inp.addEventListener("input", ()=>{
+            const k = inp.dataset.k;
+            if(k === "qty") __draftItems[idx].qty = Number(inp.value || 0);
+            if(k === "name") __draftItems[idx].name = inp.value;
+          });
+        });
+        row.querySelector("[data-del]").addEventListener("click", ()=>{
+          __draftItems.splice(idx, 1);
+          renderDraftItems();
+        });
+      });
+    }
+
+    function escapeHtml(s){
+      return String(s||"")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;");
+    }
+
+    async function openDraftModal(requestId){
+      const r = await fetch(`/api/client/request/${encodeURIComponent(requestId)}`);
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok || !j.ok){ toast(j.error || "Помилка"); return; }
+
+      const req = j.request;
+      const items = j.clientItems || [];
+
+      if(!canEditStatus(req.status)){
+        toast("🔒 Драфт вже не можна редагувати (заявка у процесі/у водія)");
+        return;
+      }
+
+      $("#draftTitle").textContent = `Редагування драфту • ${req.id}`;
+      $("#draftSub").textContent = `Статус: ${req.status || "new"} • редагування доступне до забору водієм`;
+      $("#draftRequestId").value = req.id;
+
+      $("#dCity").value = req.city || "";
+      $("#dAddress").value = req.address || "";
+      $("#dNote").value = req.note || "";
+      $("#dPickup").value = req.pickupDate || tomorrow();
+      $("#dReturn").value = req.returnDate || "";
+      $("#dBags").value = (req.bagsCount ?? 0);
+
+      // Завантажуємо специфікації клієнта
+      let specifications = [];
+      try {
+        const profileResp = await fetch("/api/client/profile");
+        const profileData = await profileResp.json().catch(() => ({}));
+        if (profileResp.ok && profileData.ok && Array.isArray(profileData.specifications)) {
+          specifications = profileData.specifications;
+        }
+      } catch (e) {
+        // Ігноруємо помилку
+      }
+
+      // Якщо немає збережених items - додаємо позиції зі специфікацій
+      if (!items.length && specifications.length > 0) {
+        __draftItems = specifications.map(spec => ({
+          name: spec,
+          unit: "pcs",
+          qty: 0,
+          weightKg: 0,
+          note: ""
+        }));
+      } else {
+        __draftItems = items.map(x => ({
+          name: x.name,
+          unit: x.unit,
+          qty: Number(x.qty || 0),
+          weightKg: Number(x.weightKg || 0),
+          note: x.note || ""
+        }));
+      }
+
+      renderDraftItems();
+      showDraftModal(true);
+    }
+
+    async function saveDraft(){
+      const requestId = $("#draftRequestId").value;
+
+      // clean items: remove empty names
+      const items = (__draftItems || [])
+        .map(it => ({
+          name: String(it.name || "").trim(),
+          unit: it.unit === "kg" ? "kg" : "pcs",
+          qty: Number(it.qty || 0),
+          weightKg: Number(it.weightKg || 0),
+          note: String(it.note || "").trim()
+        }))
+        .filter(it => it.name.length > 0)
+        .map(it => {
+          if(it.unit === "pcs"){
+            return { ...it, qty: Math.max(0, Math.round(it.qty || 0)), weightKg: 0 };
+          }else{
+            return { ...it, qty: 0, weightKg: Math.max(0, Number(it.weightKg || 0)) };
+          }
+        });
+
+      const payload = {
+        city: $("#dCity").value.trim(),
+        address: $("#dAddress").value.trim(),
+        note: $("#dNote").value.trim(),
+        pickupDate: $("#dPickup").value,
+        returnDate: ($("#dReturn").value || "").trim() ? $("#dReturn").value : null,
+        bagsCount: Number($("#dBags").value || 0),
+        items
+      };
+
+      const r = await fetch(`/api/client/request/${encodeURIComponent(requestId)}/update-draft`, {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok){ toast(j.error || "Помилка збереження"); return; }
+
+      toast("✅ Драфт збережено");
+      showDraftModal(false);
+      await loadMyRequests();
+    }
+
+    // modal controls
+    $("#draftClose").addEventListener("click", ()=> showDraftModal(false));
+    $("#draftCancel").addEventListener("click", ()=> showDraftModal(false));
+    $("#draftBack").addEventListener("click", (e)=> { if(e.target === $("#draftBack")) showDraftModal(false); });
+    $("#btnAddItem").addEventListener("click", ()=>{
+      __draftItems.push({ name:"", unit:"pcs", qty:0, weightKg:0, note:"" });
+      renderDraftItems();
+    });
+    $("#catalogSelect").addEventListener("change", updateCatalogFields);
+    $("#btnAddFromCatalog").addEventListener("click", ()=> addFromCatalog().catch(()=>toast("Помилка")));
+    $("#draftSave").addEventListener("click", ()=> saveDraft().catch(()=>toast("Помилка")));
+
+    // ---------- Invoice modal ----------
+    let __locTimer = null;
+    let __invCtx = { invoiceId: null, requestId: null };
+
+    function showInvModal(show){
+      $("#invBack").style.display = show ? "flex" : "none";
+      if(!show && __locTimer){ clearInterval(__locTimer); __locTimer = null; }
+    }
+
+    function moneyFmt(n){
+      const x = Number(n || 0);
+      return x.toLocaleString("uk-UA", { maximumFractionDigits: 2 });
+    }
+
+    function renderLines(list, mode){
+      // mode: "client" or "laundry"
+      if(!list || !list.length) return `<div class="muted">—</div>`;
+      return list.map(it => {
+        const unit = it.unit;
+        const qty = Number(it.qty || 0);
+        const w = Number(it.weightKg || 0);
+        const right = unit === "kg" ? `${moneyFmt(w)} кг` : `${qty} шт`;
+        const left = it.name || "—";
+        const price = (mode === "laundry")
+          ? ` • ${moneyFmt(it.unitPrice)} грн/${unit === "kg" ? "кг" : "шт"}`
+          : "";
+        const sum = (mode === "laundry")
+          ? ` • <b>${moneyFmt(it.lineTotal)} грн</b>`
+          : "";
+        return `<div class="line"><span>${escapeHtml(left)}<span class="muted">${price}</span></span><span>${right}${sum}</span></div>`;
+      }).join("");
+    }
+
+    function renderInvPhoto(photoFile){
+      const box = $("#invPhotoBox");
+      if(!box) return;
+      if(!photoFile){
+        box.innerHTML = `<span class="muted">Фото ще не додано</span>`;
+        return;
+      }
+      const url = `/uploads/${photoFile}`;
+      const isImg = /\.(jpe?g|png|webp|gif)$/i.test(photoFile);
+      const preview = isImg ? `<img src="${url}" alt="Фото накладної" style="max-width:100%; border-radius:12px; margin-top:8px">` : "";
+      box.innerHTML = `
+        <div class="row" style="align-items:center; gap:10px; flex-wrap:wrap">
+          <a class="btn small" href="${url}" target="_blank" rel="noopener">📂 Відкрити файл</a>
+          <span class="muted" style="font-size:12px">${escapeHtml(photoFile)}</span>
+        </div>
+        ${preview}
+      `;
+    }
+
+    async function uploadInvoicePhoto(){
+      if(!__invCtx.invoiceId){ toast("Накладну не вибрано"); return; }
+      const fileInput = $("#invPhotoInput");
+      const file = fileInput.files[0];
+      if(!file){ toast("Вибери фото"); return; }
+
+      const fd = new FormData();
+      fd.append("photo", file);
+
+      const r = await fetch(`/api/client/invoice/${encodeURIComponent(__invCtx.invoiceId)}/photo`, {
+        method:"POST",
+        body: fd
+      });
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok){ toast(j.error || "Помилка завантаження фото"); return; }
+
+      toast("✅ Фото додано");
+      fileInput.value = "";
+      renderInvPhoto(j.photo || null);
+    }
+
+    async function openInvoiceModal(invoiceId, requestId){
+      const r = await fetch(`/api/client/invoice/${encodeURIComponent(invoiceId)}`);
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+
+      const reqId = requestId || j.requestId || (j.invoice ? j.invoice.requestId : null);
+      __invCtx = { invoiceId, requestId: reqId || null };
+
+      $("#invTitle").textContent = `📍 ${j.addressText || "—"}`;
+      $("#invClient").textContent = `Клієнт: ${j.clientName || "—"} • ID: ${invoiceId.slice(0,8)}`;
+      $("#invAddr").textContent = ""
+
+      const p = j.pickupDate || "—";
+      const ret = j.returnDate || "—";
+      $("#invDates").textContent = `Забір: ${p} • Повернення: ${ret}`;
+      $("#invNote").textContent = (j.note || "").trim() ? `Примітка: ${j.note}` : " ";
+
+      const total = Number(j.total || 0);
+      $("#chipTotal").textContent = `До оплати: ${moneyFmt(total)} грн`;
+
+      const debt = j.debt ? Number(j.debt.debt || 0) : 0;
+      const debtEl = $("#chipDebt");
+      if(debt > 0){
+        debtEl.className = "chip bad";
+        debtEl.textContent = `Борг: ${moneyFmt(debt)} грн`;
+      }else if(debt < 0){
+        debtEl.className = "chip good";
+        debtEl.textContent = `Переплата: ${moneyFmt(Math.abs(debt))} грн`;
+      }else{
+        debtEl.className = "chip";
+        debtEl.textContent = `Борг: 0 грн`;
+      }
+
+      $("#chipBags").textContent = `Мішки: ${Number(j.bagsCount || 0)}`;
+
+      $("#invClientItems").innerHTML = renderLines(j.clientItems || [], "client");
+      $("#invLaundryItems").innerHTML = renderLines(j.items || [], "laundry");
+      renderInvPhoto(j.photo || null);
+
+      // driver location block
+      $("#driverLoc").textContent = "—";
+      $("#btnInvMaps").style.display = "none";
+      $("#btnInvMaps").href = "#";
+
+      // start polling location ONLY if request status = onway
+      if(reqId){
+        await refreshDriverLocation(reqId);
+        __locTimer = setInterval(()=> refreshDriverLocation(reqId).catch(()=>{}), 10000);
+      }else{
+        $("#driverLoc").innerHTML = `<span class="muted">Для цієї накладної немає прив'язаної заявки</span>`;
+      }
+
+      showInvModal(true);
+    }
+
+    async function refreshDriverLocation(requestId){
+      if(!requestId) return;
+      // отримуємо запит — щоб знати статус
+      const r0 = await fetch(`/api/client/request/${encodeURIComponent(requestId)}`);
+      const j0 = await r0.json().catch(()=> ({}));
+      if(!r0.ok || !j0.ok) return;
+
+      const status = String(j0.request.status || "new");
+      if(status !== "onway"){
+        $("#driverLoc").innerHTML = `<span class="muted">Локація доступна тільки коли статус “Курʼєр виїхав / у водія”. Зараз: <b>${status}</b></span>`;
+        $("#btnInvMaps").style.display = "none";
+        return;
+      }
+
+      const r = await fetch(`/api/client/driver-location?requestId=${encodeURIComponent(requestId)}`);
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok || !j.ok){
+        $("#driverLoc").textContent = "Помилка отримання локації";
+        return;
+      }
+
+      if(!j.has){
+        $("#driverLoc").innerHTML = `<span class="muted">Поки немає GPS від водія…</span>`;
+        $("#btnInvMaps").style.display = "none";
+        return;
+      }
+
+      const lat = j.lat, lng = j.lng;
+      const upd = j.updatedAt ? new Date(j.updatedAt).toLocaleString("uk-UA") : "—";
+
+      $("#driverLoc").innerHTML = `
+        <div><b>Координати:</b> ${lat}, ${lng}</div>
+        <div class="muted" style="margin-top:4px">Оновлено: ${upd}</div>
+      `;
+
+      const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(lat + "," + lng)}`;
+      $("#btnInvMaps").href = mapsUrl;
+      $("#btnInvMaps").style.display = "inline-flex";
+    }
+
+    // Schedule modal
+    function showScheduleModal(show){
+      $("#scheduleModalBack").style.display = show ? "flex" : "none";
+    }
+
+    // Глобальна функція для відкриття модалю графіка
+    window.openScheduleModal = async function(addressId, addressLabel){
+      $("#scheduleTitle").textContent = `Графік формування заявок`;
+      $("#scheduleSub").textContent = `Точка: ${addressLabel || "—"}`;
+      
+      // Завантажуємо поточну переваагу
+      const r = await fetch(`/api/client/address/${encodeURIComponent(addressId)}/schedule`, {
+        credentials: "include"
+      });
+      const j = await r.json().catch(() => ({}));
+      
+      if(r.ok && j.ok){
+        const scheduleType = j.scheduleType || "on_demand";
+        document.querySelector(`input[name="scheduleType"][value="${scheduleType}"]`).checked = true;
+      } else {
+        document.querySelector(`input[name="scheduleType"][value="on_demand"]`).checked = true;
+      }
+      
+      // Зберігаємо addressId для подальшого використання
+      $("#scheduleModalBack").dataset.addressId = addressId;
+      
+      showScheduleModal(true);
+    };
+
+    // Зберегти вибір графіка
+    window.saveScheduleChoice = async function(){
+      const addressId = $("#scheduleModalBack").dataset.addressId;
+      const scheduleType = document.querySelector('input[name="scheduleType"]:checked')?.value;
+      
+      if(!scheduleType){
+        toast("❌ Виберіть варіант");
+        return;
+      }
+      
+      const r = await fetch(`/api/client/address/${encodeURIComponent(addressId)}/schedule`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ scheduleType })
+      });
+      
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok){
+        toast(j.error || "Помилка збереження графіка");
+        return;
+      }
+      
+      toast("✅ Графік збережено");
+      showScheduleModal(false);
+    };
+
+    // Schedule modal controls
+    $("#scheduleClose").addEventListener("click", ()=> showScheduleModal(false));
+    $("#scheduleCancel").addEventListener("click", ()=> showScheduleModal(false));
+    $("#scheduleSave").addEventListener("click", ()=> saveScheduleChoice().catch(()=>toast("Помилка")));
+    $("#scheduleModalBack").addEventListener("click", (e)=> { if(e.target === $("#scheduleModalBack")) showScheduleModal(false); });
+
+    // invoice modal controls
+    $("#invClose").addEventListener("click", ()=> showInvModal(false));
+    $("#invOk").addEventListener("click", ()=> showInvModal(false));
+    $("#btnInvUpload").addEventListener("click", ()=> uploadInvoicePhoto().catch(()=>toast("Помилка завантаження фото")));
+    $("#invBack").addEventListener("click", (e)=> { if(e.target === $("#invBack")) showInvModal(false); });
+
+    // ---------- Create request ----------
+    async function submitRequest(e){
+      e.preventDefault();
+
+      const clientName = getClientName();
+      if(clientName.length < 2){
+        toast("Спочатку введи та збережи назву клієнта зверху");
+        return;
+      }
+
+      const fd = new FormData(e.target);
+      fd.set("clientName", clientName);
+
+      // normalize
+      if(!fd.get("bagsCount")) fd.set("bagsCount", "0");
+
+      const r = await fetch("/api/client/request", {
+        method:"POST",
+        body: fd
+      });
+
+      const j = await r.json().catch(()=> ({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+
+      toast("✅ Заявка створена");
+
+      // fallback: перевіримо чи створилась invoice, якщо ні — створимо
+      if(!j.invoiceId){
+        await createInvoiceForRequest(j.requestId || j.id);
+      }
+
+      e.target.reset();
+      $("#requestForm").pickupDate.value = tomorrow();
+      await loadMyRequests();
+    }
+
+    // ---------- init ----------
+    function initDefaults(){
+      restoreClientName();
+      $("#requestForm").pickupDate.value = tomorrow();
+    }
+
+    $("#btnSaveClient").addEventListener("click", async ()=>{
+      if(!saveClientName()) return;
+      await Promise.all([loadMyRequests(), loadAddresses()]);
+    });
+    $("#btnRefresh").addEventListener("click", ()=> Promise.all([loadMyRequests(), loadAddresses()]).catch(()=>toast("Помилка завантаження")));
+    $("#btnRefreshAddresses").addEventListener("click", ()=> loadAddresses().catch(()=>toast("Помилка адрес")));
+    $("#requestForm").addEventListener("submit", (e)=> submitRequest(e).catch(()=>toast("Помилка")));
+
+    $("#addressForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = {
+        label: (fd.get("label") || "").trim(),
+        city: (fd.get("city") || "").trim(),
+        address: (fd.get("address") || "").trim(),
+        defaultNote: (fd.get("defaultNote") || "").trim(),
+        contactName: (fd.get("contactName") || "").trim(),
+        contactPhone: (fd.get("contactPhone") || "").trim()
+      };
+      if(!payload.label || !payload.city || !payload.address){
+        toast("Заповни назву, місто та адресу");
+        return;
+      }
+      const r = await fetch("/api/client/address", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка збереження"); return; }
+      e.target.reset();
+      toast("✅ Додано точку доставки");
+      await loadAddresses();
+    });
+
+    $("#btnDemoFill").addEventListener("click", ()=>{
+      if(!getClientName()){
+        $("#clientNameTop").value = "Готель Славутич";
+        saveClientName();
+      }
+      $("#requestForm").city.value = "Київ";
+      $("#requestForm").address.value = "вул. Прикладна 10, вхід B";
+      $("#requestForm").note.value = "Охорона, код 1234, подзвонити за 5 хв";
+      $("#requestForm").pickupDate.value = tomorrow();
+      $("#requestForm").returnDate.value = "";
+      $("#requestForm").bagsCount.value = 6;
+    });
+
+    // keyboard: Enter in clientName saves
+    $("#clientNameTop").addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){
+        e.preventDefault();
+        $("#btnSaveClient").click();
+      }
+    });
+
+    // close modals by ESC
+    window.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape"){
+        if($("#draftBack").style.display === "flex") showDraftModal(false);
+        if($("#invBack").style.display === "flex") showInvModal(false);
+        if($("#scheduleModalBack").style.display === "flex") showScheduleModal(false);
+      }
+    });
+
+    // Status filter listener + new filters
+    $("#clientStatusFilter").addEventListener("change", ()=> loadMyRequests().catch(()=>toast("Помилка")));
+    $("#filterPickupDate").addEventListener("change", ()=> loadMyRequests().catch(()=>toast("Помилка")));
+    $("#filterReturnDate").addEventListener("change", ()=> loadMyRequests().catch(()=>toast("Помилка")));
+    $("#filterAddress").addEventListener("input", ()=> loadMyRequests().catch(()=>toast("Помилка")));
+    
+    $("#btnClearClientFilters").addEventListener("click", ()=>{
+      $("#filterPickupDate").value = "";
+      $("#filterReturnDate").value = "";
+      $("#filterAddress").value = "";
+      $("#clientStatusFilter").value = "";
+      loadMyRequests().catch(()=>toast("Помилка"));
+    });
+
+    // Auto-refresh mechanism (real-time updates)
+    let autoRefreshTimer = null;
+    function startAutoRefresh(){
+      if(autoRefreshTimer) return;
+      autoRefreshTimer = setInterval(async ()=>{
+        // Only refresh if no modal is open
+        if($("#draftBack").style.display === "flex") return;
+        if($("#invBack").style.display === "flex") return;
+        
+        await loadMyRequests().catch(()=>{});
+      }, 10000); // refresh every 10 seconds
+    }
+
+    function stopAutoRefresh(){
+      if(autoRefreshTimer){
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+    }
+
+    // Stop auto-refresh when page hidden, resume when visible
+    document.addEventListener("visibilitychange", ()=>{
+      if(document.hidden) stopAutoRefresh();
+      else startAutoRefresh();
+    });
+
+    (async ()=>{
+      initDefaults();
+      await Promise.all([
+        loadMyRequests().catch(()=>toast("Помилка завантаження заявок")),
+        loadAddresses().catch(()=>toast("Помилка адрес")),
+        loadProducts().catch(()=>{})
+      ]);
+      
+      // Start auto-refresh after initial load
+      startAutoRefresh();
+    })();
+  </script>
+</body>
+</html>

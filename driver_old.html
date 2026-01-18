@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Пральня — Driver</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#f7fbff;
+      --bg1:#eef7ff;
+      --card:rgba(255,255,255,.78);
+      --stroke:rgba(15,23,42,.10);
+      --text:#0f172a;
+      --muted:rgba(15,23,42,.62);
+      --brand:#0ea5e9;
+      --brand2:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 18px 60px rgba(2, 8, 23, .08);
+      --shadow2:0 10px 26px rgba(2, 8, 23, .08);
+      --r:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 12% 10%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(900px 500px at 88% 18%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .pattern{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.45;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230ea5e9' stroke-opacity='.10'%3E%3Cpath d='M90 120c0-26 21-47 47-47h70c26 0 47 21 47 47v78c0 26-21 47-47 47h-70c-26 0-29-21-29-47v-78z'/%3E%3Cpath d='M150 118h44c16 0 29 13 29 29v22c0 16-13 29-29 29h-44c-16 0-29-13-29-29v-22c0-16 13-29 29-29z'/%3E%3Cpath d='M320 130c0-30 24-54 54-54s54 24 54 54-24 54-54 54-54-24-54-54z'/%3E%3Cpath d='M330 340h150'/%3E%3Cpath d='M74 350h210'/%3E%3Cpath d='M360 380c0-18 15-33 33-33h58c18 0 33 15 33 33v60c0 18-15 33-33 33h-58c-18 0-33-15-33-33v-60z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:22px 18px 40px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 16px;
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 6px);
+      background:linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.62));
+      box-shadow:var(--shadow2);
+      backdrop-filter: blur(14px);
+      position:sticky;top:12px;z-index:5;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:260px}
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background:conic-gradient(from 210deg, var(--brand), #38bdf8, #34d399, var(--brand));
+      box-shadow:0 10px 22px rgba(14,165,233,.18);
+      position:relative;overflow:hidden;
+    }
+    .logo::after{
+      content:"";position:absolute;inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform:rotate(22deg);
+    }
+    .brand h1{margin:0;font-size:16px;line-height:1.2;letter-spacing:-0.02em}
+    .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .pill b{color:var(--text)}
+
+    .btn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.78);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.18s transform, .18s box-shadow, .18s background;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none;
+      text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{
+      border-color:rgba(14,165,233,.25);
+      background:linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.08));
+    }
+    .btn.green{
+      border-color:rgba(34,197,94,.25);
+      background:linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.08));
+    }
+    .btn.warn{
+      border-color:rgba(245,158,11,.25);
+      background:linear-gradient(180deg, rgba(245,158,11,.16), rgba(245,158,11,.06));
+    }
+    .btn.danger{
+      border-color:rgba(239,68,68,.25);
+      background:linear-gradient(180deg, rgba(239,68,68,.16), rgba(239,68,68,.06));
+    }
+    .btn.small{padding:8px 10px;font-weight:800;font-size:12px}
+    .btn.link{background:transparent}
+    .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 8px);
+      background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+    }
+    .card .hd h2{margin:0;font-size:14px;letter-spacing:-0.02em}
+    .card .hd .sub{margin:0;font-size:12px;color:var(--muted);font-weight:500}
+    .card .bd{padding:14px 16px 16px}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}
+    .field label{font-size:12px;color:var(--muted)}
+    .input, select, textarea{
+      width:100%;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.84);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font:inherit;
+      transition:.18s border-color, .18s box-shadow;
+    }
+    textarea{min-height:86px;resize:vertical}
+    .input:focus, select:focus, textarea:focus{
+      border-color:rgba(14,165,233,.35);
+      box-shadow:0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .job{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:18px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .jobTop{
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;
+    }
+    .jobId{font-weight:900; letter-spacing:-.02em}
+    .meta{font-size:12px;color:var(--muted)}
+    .addr{font-weight:700}
+    .note{font-size:12px;color:rgba(15,23,42,.72)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      font-weight:900;
+      display:inline-flex; align-items:center; gap:6px;
+      width:max-content;
+    }
+    .b-new{border-color:rgba(14,165,233,.25); background:rgba(14,165,233,.08)}
+    .b-accepted{border-color:rgba(34,197,94,.25); background:rgba(34,197,94,.10)}
+    .b-onway{border-color:rgba(245,158,11,.25); background:rgba(245,158,11,.10)}
+    .b-inwork{border-color:rgba(59,130,246,.25); background:rgba(59,130,246,.08)}
+    .b-ready{border-color:rgba(147,51,234,.25); background:rgba(147,51,234,.08)}
+    .b-delivered{border-color:rgba(16,185,129,.25); background:rgba(16,185,129,.10)}
+    .b-canceled{border-color:rgba(239,68,68,.25); background:rgba(239,68,68,.10)}
+
+    .muted{color:var(--muted)}
+    .kpi{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:10px;
+    }
+    .kpi .k{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:16px;
+      padding:12px;
+    }
+    .k .v{font-size:18px;font-weight:900;letter-spacing:-.03em}
+    .k .t{font-size:12px;color:var(--muted);margin-top:4px}
+
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.86);
+      color:white;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      display:none;
+      z-index:10;
+      max-width:min(720px, calc(100vw - 28px));
+      white-space:pre-wrap;
+    }
+
+    .hint{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.35}
+    .sep{height:1px;background:rgba(15,23,42,.06);margin:10px 0}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      header{position:relative; top:auto}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pattern"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Driver • Кабінет водія</h1>
+          <p>Маршрут, статуси, GPS ✨</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="pill" id="pillMe">Перевіряю…</div>
+        <button class="btn warn small" id="btnGps">📍 GPS: вимкнено</button>
+        <button class="btn primary" id="btnRefresh">⟳ Оновити</button>
+        <a class="btn" href="/login">↩ login</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Мої заявки</h2>
+            <p class="sub">Показує тільки заявки, призначені тобі (laundry → assign)</p>
+          </div>
+          <div class="row">
+            <select class="input" id="filter" style="min-width:180px">
+              <option value="active" selected>Активні</option>
+              <option value="all">Всі</option>
+              <option value="new">Тільки нові</option>
+              <option value="accepted">Прийняті</option>
+              <option value="onway">У дорозі</option>
+              <option value="delivered">Доставлено</option>
+              <option value="pickup_postponed">Забір перенесений</option>
+              <option value="not_delivered">Доставка перенесена</option>
+              <option value="canceled">Скасовано</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bd">
+          <div class="kpi" style="margin-bottom:12px">
+            <div class="k"><div class="v" id="kAll">0</div><div class="t">Всього</div></div>
+            <div class="k"><div class="v" id="kOnway">0</div><div class="t">У дорозі</div></div>
+            <div class="k"><div class="v" id="kDone">0</div><div class="t">Завершені</div></div>
+          </div>
+
+          <div class="list" id="list">
+            <div class="muted">Натисни «Оновити»…</div>
+          </div>
+
+          <div class="hint">
+            Якщо список пустий — пральня ще не призначила тобі заявки (driverId/runId).
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="card">
+        <div class="hd">
+          <div>
+            <h2>Статус доставки</h2>
+            <p class="sub">Записуємо у БД: delivered / not_delivered / pickup_postponed</p>
+          </div>
+        </div>
+
+        <div class="bd">
+          <form id="statusForm">
+            <div class="row">
+              <div class="field">
+                <label>ID заявки</label>
+                <input class="input" id="reqId" name="requestId" placeholder="натисни на заявку зліва" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Рішення</label>
+                <select class="input" name="result" id="result">
+                  <option value="delivered">✅ Доставлено</option>
+                  <option value="pickup_postponed">⏳ Забір перенесений</option>
+                  <option value="not_delivered">❌ Доставка перенесена</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" id="reasonRow" style="display:none">
+              <div class="field">
+                <label>Причина (довільно)</label>
+                <textarea class="input" name="reason" id="reason" placeholder="Напр. не пустили на точку, адреса невірна, клієнт не відповідає…"></textarea>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Оплата (якщо доставлено)</label>
+                <select class="input" name="paid" id="paid">
+                  <option value="no" selected>Не оплачено</option>
+                  <option value="yes">Оплачено (готівка/карта)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px">
+              <button class="btn green" type="submit">💾 Зберегти</button>
+              <button class="btn link" type="button" id="btnClear">Очистити</button>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="hint">
+              Серверні точки:
+              <div class="muted" style="margin-top:6px">
+                • <code>GET /api/driver/requests</code><br/>
+                • <code>POST /api/driver/location</code><br/>
+                • <code>POST /api/driver/request/:id/status</code>
+              </div>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s)=>document.querySelector(s);
+
+    const toast = (msg)=>{
+      const el = $("#toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> el.style.display="none", 2600);
+    };
+
+    function escapeHtml(s){
+      return String(s||"")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;");
+    }
+
+    function badgeFor(status){
+      const map = {
+        new: ["b-new","🆕 Забір брудної білизни"],
+        accepted: ["b-accepted","✅ Водій забрав брудну білизну"],
+        onway: ["b-onway","🚗 У дорозі"],
+        inwork: ["b-inwork","🧺 В роботі"],
+        ready: ["b-ready","📦 Готово"],
+        delivered: ["b-delivered","🏁 Доставлено"],
+        pickup_postponed: ["b-canceled","⏳ Забір перенесений"],
+        not_delivered: ["b-canceled","⚠️ Доставка перенесена"],
+        canceled: ["b-canceled","❌ Скасовано"],
+      };
+      const x = map[status] || ["","—"];
+      return `<span class="badge ${x[0]}">${x[1]}</span>`;
+    }
+
+    function addrToLink(addrText){
+      const q = encodeURIComponent(addrText);
+      return {
+        maps: `https://www.google.com/maps/search/?api=1&query=${q}`,
+        waze: `https://waze.com/ul?q=${q}&navigate=yes`
+      };
+    }
+
+    async function apiMe(){
+      const r = await fetch("/api/auth/me", { credentials:"include" });
+      return r.json();
+    }
+
+    function setMe(me){
+      if(!me?.ok){
+        $("#pillMe").innerHTML = `Статус: <b>не увійшли</b>`;
+        toast("Потрібно увійти через /login");
+        return false;
+      }
+      $("#pillMe").innerHTML = `Ви: <b>${escapeHtml(me.name || me.login)}</b> • роль: <b>${escapeHtml(me.role)}</b>`;
+      if(me.role !== "driver"){
+        toast("Це кабінет водія. Увійди користувачем з роллю driver.");
+        return false;
+      }
+      return true;
+    }
+
+    async function loadJobs(){
+      const filter = $("#filter").value;
+
+      const r = await fetch("/api/driver/requests", { credentials:"include" });
+      const rows = await r.json().catch(()=>[]);
+      if(!r.ok){
+        toast(rows?.error || "Помилка завантаження заявок");
+        $("#list").innerHTML = `<div class="muted">Помилка завантаження</div>`;
+        return;
+      }
+
+      let list = Array.isArray(rows) ? rows : [];
+
+      if(filter === "active"){
+        list = list.filter(x => !["delivered","not_delivered","canceled"].includes((x.status||"new")));
+      }else if(filter !== "all"){
+        list = list.filter(x => (x.status||"new") === filter);
+      }
+
+      $("#kAll").textContent = list.length;
+      $("#kOnway").textContent = list.filter(x => (x.status||"") === "onway").length;
+      $("#kDone").textContent = list.filter(x => ["delivered","not_delivered","canceled"].includes(x.status)).length;
+
+      const el = $("#list");
+      if(!list.length){
+        el.innerHTML = `<div class="muted">Немає заявок по фільтру або тобі ще нічого не призначили</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(x=>{
+        const addr = `${(x.city||"").trim()} ${(x.address||"").trim()}`.trim() || "—";
+        const nav = addrToLink(addr);
+        const pickup = x.pickupDate ? `Забір: <b>${escapeHtml(x.pickupDate)}</b>` : "";
+        const ret = x.returnDate ? `Повернення: <b>${escapeHtml(x.returnDate)}</b>` : "";
+        const bags = (x.bagsCount!=null) ? `Мішки: <b>${escapeHtml(x.bagsCount)}</b>` : "";
+
+        const note = (x.note||"").trim();
+        const noteHtml = note ? `<div class="note">📝 ${escapeHtml(note)}</div>` : "";
+
+        const runInfo = x.runId ? `<div class="meta">Ходка: <b>${escapeHtml(x.runId)}</b></div>` : "";
+
+        return `
+          <div class="job" data-id="${escapeHtml(x.id)}">
+            <div class="jobTop">
+              <div>
+                <div class="jobId">${badgeFor(x.status||"new")} <span style="margin-left:8px">#${escapeHtml(x.id)}</span></div>
+                <div class="meta">Клієнт: <b>${escapeHtml(x.clientName||"—")}</b></div>
+                ${runInfo}
+              </div>
+              <div class="actions">
+                <a class="btn small" href="${nav.maps}" target="_blank" rel="noopener">🗺 Maps</a>
+                <a class="btn small" href="${nav.waze}" target="_blank" rel="noopener">🚗 Waze</a>
+                <button class="btn small primary" data-pick="${escapeHtml(x.id)}">Відкрити</button>
+              </div>
+            </div>
+
+            <div class="addr">📍 ${escapeHtml(addr)}</div>
+            <div class="meta">${pickup} ${pickup && ret ? " • " : ""}${ret} ${(pickup||ret) && bags ? " • " : ""}${bags}</div>
+            ${noteHtml}
+
+            <div class="actions" style="margin-top:6px">
+              <button class="btn small warn" data-set="onway" data-id="${escapeHtml(x.id)}">🚗 В маршруті</button>
+              <button class="btn small green" data-fast="delivered" data-id="${escapeHtml(x.id)}">✅ Доставлено</button>
+              <button class="btn small danger" data-fast="not_delivered" data-id="${escapeHtml(x.id)}">❌ Доставка перенесена</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      el.querySelectorAll('[data-pick]').forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-pick");
+          $("#reqId").value = id;
+          toast("ID підставлено у форму справа");
+        });
+      });
+
+      el.querySelectorAll('[data-fast]').forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-id");
+          const action = btn.getAttribute("data-fast");
+          $("#reqId").value = id;
+
+          if(action === "delivered"){
+            $("#result").value = "delivered";
+            $("#paid").value = "no";
+            $("#reason").value = "";
+          }else{
+            $("#result").value = "not_delivered";
+            $("#paid").value = "no";
+            $("#reason").value = "Не вдалося доставити";
+          }
+          toggleReason();
+          toast("Заповнив форму — натисни “Зберегти”");
+        });
+      });
+
+      el.querySelectorAll('[data-set="onway"]').forEach(btn=>{
+        btn.addEventListener("click", async ()=>{
+          const id = btn.getAttribute("data-id");
+          await setStatus(id, { status:"onway" });
+          await loadJobs().catch(()=>{});
+        });
+      });
+    }
+
+    // ---- GPS
+    let gpsOn = false;
+    let gpsWatchId = null;
+    let lastPushAt = 0;
+
+    async function pushLocation(lat,lng){
+      const now = Date.now();
+      // throttle: раз в ~4 сек
+      if(now - lastPushAt < 4000) return;
+      lastPushAt = now;
+
+      const r = await fetch("/api/driver/location", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ lat, lng })
+      });
+
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){
+        toast(j.error || "Помилка GPS");
+        return;
+      }
+      toast(`📍 GPS оновлено: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+    }
+
+    function startGps(){
+      if(!navigator.geolocation){
+        toast("❌ Геолокація недоступна у браузері");
+        return;
+      }
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos)=>{
+          const { latitude, longitude } = pos.coords;
+          pushLocation(latitude, longitude).catch(()=>{});
+        },
+        (err)=>{
+          toast("❌ GPS помилка: " + (err?.message || err));
+          stopGps();
+        },
+        { enableHighAccuracy:true, maximumAge: 3000, timeout: 15000 }
+      );
+      gpsOn = true;
+      $("#btnGps").textContent = "📍 GPS: увімкнено";
+      $("#btnGps").classList.add("green");
+    }
+
+    function stopGps(){
+      if(gpsWatchId!=null) navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = null;
+      gpsOn = false;
+      $("#btnGps").textContent = "📍 GPS: вимкнено";
+      $("#btnGps").classList.remove("green");
+    }
+
+    $("#btnGps").addEventListener("click", ()=>{
+      if(!gpsOn) startGps();
+      else stopGps();
+    });
+
+    $("#btnRefresh").addEventListener("click", ()=> loadJobs().catch(()=>toast("Помилка завантаження")));
+
+    // ---- Status form (реально пише в БД)
+    function toggleReason(){
+      const v = $("#result").value;
+      $("#reasonRow").style.display = (v === "not_delivered") ? "block" : "none";
+    }
+    $("#result").addEventListener("change", toggleReason);
+    toggleReason();
+
+    $("#btnClear").addEventListener("click", ()=>{
+      $("#statusForm").reset();
+      $("#reasonRow").style.display = "none";
+      toast("Очищено");
+    });
+
+    async function setStatus(requestId, { status, reason="", paid=false }){
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(requestId)}/status`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ status, reason, paid })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){
+        toast(j.error || "Помилка збереження");
+        return false;
+      }
+      toast("✅ Статус збережено");
+      return true;
+    }
+
+    $("#statusForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const requestId = String(fd.get("requestId") || "").trim();
+      const result = String(fd.get("result") || "").trim();
+      const reason = String(fd.get("reason") || "").trim();
+      const paid = String(fd.get("paid") || "no") === "yes";
+
+      if(!requestId){ toast("Вкажи ID заявки"); return; }
+
+      const ok = await setStatus(requestId, {
+        status: result, // delivered | not_delivered
+        reason,
+        paid: (result === "delivered") ? paid : false
+      });
+
+      if(ok){
+        await loadJobs().catch(()=>{});
+      }
+    });
+
+    // init
+    (async ()=>{
+      const me = await apiMe().catch(()=>({ok:false}));
+      if(!setMe(me)) return;
+      await loadJobs().catch(()=>toast("Помилка ініціалізації"));
+    })();
+  </script>
+</body>
+</html>

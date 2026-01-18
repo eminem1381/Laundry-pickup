@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Пральня — Забір білизни</title>
+  <style>
+    :root{
+      --bg1:#f6fbff;
+      --bg2:#ecfffb;
+      --card: rgba(255,255,255,.72);
+      --stroke: rgba(15, 23, 42, .08);
+      --text:#0f172a;
+      --muted:rgba(15, 23, 42, .64);
+      --brand:#0ea5e9;
+      --mint:#14b8a6;
+      --ok:#16a34a;
+      --bad:#ef4444;
+      --shadow: 0 20px 60px rgba(2, 6, 23, .10);
+      --shadow2: 0 10px 24px rgba(2, 6, 23, .08);
+      --r: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 10% 10%, rgba(14,165,233,.20), transparent 55%),
+        radial-gradient(900px 600px at 90% 20%, rgba(20,184,166,.22), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 16px;border:1px solid var(--stroke);border-radius:999px;
+      background:rgba(255,255,255,.55);backdrop-filter: blur(12px);
+      box-shadow: var(--shadow2);
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .dot{
+      width:12px;height:12px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.2) 35%),
+                  linear-gradient(135deg, var(--brand), var(--mint));
+      box-shadow: 0 8px 18px rgba(14,165,233,.25);
+    }
+    .nav{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 14px;border-radius:999px;border:1px solid var(--stroke);
+      background:rgba(255,255,255,.5);
+      text-decoration:none;font-weight:600;color:rgba(15,23,42,.75);
+      transition:.15s ease;
+    }
+    .pill:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(2,6,23,.08)}
+    .hero{
+      display:grid;grid-template-columns: 1.05fr .95fr;gap:18px;
+      margin-top:18px;align-items:stretch;
+    }
+    @media (max-width: 920px){ .hero{grid-template-columns:1fr; } }
+    .card{
+      border:1px solid var(--stroke);
+      background:var(--card);
+      border-radius:var(--r);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow:hidden;
+    }
+    .hero-left{padding:22px 22px 16px}
+    h1{margin:0 0 8px;font-size:34px;line-height:1.1;letter-spacing:-.6px}
+    .sub{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.45}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.6);
+      font-weight:700;color:rgba(15,23,42,.72);
+    }
+    .badge svg{opacity:.85}
+    .hero-right{position:relative}
+    .art{
+      height:100%;min-height:310px;
+      display:flex;align-items:center;justify-content:center;
+      padding:12px;
+      background:
+        radial-gradient(700px 380px at 50% 40%, rgba(255,255,255,.9), rgba(255,255,255,.55) 58%, rgba(255,255,255,.0) 70%),
+        linear-gradient(135deg, rgba(14,165,233,.12), rgba(20,184,166,.10));
+    }
+    .grid{
+      display:grid;grid-template-columns: 1fr 1fr; gap:12px;
+      padding:18px 22px 22px;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr;} }
+    label{display:block;font-size:12px;color:rgba(15,23,42,.68);font-weight:800;margin:0 0 6px}
+    input, textarea, select{
+      width:100%;padding:12px 12px;border-radius:14px;
+      border:1px solid rgba(15,23,42,.12);
+      background:rgba(255,255,255,.78);
+      outline:none;
+      transition:.15s ease;
+      font-size:14.5px;
+    }
+    textarea{min-height:96px;resize:vertical}
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(14,165,233,.45);
+      box-shadow: 0 0 0 4px rgba(14,165,233,.14);
+    }
+    .row2{grid-column: span 2}
+    @media (max-width: 920px){ .row2{grid-column:span 1} }
+    .actions{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      padding:0 22px 22px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      border:none;border-radius:999px;
+      padding:12px 16px;
+      cursor:pointer;font-weight:900;
+      color:white;
+      background: linear-gradient(135deg, var(--brand), var(--mint));
+      box-shadow: 0 16px 40px rgba(14,165,233,.22);
+      transition:.15s ease;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn:active{transform: translateY(0px); opacity:.95}
+    .btn-ghost{
+      background: rgba(255,255,255,.68);
+      color: rgba(15,23,42,.85);
+      border: 1px solid var(--stroke);
+      box-shadow:none;
+    }
+    .note{
+      color:rgba(15,23,42,.62);
+      font-size:13px;
+      display:flex;align-items:center;gap:8px;
+    }
+    .toast{
+      margin:0 22px 18px;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.66);
+      display:none;
+      font-weight:800;
+    }
+    .toast.ok{display:block;border-color:rgba(22,163,74,.25);color:rgba(22,163,74,.95)}
+    .toast.bad{display:block;border-color:rgba(239,68,68,.25);color:rgba(239,68,68,.95)}
+    .filebox{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      padding:10px 12px;border-radius:14px;
+      border:1px dashed rgba(15,23,42,.20);
+      background:rgba(255,255,255,.55);
+    }
+    .filebox small{color:rgba(15,23,42,.6);font-weight:700}
+    .foot{
+      margin-top:14px;color:rgba(15,23,42,.55);
+      font-size:12.5px;text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar card">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Пральня • Забір & Доставка</span>
+      </div>
+      <div class="nav">
+        <a class="pill" href="/admin">Адмін</a>
+        <a class="pill" href="/client">Кабінет клієнта</a>
+        <a class="pill" href="/laundry.html">Пральня</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="card hero-left">
+        <h1>Чиста білизна. Свіжий сервіс.</h1>
+        <p class="sub">
+          Заявка на забір — 30 секунд. Додавай фото/накладну, вкажи адресу, дату — і ми підхопимо все в роботу.
+        </p>
+        <div class="badges">
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22a8 8 0 1 0-8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Швидко
+          </span>
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="2" />
+              <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2" opacity=".45"/>
+            </svg>
+            Акуратно
+          </span>
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="currentColor" stroke-width="2" />
+            </svg>
+            Свіжо
+          </span>
+        </div>
+      </div>
+
+      <div class="card hero-right">
+        <div class="art">
+          <!-- SVG: пральне обладнання + білизна -->
+          <svg width="520" height="320" viewBox="0 0 520 320" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="80" y1="40" x2="460" y2="300" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0EA5E9" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#14B8A6" stop-opacity=".20"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="180" y1="80" x2="360" y2="260" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity=".60"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="36" width="440" height="248" rx="26" fill="url(#g1)" stroke="rgba(15,23,42,.08)"/>
+            <rect x="96" y="72" width="200" height="212" rx="22" fill="url(#g2)" stroke="rgba(15,23,42,.10)"/>
+            <rect x="120" y="96" width="152" height="24" rx="12" fill="rgba(15,23,42,.06)"/>
+            <circle cx="196" cy="196" r="62" fill="rgba(14,165,233,.10)" stroke="rgba(15,23,42,.12)" stroke-width="2"/>
+            <circle cx="196" cy="196" r="38" fill="rgba(20,184,166,.12)"/>
+            <path d="M168 196c10-14 28-24 44-24 16 0 28 8 36 18" stroke="rgba(15,23,42,.30)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="324" y="98" width="140" height="22" rx="11" fill="rgba(255,255,255,.78)" stroke="rgba(15,23,42,.10)"/>
+            <rect x="324" y="132" width="140" height="80" rx="18" fill="rgba(255,255,255,.62)" stroke="rgba(15,23,42,.10)"/>
+            <path d="M334 214c24 34 62 52 104 40" stroke="rgba(20,184,166,.55)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M332 226c18 20 44 32 72 30" stroke="rgba(14,165,233,.50)" stroke-width="6" stroke-linecap="round"/>
+            <!-- “чиста білизна” -->
+            <path d="M348 232c18-10 32-10 52 0 10 6 18 6 28 0" stroke="rgba(15,23,42,.18)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="440" cy="78" r="10" fill="rgba(255,255,255,.7)"/>
+            <circle cx="420" cy="58" r="6" fill="rgba(255,255,255,.7)"/>
+            <circle cx="458" cy="92" r="6" fill="rgba(255,255,255,.7)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="toast" id="toast"></div>
+
+      <form id="reqForm">
+        <div class="grid">
+          <div>
+            <label>Клієнт / Назва</label>
+            <input name="clientName" required minlength="2" placeholder="Напр.: Готель Славутич" />
+          </div>
+          <div>
+            <label>Місто</label>
+            <input name="city" required minlength="2" placeholder="Київ" />
+          </div>
+
+          <div class="row2">
+            <label>Адреса</label>
+            <input name="address" required minlength="5" placeholder="Вулиця / проспект, будинок, корпус..." />
+          </div>
+
+          <div>
+            <label>Дата забору</label>
+            <input type="date" name="pickupDate" required />
+          </div>
+
+          <div>
+            <label>Фото/накладна (необов’язково)</label>
+            <div class="filebox">
+              <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+              <small>jpg/png/webp або pdf</small>
+            </div>
+          </div>
+
+          <div class="row2">
+            <label>Примітка (обʼєм, нюанси, доступ, контакти)</label>
+            <textarea name="note" placeholder="Напр.: 2 тонни, заїзд з боку двору, контакт: +380..."></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="note">
+            <span>🫧</span>
+            <span>Після відправки заявка одразу прилетить в Telegram.</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="btnReset">Очистити</button>
+            <button class="btn" type="submit">
+              <span>Відправити заявку</span>
+              <span style="font-size:18px;">→</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="foot">© Пральня • чистота, свіжість, контроль статусів у Telegram</div>
+  </div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const form = document.getElementById('reqForm');
+    const btnReset = document.getElementById('btnReset');
+
+    function showToast(type, text){
+      toast.className = 'toast ' + type;
+      toast.textContent = text;
+      toast.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(()=>{ toast.className='toast'; toast.textContent=''; }, 5000);
+    }
+
+    btnReset.addEventListener('click', ()=> form.reset());
+
+    // date default = tomorrow
+    (function(){
+      const d = new Date();
+      d.setDate(d.getDate()+1);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const dd = String(d.getDate()).padStart(2,'0');
+      form.pickupDate.value = `${yyyy}-${mm}-${dd}`;
+    })();
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+
+      try{
+        const res = await fetch('/api/client/request', { method:'POST', body: fd });
+        const data = await res.json().catch(()=>null);
+        if(!res.ok || !data?.ok){
+          showToast('bad', data?.error || 'Помилка відправки');
+          return;
+        }
+        showToast('ok', '✅ Заявка відправлена! ID: ' + data.id);
+        form.reset();
+      }catch(err){
+        showToast('bad', 'Помилка мережі: ' + (err?.message || err));
+      }
+    });
+  </script>
+</body>
+</html>

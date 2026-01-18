@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Laundry • Пральня Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg0:#f7fbff;--bg1:#eef7ff;--stroke:rgba(15,23,42,.10);--text:#0f172a;--muted:rgba(15,23,42,.62);
+      --brand:#0ea5e9;--brand2:#22c55e;--warn:#f59e0b;--danger:#ef4444;
+      --shadow:0 18px 60px rgba(2,8,23,.08);--shadow2:0 10px 26px rgba(2,8,23,.08);--r:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;overflow-x:hidden}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);
+      background:radial-gradient(900px 500px at 12% 10%, rgba(14,165,233,.18), transparent 60%),
+      radial-gradient(900px 500px at 88% 18%, rgba(34,197,94,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg0),var(--bg1));}
+    .pattern{position:fixed;inset:0;pointer-events:none;opacity:.45;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230ea5e9' stroke-opacity='.10'%3E%3Cpath d='M90 120c0-26 21-47 47-47h70c26 0 47 21 47 47v78c0 26-21 47-47 47h-70c-26 0-47-21-47-47v-78z'/%3E%3Cpath d='M150 118h44c16 0 29 13 29 29v22c0 16-13 29-29 29h-44c-16 0-29-13-29-29v-22c0-16 13-29 29-29z'/%3E%3Cpath d='M320 130c0-30 24-54 54-54s54 24 54 54-24 54-54 54-54-24-54-54z'/%3E%3Cpath d='M330 340h150'/%3E%3Cpath d='M74 350h210'/%3E%3Cpath d='M360 380c0-18 15-33 33-33h58c18 0 33 15 33 33v60c0 18-15 33-33 33h-58c-18 0-33-15-33-33v-60z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;}
+    .container{max-width:1400px;margin:0 auto;padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--stroke);border-radius:calc(var(--r)+6px);
+      background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.62));box-shadow:var(--shadow2);backdrop-filter: blur(14px);position:sticky;top:12px;z-index:50;flex-wrap:wrap}
+    .btn{border:1px solid var(--stroke);background:rgba(255,255,255,.78);padding:10px 12px;border-radius:999px;cursor:pointer;font-weight:800;font-size:13px;
+      transition:.18s transform,.18s box-shadow;display:inline-flex;align-items:center;gap:8px;user-select:none;text-decoration:none}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{border-color:rgba(14,165,233,.25);background:linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.08))}
+    .btn.green{border-color:rgba(34,197,94,.25);background:linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.08))}
+    .btn.small{padding:8px 10px;font-size:12px}
+    .btn[disabled]{opacity:.55;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+    .card{border:1px solid var(--stroke);border-radius:calc(var(--r)+8px);background:linear-gradient(180deg, rgba(255,255,255,.90), rgba(255,255,255,.62));
+      box-shadow:var(--shadow);backdrop-filter: blur(14px);overflow:hidden}
+    .hd{padding:16px;border-bottom:1px solid rgba(15,23,42,.06);display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+    .hd h2{margin:0;font-size:14px;letter-spacing:-.02em}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:12px;font-weight:500}
+    .bd{padding:14px 16px 16px}
+    .table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(15,23,42,.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.72)}
+    .table th,.table td{padding:10px;font-size:12.5px;border-bottom:1px solid rgba(15,23,42,.06);vertical-align:top}
+    .table th{background:rgba(14,165,233,.06);color:rgba(15,23,42,.65);font-weight:900;text-align:left}
+    .table tr:last-child td{border-bottom:none}
+    .table tr:hover td{background:rgba(14,165,233,.04)}
+    select,input,textarea{width:100%;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.84);border-radius:14px;padding:10px 12px;font:inherit;outline:none;
+      transition:.18s border-color,.18s box-shadow}
+    textarea{min-height:84px;resize:vertical}
+    select:focus,input:focus,textarea:focus{border-color:rgba(14,165,233,.35);box-shadow:0 0 0 4px rgba(14,165,233,.12)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .field{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    label{font-size:12px;color:var(--muted)}
+    .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(15,23,42,.86);color:#fff;padding:10px 12px;border-radius:14px;
+      font-size:12px;display:none;z-index:100;box-shadow:0 18px 50px rgba(0,0,0,.22);max-width:min(720px,calc(100vw - 28px));white-space:pre-wrap}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.78);font-weight:900;
+      display:inline-flex;align-items:center;gap:6px;width:max-content}
+    .b-new{border-color:rgba(14,165,233,.25);background:rgba(14,165,233,.08)}
+    .b-accepted{border-color:rgba(34,197,94,.25);background:rgba(34,197,94,.10)}
+    .b-onway{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.10)}
+    .b-inwork{border-color:rgba(59,130,246,.25);background:rgba(59,130,246,.08)}
+    .b-ready{border-color:rgba(147,51,234,.25);background:rgba(147,51,234,.08)}
+    .b-delivered{border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.10)}
+    .b-canceled{border-color:rgba(239,68,68,.25);background:rgba(239,68,68,.10)}
+    
+    /* MODAL */
+    .modalBack{position:fixed;inset:0;background:rgba(2,8,23,.65);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;
+      z-index:60;padding:18px;overflow-y:auto}
+    .modal{width:min(980px,100%);border:1px solid rgba(255,255,255,.18);border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.75));box-shadow:0 26px 90px rgba(2,8,23,.22);
+      overflow:hidden;max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+    .modal .mh{padding:14px 16px;border-bottom:1px solid rgba(15,23,42,.06);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .mh .ttl{display:flex;flex-direction:column;gap:2px}
+    .mh h3{margin:0;font-size:14px;letter-spacing:-.02em}
+    .mh p{margin:0;font-size:12px;color:var(--muted)}
+    .modal .mb{padding:14px 16px 16px;overflow-y:auto}
+    .modal .mf{padding:12px 16px;border-top:1px solid rgba(15,23,42,.06);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .box{border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.72);border-radius:16px;padding:12px;margin-top:12px}
+    .box h4{margin:0 0 8px;font-size:13px}
+    .box .line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(15,23,42,.10)}
+    .box .line:last-child{border-bottom:none}
+    .chip{border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.78);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800}
+    .chip.good{border-color:rgba(34,197,94,.25);background:rgba(34,197,94,.10)}
+    .chip.bad{border-color:rgba(239,68,68,.25);background:rgba(239,68,68,.10)}
+    .chip.warn{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.10)}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="pattern"></div>
+<div class="toast" id="toast"></div>
+
+<!-- MODAL: Перегляд ходок -->
+<div class="modalBack" id="runsBack">
+  <div class="modal">
+    <div class="mh">
+      <div class="ttl">
+        <h3 id="runsTitle">Перегляд Маршруту</h3>
+        <p id="runsSub">Створені ходки</p>
+      </div>
+      <button class="btn" id="runsClose">✕</button>
+    </div>
+
+    <div class="mb">
+      <div class="row">
+        <div class="field">
+          <label>Пошук по назві ходки</label>
+          <input id="filterRunsModal" placeholder="Введи назву ходки для пошуку" class="input">
+        </div>
+        <div class="field">
+          <label>Фільтр по даті</label>
+          <input id="filterRunsDate" type="date" class="input" placeholder="Виберіть дату">
+        </div>
+        <div style="align-self:flex-end">
+          <button class="btn small" id="btnClearRunsFilter">✕ Очистити</button>
+        </div>
+      </div>
+
+      <div id="runsListModal" style="margin-top:12px;max-height:400px;overflow-y:auto">
+        <div class="muted">Завантажую ходки…</div>
+      </div>
+    </div>
+
+    <div class="mf">
+      <button class="btn" id="runsOk">Закрити</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Деталі заявки -->
+<div class="modalBack" id="reqBack">
+  <div class="modal">
+    <div class="mh">
+      <div class="ttl">
+        <h3 id="reqTitle">Деталі заявки</h3>
+        <p id="reqSub">Накладна • Фото • Додати позиції</p>
+      </div>
+      <button class="btn" id="reqClose">✕</button>
+    </div>
+
+    <div class="mb">
+      <div id="reqContent">
+        <div class="sub">Завантаження…</div>
+      </div>
+    </div>
+
+    <div class="mf">
+      <button class="btn" id="reqOk">Закрити</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div>
+      <div style="font-weight:900">Laundry • Пральня Pro</div>
+      <div class="sub" id="me">…</div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnRefresh">⟳ Оновити</button>
+      <button class="btn" id="btnLogout">Вийти</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: Заявки з фільтрами -->
+    <section class="card">
+      <div class="hd">
+        <div>
+          <h2>Заявки</h2>
+          <p class="sub">Натисни на заявку щоб додати позиції та фото</p>
+        </div>
+      </div>
+
+      <div class="bd">
+        <div class="row">
+          <div class="field">
+            <label>Дата забору</label>
+            <input class="input" id="filterPickup" type="date" />
+          </div>
+          <div class="field">
+            <label>Дата повернення</label>
+            <input class="input" id="filterReturn" type="date" />
+          </div>
+          <div class="field">
+            <label>Клієнт (пошук)</label>
+            <input class="input" id="filterClient" placeholder="Назва або логін" list="clientSuggestions" />
+            <datalist id="clientSuggestions"></datalist>
+          </div>
+          <div class="field">
+            <label>Статус</label>
+            <select class="input" id="laundryStatusFilter">
+              <option value="">Всі статуси</option>
+              <option value="new">🆕 Забір брудної білизни</option>
+              <option value="accepted">✅ Водій забрав брудну білизну</option>
+              <option value="onway">🚗 Курʼєр виїхав</option>
+              <option value="inwork">🧺 В роботі</option>
+              <option value="ready">📦 Готово</option>
+              <option value="delivered">🏁 Доставлено</option>
+              <option value="pickup_postponed">⏳ Забір перенесений</option>
+              <option value="not_delivered">⚠️ Доставка перенесена</option>
+              <option value="canceled">❌ Скасовано</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end">
+            <button class="btn primary" id="btnFilter">🔍 Фільтр</button>
+            <button class="btn" id="btnClearFilter">✕</button>
+          </div>
+        </div>
+
+        <table class="table" style="margin-top:10px">
+          <thead>
+            <tr>
+              <th style="width:40px"><input type="checkbox" id="selectAll" title="Вибрати всі"></th>
+              <th>Заявка</th>
+              <th style="width:80px">Накладна</th>
+              <th style="width:100px">Забір</th>
+              <th style="width:100px">Повернення</th>
+              <th style="width:110px">Статус</th>
+            </tr>
+          </thead>
+          <tfoot style="font-size:12px;color:var(--muted);border-top:1px solid rgba(15,23,42,.08)">
+            <tr>
+              <td colspan="6" style="padding:10px;text-align:center">
+                <b>🔒 Заявки з замком</b> вже призначені водію і недоступні для повторного вибору (максимум 1 водій)
+              </td>
+            </tr>
+          </tfoot>
+          <tbody id="reqBody">
+            <tr><td colspan="6" class="sub">Натисни «⟳ Оновити»…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RIGHT: Швидкі дії -->
+    <aside class="card">
+      <div class="hd">
+        <div>
+          <h2>Ходки (швидке створення)</h2>
+          <p class="sub">Вибери водія та заявки</p>
+        </div>
+      </div>
+      <div class="bd">
+        <div class="row">
+          <div class="field">
+            <label>Назва ходки</label>
+            <input id="runName" placeholder="Ходка 1">
+          </div>
+          <div class="field">
+            <label>Водій</label>
+            <select id="driver"></select>
+          </div>
+        </div>
+        <div class="sub" style="margin:8px 0 10px">Вибери заявки (checkbox у таблиці) і натисни кнопку:</div>
+        <button class="btn green" id="btnCreateRun">＋ Створити ходку</button>
+
+        <hr style="border:none;border-top:1px solid rgba(15,23,42,.08);margin:16px 0">
+
+        <div>
+          <h4 style="margin:0 0 8px;font-size:13px">📍 Перегляд маршруту</h4>
+          <button class="btn primary" id="btnViewRuns" style="width:100%">🗺 Переглянути ходки</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const $=(s)=>document.querySelector(s);
+  const toast=(m)=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.__t);t.__t=setTimeout(()=>t.style.display="none",2600);};
+
+  function escapeHtml(s){
+    return String(s||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+  }
+
+  function badgeFor(status){
+    const map={
+      new:["b-new","🆕 Забір брудної білизни"],accepted:["b-accepted","✅ Водій забрав брудну білизну"],onway:["b-onway","🚗 В маршруті"],
+      inwork:["b-inwork","🧺 В роботі"],ready:["b-ready","📦 Готово"],delivered:["b-delivered","🏁 Доставлено"],
+      pickup_postponed:["b-canceled","⏳ Забір перенесений"],not_delivered:["b-canceled","⚠️ Доставка перенесена"],canceled:["b-canceled","❌ Скасовано"]
+    };
+    const x=map[status]||["","—"];
+    return `<span class="badge ${x[0]}">${x[1]}</span>`;
+  }
+
+  function moneyFmt(n){return Number(n||0).toLocaleString("uk-UA",{maximumFractionDigits:2})}
+
+  async function me(){
+    const r=await fetch("/api/auth/me",{credentials:"include"});
+    const j=await r.json().catch(()=>({}));
+    if(!j.ok) return location.href="/login";
+    if(!["laundry","admin"].includes(j.role)) return location.href="/login";
+    $("#me").textContent=`${j.role}: ${j.name||j.login}`;
+  }
+
+  async function loadDrivers(){
+    const r=await fetch("/api/laundry/drivers",{credentials:"include"});
+    const rows=await r.json().catch(()=>[]);
+    $("#driver").innerHTML=rows.map(x=>`<option value="${x.id}">${x.login||x.name}</option>`).join("");
+  }
+
+  let allRequests=[];
+  async function loadReq(){
+    const r=await fetch("/api/laundry/requests",{credentials:"include"});
+    const j=await r.json().catch(()=>({ok:false,rows:[]}));
+    allRequests=j.rows||[];
+
+    // Оновлюємо datalist з унікальними клієнтами
+    const uniqueClients = new Set();
+    allRequests.forEach(x => {
+      if(x.clientName) uniqueClients.add(x.clientName);
+    });
+    const datalist=$("#clientSuggestions");
+    if(datalist) datalist.innerHTML = Array.from(uniqueClients).sort().map(c => `<option value="${escapeHtml(c)}">`).join("");
+
+    renderRequests();
+  }
+
+  function renderRequests(){
+    const filterPickup=$("#filterPickup").value;
+    const filterReturn=$("#filterReturn").value;
+    const filterClient=$("#filterClient").value.trim().toLowerCase();
+    const filterStatus=$("#laundryStatusFilter").value;
+
+    let list=[...allRequests];
+    if(filterPickup) list=list.filter(x=>x.pickupDate===filterPickup);
+    if(filterReturn) list=list.filter(x=>x.returnDate===filterReturn);
+    if(filterClient) list=list.filter(x=>String(x.clientName||"").toLowerCase().includes(filterClient));
+    if(filterStatus) list=list.filter(x=>(x.status||"new")===filterStatus);
+
+    // Розділити на 2 групи: вільні (без водія) та призначені (з водієм)
+    const freeReqs=list.filter(x=>!x.driverId);
+    const assignedReqs=list.filter(x=>x.driverId);
+
+    const body=$("#reqBody");
+    if(!list.length){
+      body.innerHTML=`<tr><td colspan="6" class="sub">Немає заявок (спробуй очистити фільтр)</td></tr>`;
+      return;
+    }
+
+    const renderRows=(reqs,label)=>{
+      return reqs.map(x=>{
+        const addr=`${(x.city||"").trim()} ${(x.address||"").trim()}`.trim();
+        const hasInvoice=x.invoiceId?"✅":"❌";
+        const isLocked=x.driverId?"pointer-events:none;opacity:0.6":"cursor:pointer";
+        const checkboxDisabled=x.driverId?"disabled":"";
+        return `<tr style="${isLocked}" data-id="${x.id}" ${x.driverId?"data-assigned='1'":""}>
+          <td style="text-align:center">
+            <input type="checkbox" class="reqCheck" data-id="${x.id}" ${checkboxDisabled} onclick="event.stopPropagation()">
+          </td>
+          <td>
+            <b>${x.clientName||"—"}</b>
+            <div class="sub">${addr}</div>
+            ${x.driverId?`<div class="sub" style="color:#059669;margin-top:4px">🔒 Призначена водію</div>`:""}
+          </td>
+          <td style="text-align:center;font-size:16px">${hasInvoice}</td>
+          <td class="sub">${x.pickupDate||"—"}</td>
+          <td class="sub">${x.returnDate||"—"}</td>
+          <td>${badgeFor(x.status||"new")}</td>
+        </tr>`;
+      }).join("");
+    };
+
+    body.innerHTML=renderRows(freeReqs,"Вільні")+(assignedReqs.length>0?renderRows(assignedReqs,"Призначені"):"");
+
+    body.querySelectorAll("tr[data-id]:not([data-assigned])").forEach(tr=>{
+      tr.addEventListener("click",()=>openRequestModal(tr.dataset.id));
+    });
+  }
+
+  async function loadProducts(){
+    const r=await fetch("/api/laundry/products",{credentials:"include"});
+    const rows=await r.json().catch(()=>[]);
+    return rows;
+  }
+
+  // Select all checkbox
+  $("#selectAll").addEventListener("change",(e)=>{
+    const checks=document.querySelectorAll(".reqCheck");
+    checks.forEach(ch=>ch.checked=e.target.checked);
+  });
+
+
+  async function createRun(){
+    console.log("🔵 createRun() викликано");
+    const ids=[...document.querySelectorAll(".reqCheck:checked")].map(x=>x.dataset.id);
+    console.log("Вибрані заявки:", ids);
+    if(!ids.length) return toast("Вибери заявки");
+    
+    const driverId=$("#driver").value;
+    console.log("Вибраний водій:", driverId);
+    if(!driverId) return toast("Вибери водія");
+    
+    const title=($("#runName").value||"Ходка").trim();
+    
+    // Get runDate from first selected request or use today
+    const firstReq=allRequests.find(x=>ids.includes(x.id));
+    const runDate=firstReq?.pickupDate||new Date().toISOString().split('T')[0];
+    
+    // Create run
+    const runPayload={driverId,runNo:1,runDate,title};
+    console.log("Payload ходки:", runPayload);
+    const r1=await fetch("/api/laundry/runs",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(runPayload)});
+    const j1=await r1.json().catch(()=>({}));
+    if(!r1.ok) return toast(j1.error||"Помилка створення ходки");
+    
+    const runId=j1.id;
+    console.log("Ходка створена:", runId);
+    
+    // Assign all requests to this run
+    for(const requestId of ids){
+      const assignPayload={requestId,driverId,runId};
+      console.log("Assign payload:", assignPayload);
+      const rAssign=await fetch("/api/laundry/assign",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(assignPayload)});
+      const jAssign=await rAssign.json().catch(()=>({}));
+      if(!rAssign.ok){
+        console.error(`❌ Помилка призначення заявки ${requestId}:`, jAssign.error);
+        toast(`❌ Помилка призначення заявки: ${jAssign.error}`);
+        return;
+      }
+      console.log(`✅ Заявка ${requestId} призначена`);
+    }
+    
+    toast(`✅ Ходка створена: ${ids.length} заявок призначено`);
+    await loadReq();
+  }
+
+  // Load and render runs in modal
+  let allRuns = [];
+  async function loadRuns(){
+    const r = await fetch("/api/laundry/runs", {credentials:"include"});
+    const rows = await r.json().catch(()=>[]);
+    allRuns = Array.isArray(rows) ? rows : [];
+    renderRunsModal();
+  }
+
+  function renderRunsModal(){
+    const filterText = ($("#filterRunsModal")?.value || "").trim().toLowerCase();
+    const filterDate = $("#filterRunsDate")?.value || "";
+    let list = allRuns;
+    
+    // Фільтр по назві
+    if(filterText){
+      list = list.filter(x => (x.title || "").toLowerCase().includes(filterText));
+    }
+    
+    // Фільтр по даті: показувати ходки, які містять заявки з pickupDate або returnDate = вибраній даті
+    if(filterDate){
+      const matchingRunIds = new Set();
+      allRequests.forEach(req => {
+        if(req.pickupDate === filterDate || req.returnDate === filterDate){
+          if(req.runId) matchingRunIds.add(req.runId);
+        }
+      });
+      list = list.filter(r => matchingRunIds.has(r.id));
+    }
+
+    const el = $("#runsListModal");
+    if(!el) return;
+    
+    if(!list.length){
+      el.innerHTML = `<div class="muted" style="padding:8px">Немає ходок по фільтру</div>`;
+      return;
+    }
+
+    el.innerHTML = list.map(r => {
+      const driverName = r.driverName || r.driverLogin || "—";
+      const runDate = r.runDate || "—";
+      const status = r.status === "closed" ? "✅ Закрита" : "🔵 Відкрита";
+      return `
+        <div style="border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.74);border-radius:12px;padding:10px;margin-bottom:8px;cursor:default">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <div style="font-weight:800;font-size:13px">${escapeHtml(r.title || "Ходка")}</div>
+              <div class="sub">ID: ${escapeHtml(r.id.slice(0,8))} • Водій: <b>${escapeHtml(driverName)}</b></div>
+              <div class="sub">Дата: ${runDate} • ${status}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function showRunsModal(show){
+    $("#runsBack").style.display = show ? "flex" : "none";
+    if(show) loadRuns().catch(()=>{});
+  }
+
+  // MODAL
+  function showReqModal(show){$("#reqBack").style.display=show?"flex":"none"}
+
+  async function openRequestModal(requestId){
+    showReqModal(true);
+    $("#reqContent").innerHTML=`<div class="sub">Завантаження…</div>`;
+
+    const r=await fetch(`/api/laundry/request/${encodeURIComponent(requestId)}/details`,{credentials:"include"});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){
+      $("#reqContent").innerHTML=`<div class="sub">Помилка: ${j.error||"не вдалося завантажити"}</div>`;
+      return;
+    }
+
+    const req=j.request;
+    const invoice=j.invoice;
+    const items=j.invoiceItems||[];
+    const clientItems=j.clientItems||[];
+
+    $("#reqTitle").textContent=`📍 ${req.city||"—"} ${req.address||"—"}`;
+    $("#reqSub").textContent=`ID: ${req.id.slice(0,8)} • Клієнт: ${req.clientName||"—"}`;
+
+    const products=await loadProducts();
+
+    let itemsHtml="";
+    if(invoice){
+      const canAdd=["accepted","onway","inwork","ready"].includes(req.status||"new");
+      itemsHtml=`
+        <div class="box">
+          <h4>🧾 Накладна #${escapeHtml(invoice.id.slice(0,8))}</h4>
+          <div class="line"><span><b>Сума до оплати:</b></span><span class="chip warn">${moneyFmt(invoice.total)} грн</span></div>
+          <div class="line"><span>Статус:</span><span>${invoice.status==="open"?"Відкрита":"Закрита"}</span></div>
+          
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(15,23,42,.08)">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label style="font-size:11px;color:rgba(15,23,42,.62);font-weight:700">Вага (кг)</label>
+              <input 
+                type="number" 
+                id="invTotalWeight" 
+                step="0.01" 
+                placeholder="0.00"
+                value="${Number(invoice.weightKg||0)}"
+                style="padding:8px;font-size:13px;border:1px solid rgba(14,165,233,.35);border-radius:8px;font-weight:600">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label style="font-size:11px;color:rgba(15,23,42,.62);font-weight:700">Мішків</label>
+              <input 
+                type="number" 
+                id="invBags" 
+                step="1" 
+                placeholder="0"
+                value="${Number(invoice.bagsCount||0)}"
+                style="padding:8px;font-size:13px;border:1px solid rgba(14,165,233,.35);border-radius:8px;font-weight:600">
+            </div>
+          </div>
+          <button class="btn small primary" onclick="saveInvoiceFields('${invoice.id}')" style="margin-top:8px;width:100%">💾 Зберегти</button>
+        </div>
+      `;
+
+      if(clientItems.length && canAdd && invoice.status==="open"){
+        itemsHtml+=`<div class="box" style="border:2px solid rgba(14,165,233,.25);background:rgba(14,165,233,.04)">
+          <h4 style="margin:0 0 12px">📋 Перерахунок: клієнт → пральня</h4>
+          <table style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr style="border-bottom:2px solid rgba(15,23,42,.15)">
+                <th style="text-align:left;padding:8px;font-size:12px;color:rgba(15,23,42,.62)">Назва</th>
+                <th style="text-align:center;padding:8px;font-size:12px;color:rgba(15,23,42,.62)">Від клієнта</th>
+                <th style="text-align:center;padding:8px;font-size:12px;color:rgba(14,165,233,1)">При перерахунку</th>
+              </tr>
+            </thead>
+            <tbody>`;
+        
+        clientItems.forEach((it,idx)=>{
+          const val=it.unit==="kg"?moneyFmt(it.weightKg)+" кг":it.qty+" шт";
+          const productMatch = products.find(p=>p.name===it.name);
+          const productId = productMatch ? productMatch.id : "";
+          const unit = it.unit || "pcs";
+          
+          itemsHtml+=`<tr style="border-bottom:1px solid rgba(15,23,42,.08)">
+            <td style="padding:8px;font-size:12px">${escapeHtml(it.name)}</td>
+            <td style="padding:8px;text-align:center;font-size:12px;font-weight:700">${val}</td>
+            <td style="padding:8px;text-align:center">
+              <input 
+                type="number" 
+                class="recountInput"
+                id="recount_${idx}" 
+                data-product-id="${productId}"
+                data-product-name="${escapeHtml(it.name)}"
+                data-unit="${unit}"
+                step="${unit==='kg'?'0.01':'1'}" 
+                placeholder="${unit==='kg'?'кг':'шт'}"
+                style="width:80px;padding:6px;font-size:12px;border:1px solid rgba(14,165,233,.35);border-radius:8px;text-align:center">
+            </td>
+          </tr>`;
+        });
+        
+        itemsHtml+=`</tbody></table>
+          <div style="margin-top:12px;padding:10px;background:rgba(34,197,94,.08);border-radius:12px;border:1px solid rgba(34,197,94,.25)">
+            <button class="btn green" onclick="confirmAllItems('${invoice.id}')" style="width:100%;padding:10px;font-size:13px;font-weight:700">✅ Підтвердити все і перенести в накладну</button>
+          </div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(15,23,42,.10)">
+            <details>
+              <summary style="cursor:pointer;font-size:12px;color:rgba(15,23,42,.62);padding:8px">➕ Додати інший товар (не зі списку клієнта)</summary>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                <select id="modalProd" style="padding:8px;font-size:12px;border:1px solid rgba(14,165,233,.35);border-radius:10px">
+                  ${products.map(p=>`<option value="${p.id}" data-unit="${p.unit}">${escapeHtml(p.name)} (${p.unit})</option>`).join("")}
+                </select>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <input class="input" id="modalQty" type="number" step="1" value="1" placeholder="шт" style="padding:8px;font-size:12px">
+                  <input class="input" id="modalKg" type="number" step="0.01" value="0" placeholder="кг" style="padding:8px;font-size:12px">
+                </div>
+                <input class="input" id="modalPrice" type="number" step="0.01" placeholder="ціна (опційно)" style="padding:8px;font-size:12px">
+                <input class="input" id="modalNote" placeholder="примітка" style="padding:8px;font-size:12px">
+                <button class="btn green" onclick="addItemToInvoice('${invoice.id}')" style="width:100%">＋ Додати</button>
+              </div>
+            </details>
+          </div>
+        </div>`;
+      }else if(clientItems.length){
+        itemsHtml+=`<div class="box"><h4>📋 Здано клієнтом (драфт)</h4>`;
+        clientItems.forEach(it=>{
+          const val=it.unit==="kg"?moneyFmt(it.weightKg)+" кг":it.qty+" шт";
+          itemsHtml+=`<div class="line"><span>${escapeHtml(it.name)}</span><span>${val}</span></div>`;
+        });
+        itemsHtml+=`</div>`;
+      }else if(canAdd && invoice.status==="open"){
+        itemsHtml+=`<div class="box" style="border:2px solid rgba(14,165,233,.25);background:rgba(14,165,233,.04)">
+          <h4 style="margin:0 0 12px">➕ Додати позицію</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <select id="modalProd" style="padding:8px;font-size:12px">
+              ${products.map(p=>`<option value="${p.id}" data-unit="${p.unit}">${escapeHtml(p.name)} (${p.unit})</option>`).join("")}
+            </select>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <input class="input" id="modalQty" type="number" step="1" value="1" placeholder="шт" style="padding:8px;font-size:12px">
+              <input class="input" id="modalKg" type="number" step="0.01" value="0" placeholder="кг" style="padding:8px;font-size:12px">
+            </div>
+            <input class="input" id="modalPrice" type="number" step="0.01" placeholder="ціна (опційно)" style="padding:8px;font-size:12px">
+            <input class="input" id="modalNote" placeholder="примітка" style="padding:8px;font-size:12px">
+            <button class="btn green" onclick="addItemToInvoice('${invoice.id}')" style="width:100%">＋ Додати</button>
+          </div>
+        </div>`;
+      }
+
+      if(items.length){
+        itemsHtml+=`<div class="box"><h4>🧺 Позиції при перерахунку (пральня)</h4>`;
+        items.forEach(it=>{
+          const val=it.unit==="kg"?moneyFmt(it.weightKg)+" кг":it.qty+" шт";
+          const canEdit=canAdd && invoice.status==="open";
+          const editBtn=canEdit?`
+            <div style="display:flex; gap:6px; align-items:center; margin-top:6px">
+              <input class="editQtyInput" id="edit_${it.id}" type="number" step="${it.unit==="kg"?"0.01":"1"}" value="${it.unit==="kg" ? it.weightKg : it.qty}" placeholder="кількість" style="width:80px; padding:6px; font-size:12px; border:1px solid rgba(14,165,233,.35); border-radius:8px">
+              <button class="btn small primary" onclick="updateItemQuantity('${it.id}','${invoice.id}','${it.unit}')" style="padding:6px 10px; font-size:11px">💾 Змінити</button>
+              <button class="btn small danger" onclick="deleteInvoiceItem('${it.id}','${invoice.id}')" style="padding:6px 10px; font-size:11px">🗑</button>
+            </div>
+          `:"";
+          itemsHtml+=`<div class="line" style="align-items:flex-start; justify-content:space-between; flex-wrap:wrap">
+            <span>${escapeHtml(it.name)}</span>
+            <span style="display:flex; flex-direction:column; align-items:flex-end; gap:4px">
+              <div><b>${val}</b> • ${moneyFmt(it.lineTotal)} грн</div>
+              ${editBtn}
+            </span>
+          </div>`;
+        });
+        itemsHtml+=`</div>`;
+      }
+    }else{
+      itemsHtml=`<div class="box"><div class="sub">Накладна ще не створена</div></div>`;
+    }
+
+    // Фото
+    let photoHtml=`<div class="box"><h4>📷 Фото заявки</h4>`;
+    if(req.photo){
+      const url=`/uploads/${req.photo}`;
+      const isImg=/\.(jpe?g|png|webp|gif)$/i.test(req.photo);
+      photoHtml+=`<div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+        <a class="btn small" href="${url}" target="_blank" rel="noopener">📂 Відкрити файл</a>
+        <span class="sub">${escapeHtml(req.photo)}</span>
+      </div>`;
+      if(isImg) photoHtml+=`<img src="${url}" alt="Фото" style="max-width:100%;border-radius:12px;margin-top:8px">`;
+    }else{
+      photoHtml+=`<div class="sub">Фото ще не додано</div>`;
+    }
+    photoHtml+=`<div class="row" style="margin-top:10px;align-items:center">
+      <input class="input" id="modalPhoto" type="file" accept="image/*,.pdf,.doc,.docx" />
+      <button class="btn primary" onclick="uploadReqPhoto('${req.id}')">📤 Завантажити</button>
+    </div></div>`;
+
+    $("#reqContent").innerHTML=`
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>${badgeFor(req.status||"new")}</div>
+          <div class="sub">Створено: ${new Date(req.createdAt).toLocaleString("uk-UA")}</div>
+        </div>
+
+        <div class="box">
+          <h4>⚡ Статус</h4>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <button class="btn small primary" onclick="changeRequestStatus('${req.id}','ready')">📦 Готово до видачі</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h4>📦 Інформація про заявку</h4>
+          <div class="line"><span>Клієнт:</span><span><b>${escapeHtml(req.clientName||"—")}</b></span></div>
+          <div class="line"><span>Забір:</span><span><b>${escapeHtml(req.pickupDate||"—")}</b></span></div>
+          <div class="line"><span>Повернення:</span><span><b>${escapeHtml(req.returnDate||"—")}</b></span></div>
+          <div class="line"><span>Мішки:</span><span><b>${req.bagsCount||0}</b></span></div>
+          <div class="line"><span>Адреса:</span><span><b>${escapeHtml(req.city||"")} ${escapeHtml(req.address||"")}</b></span></div>
+          ${req.note?`<div class="line"><span>Примітка:</span><span>${escapeHtml(req.note)}</span></div>`:""}
+        </div>
+
+        ${itemsHtml}
+        ${photoHtml}
+      </div>
+    `;
+  }
+
+  // Глобальна функція для масового додавання всіх позицій з таблиці перерахунку
+  window.confirmAllItems = async function(invoiceId){
+    const inputs = document.querySelectorAll(".recountInput");
+    let successCount = 0;
+    let skipCount = 0;
+    let errorMsg = null;
+
+    if(!inputs.length){
+      toast("⚠️ Немає позицій для додавання");
+      return;
+    }
+
+    // Чи є хоча б одна заповнена?
+    const hasAny = Array.from(inputs).some(inp => Number(inp.value || 0) > 0);
+    if(!hasAny){
+      toast("⚠️ Вкажи кількість хоча б одної позиції");
+      return;
+    }
+
+    // Завантажуємо поточні items накладної щоб перевірити дублікати
+    const r0 = await fetch(`/api/laundry/invoice/${encodeURIComponent(invoiceId)}`, { credentials:"include" });
+    const j0 = await r0.json().catch(() => ({}));
+    const existingItems = (j0?.items || []);
+    const existingProductIds = new Set(existingItems.map(x => x.productId));
+
+    // Обробляємо кожну позицію
+    for(const input of inputs){
+      const value = Number(input.value || 0);
+      
+      // Пропускаємо порожні
+      if(value <= 0) continue;
+
+      const productId = input.dataset.productId;
+      const productName = input.dataset.productName;
+      const unit = input.dataset.unit;
+
+      if(!productId){
+        errorMsg = `❌ ${productName}: продукт не знайдено в базі`;
+        break;
+      }
+
+      // Перевіримо на дублікат
+      if(existingProductIds.has(productId)){
+        skipCount++;
+        continue;
+      }
+
+      const payload = {
+        productId: productId,
+        qty: unit === "pcs" ? Math.round(value) : 0,
+        weightKg: unit === "kg" ? value : 0,
+        unitPrice: undefined,
+        note: ""
+      };
+
+      const r = await fetch(`/api/laundry/invoice/${encodeURIComponent(invoiceId)}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(payload)
+      });
+
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok){
+        errorMsg = j.error || "Помилка додавання";
+        break;
+      }
+
+      successCount++;
+      input.value = "";
+    }
+
+    if(errorMsg){
+      toast(errorMsg);
+      return;
+    }
+
+    let msg = `✅ Перенесено ${successCount} позицій`;
+    if(skipCount > 0) msg += ` (${skipCount} вже є в накладній)`;
+    msg += `!`;
+    toast(msg);
+
+    // Перезавантажуємо модаль один раз (на кінці)
+    const reqId = allRequests.find(x => x.invoiceId === invoiceId)?.id;
+    if(reqId) await openRequestModal(reqId);
+  };
+
+  // Глобальна функція для додавання позиції до накладної
+  window.addItemToInvoice = async function(invoiceId){
+    const payload={
+      productId:$("#modalProd").value,
+      qty:Number($("#modalQty").value||0),
+      weightKg:Number($("#modalKg").value||0),
+      unitPrice:$("#modalPrice").value.trim()===""?undefined:Number($("#modalPrice").value),
+      note:$("#modalNote").value||""
+    };
+    const r=await fetch(`/api/laundry/invoice/${encodeURIComponent(invoiceId)}/items`,{
+      method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(payload)
+    });
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) return toast(j.error||"Помилка");
+    toast("✅ Позицію додано");
+    $("#modalPrice").value="";$("#modalNote").value="";
+    $("#modalQty").value="1";$("#modalKg").value="0";
+    // reload modal
+    const reqId=allRequests.find(x=>x.invoiceId===invoiceId)?.id;
+    if(reqId) await openRequestModal(reqId);
+  };
+
+  // Глобальна функція для видалення позиції з накладної
+  window.deleteInvoiceItem = async function(itemId, invoiceId){
+    if(!confirm("Видалити цю позицію?")) return;
+    
+    const r=await fetch(`/api/laundry/invoice-item/${encodeURIComponent(itemId)}`,{
+      method:"DELETE",
+      credentials:"include"
+    });
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) return toast(j.error||"Помилка видалення");
+    
+    toast("✅ Позицію видалено");
+    
+    // reload modal
+    const reqId=allRequests.find(x=>x.invoiceId===invoiceId)?.id;
+    if(reqId) await openRequestModal(reqId);
+  };
+
+  // Глобальна функція для оновлення кількості позиції в накладній
+  window.updateItemQuantity = async function(itemId, invoiceId, unit){
+    const input = document.getElementById(`edit_${itemId}`);
+    const newValue = Number(input.value || 0);
+    
+    if(newValue <= 0){
+      toast("❌ Кількість має бути > 0");
+      return;
+    }
+
+    // Для простоти: видаляємо старий item та додаємо новий з новою кількістю
+    // Отримуємо інформацію про item
+    const r0 = await fetch(`/api/laundry/invoice/${encodeURIComponent(invoiceId)}`, { credentials:"include" });
+    const j0 = await r0.json().catch(() => ({}));
+    const item = (j0?.items || []).find(x => x.id === itemId);
+    
+    if(!item){
+      toast("❌ Позицію не знайдено");
+      return;
+    }
+
+    // Видаляємо старий item
+    const rDel = await fetch(`/api/laundry/invoice-item/${encodeURIComponent(itemId)}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    if(!rDel.ok){
+      const jDel = await rDel.json().catch(() => ({}));
+      toast(jDel.error || "Помилка видалення старої позиції");
+      return;
+    }
+
+    // Додаємо новий item з новою кількістю
+    const payload = {
+      productId: item.productId,
+      qty: unit === "pcs" ? Math.round(newValue) : 0,
+      weightKg: unit === "kg" ? newValue : 0,
+      unitPrice: item.unitPrice || undefined,
+      note: item.note || ""
+    };
+
+    const rAdd = await fetch(`/api/laundry/invoice/${encodeURIComponent(invoiceId)}/items`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(payload)
+    });
+
+    const jAdd = await rAdd.json().catch(() => ({}));
+    if(!rAdd.ok){
+      toast(jAdd.error || "Помилка додавання нової позиції");
+      return;
+    }
+
+    toast(`✅ ${item.name}: кількість змінена на ${newValue}`);
+    
+    // reload modal
+    const reqId = allRequests.find(x => x.invoiceId === invoiceId)?.id;
+    if(reqId) await openRequestModal(reqId);
+  };
+
+  // Глобальна функція для збереження ваги та мішків накладної
+  window.saveInvoiceFields = async function(invoiceId){
+    const weightKg = Number($("#invTotalWeight").value || 0);
+    const bagsCount = Number($("#invBags").value || 0);
+    
+    if(weightKg < 0 || bagsCount < 0){
+      toast("❌ Вага та кількість мішків мають бути >= 0");
+      return;
+    }
+    
+    const r = await fetch(`/api/laundry/invoice/${encodeURIComponent(invoiceId)}/fields`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ weightKg, bagsCount })
+    });
+    
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return toast(j.error || "Помилка збереження");
+    
+    toast("✅ Дані збережені");
+    
+    // reload modal to show updated data
+    const reqId = allRequests.find(x => x.invoiceId === invoiceId)?.id;
+    if (reqId) await openRequestModal(reqId);
+  };
+
+  // Глобальна функція для завантаження фото
+  window.uploadReqPhoto = async function(requestId){
+    const fileInput=$("#modalPhoto");
+    const file=fileInput.files[0];
+    if(!file) return toast("Вибери фото");
+
+    const fd=new FormData();
+    fd.append("proof",file);
+
+    const r=await fetch(`/api/laundry/request/${encodeURIComponent(requestId)}/upload-proof`,{
+      method:"POST",credentials:"include",body:fd
+    });
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) return toast(j.error||"Помилка");
+    toast("✅ Фото завантажено");
+    fileInput.value="";
+    await openRequestModal(requestId);
+  }
+
+  // Глобальна функція для зміни статусу (викликається з onclick в HTML)
+  window.changeRequestStatus = async function(requestId, newStatus){
+    const statusNames = {
+      accepted: "✅ Водій забрав брудну білизну",
+      onway: "🚗 Курʼєр виїхав",
+      inwork: "🧺 В роботі",
+      ready: "📦 Готово",
+      delivered: "🏁 Доставлено",
+      canceled: "❌ Скасовано"
+    };
+
+    const r = await fetch(`/api/laundry/request/${encodeURIComponent(requestId)}/status`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ status: newStatus })
+    });
+
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      toast(j.error || "Помилка зміни статусу");
+      return;
+    }
+
+    toast(`✅ Статус змінено: ${statusNames[newStatus] || newStatus}`);
+    await loadReq();
+    await openRequestModal(requestId);
+  };
+
+  $("#reqClose").addEventListener("click",()=>showReqModal(false));
+  $("#reqOk").addEventListener("click",()=>showReqModal(false));
+  $("#reqBack").addEventListener("click",(e)=>{if(e.target===$("#reqBack"))showReqModal(false)});
+
+  $("#runsClose").addEventListener("click",()=>showRunsModal(false));
+  $("#runsOk").addEventListener("click",()=>showRunsModal(false));
+  $("#runsBack").addEventListener("click",(e)=>{if(e.target===$("#runsBack"))showRunsModal(false)});
+  $("#filterRunsModal").addEventListener("input",()=>renderRunsModal());
+  $("#filterRunsDate").addEventListener("change",()=>renderRunsModal());
+  $("#btnClearRunsFilter").addEventListener("click",()=>{
+    $("#filterRunsModal").value="";
+    $("#filterRunsDate").value="";
+    renderRunsModal();
+  });
+
+  $("#btnRefresh").addEventListener("click",()=>Promise.all([loadDrivers(),loadReq()]).catch(()=>toast("Помилка")));
+  $("#btnCreateRun").addEventListener("click",()=>createRun().catch(()=>toast("Помилка")));
+  $("#btnViewRuns").addEventListener("click",()=>showRunsModal(true));
+  $("#btnFilter").addEventListener("click",()=>renderRequests());
+  $("#btnClearFilter").addEventListener("click",()=>{$("#filterPickup").value="";$("#filterReturn").value="";$("#filterClient").value="";$("#laundryStatusFilter").value="";renderRequests()});
+  $("#filterClient").addEventListener("input",()=>renderRequests());
+  $("#laundryStatusFilter").addEventListener("change",()=>renderRequests());
+  $("#btnLogout").addEventListener("click",async()=>{await fetch("/api/auth/logout",{method:"POST",credentials:"include"});location.href="/login";});
+
+  (async()=>{await me();await loadDrivers();await loadReq();})();
+</script>
+</body>
+</html>

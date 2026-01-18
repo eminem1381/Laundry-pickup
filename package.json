@@ -1,0 +1,32 @@
+{
+  "name": "laundry-pickup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node -c server.js",
+    "test": "node --test tests/**/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "mime-types": "^3.0.2",
+    "multer": "^2.0.2",
+    "nanoid": "^5.1.6",
+    "zod": "^4.3.4"
+  },
+  "devDependencies": {
+    "supertest": "^6.3.4"
+  }
+}

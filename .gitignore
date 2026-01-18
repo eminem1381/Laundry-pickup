@@ -1,0 +1,68 @@
+# Залежності
+node_modules/
+package-lock.json
+
+# Змінні оточення (НІКОЛИ не комить!)
+.env
+.env.local
+.env.*.local
+
+# База даних SQLite
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+db.sqlite
+db.sqlite-shm
+db.sqlite-wal
+
+# Завантажені файли
+uploads/*
+!uploads/.gitkeep
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Операційна система
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Редактори
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Тимчасові файли
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# Тестування
+coverage/
+.nyc_output/
+
+# Build output (якщо додаси компіляцію)
+dist/
+build/
+out/
+
+# PM2
+.pm2/
+
+# Windows
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk

@@ -1,0 +1,1853 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Пральня — Driver Pro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#f7fbff;
+      --bg1:#eef3f8;
+      --card:rgba(255,255,255,.78);
+      --stroke:rgba(15,23,42,.10);
+      --text:#0f172a;
+      --muted:rgba(15,23,42,.62);
+      --brand:#1e293b;
+      --brand2:#16a34a;
+      --warn:#d97706;
+      --danger:#b91c1c;
+      --shadow:0 10px 28px rgba(2,8,23,.06);
+      --shadow2:0 6px 18px rgba(2,8,23,.06);
+      --r:14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;overflow-x:hidden}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 12% 10%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(900px 500px at 88% 18%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+    }
+
+    .pattern{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.18;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230ea5e9' stroke-opacity='.10'%3E%3Cpath d='M90 120c0-26 21-47 47-47h70c26 0 47 21 47 47v78c0 26-21 47-47 47h-70c-26 0-47-21-47-47v-78z'/%3E%3Cpath d='M150 118h44c16 0 29 13 29 29v22c0 16-13 29-29 29h-44c-16 0-29-13-29-29v-22c0-16 13-29 29-29z'/%3E%3Cpath d='M320 130c0-30 24-54 54-54s54 24 54 54-24 54-54 54-54-24-54-54z'/%3E%3Cpath d='M330 340h150'/%3E%3Cpath d='M74 350h210'/%3E%3Cpath d='M360 380c0-18 15-33 33-33h58c18 0 33 15 33 33v60c0 18-15 33-33 33h-58c-18 0-33-15-33-33v-60z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:22px 18px 40px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 6px);
+      background:linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.62));
+      box-shadow:var(--shadow2);
+      backdrop-filter: blur(14px);
+      position:sticky;top:12px;z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:8px;min-width:200px}
+    .logo{
+      width:28px;height:28px;border-radius:10px;
+      background:conic-gradient(from 210deg, var(--brand), #38bdf8, #34d399, var(--brand));
+      box-shadow:0 6px 16px rgba(14,165,233,.18);
+      position:relative;overflow:hidden;
+    }
+    .logo::after{
+      content:"";position:absolute;inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform:rotate(22deg);
+    }
+    .brand h1{margin:0;font-size:13px;line-height:1.2;letter-spacing:-0.02em}
+    .brand p{margin:1px 0 0;font-size:10px;color:var(--muted)}
+    .top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+    .pill{
+      display:flex; align-items:center; gap:6px;
+      padding:6px 8px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      font-size:11px;
+      color:var(--muted);
+    }
+    .pill b{color:var(--text)}
+
+    .btn{
+      border:1px solid var(--stroke);
+      background:#ffffff;
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:800;
+      transition:background .12s ease, border-color .12s ease;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none; text-decoration:none; font-size:13px;
+    }
+    .btn:hover{background:#f2f6fa}
+    .btn:active{background:#e9eef4}
+    .btn.primary{border-color:rgba(30,41,59,.32); background:#f4f7fb}
+    .btn.green{border-color:rgba(22,163,74,.3); background:#eef8f1}
+    .btn.warn{border-color:rgba(217,119,6,.30); background:#fbf3e7}
+    .btn.danger{border-color:rgba(185,28,28,.34); background:#faeeee}
+    .btn.small{padding:8px 10px;font-weight:800;font-size:12px}
+    .btn.link{background:transparent}
+    .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90));
+      box-shadow:0 8px 24px rgba(2,8,23,.05);
+      backdrop-filter: blur(8px);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+    }
+    .card .hd h2{margin:0;font-size:14px;letter-spacing:-0.02em}
+    .card .hd .sub{margin:0;font-size:12px;color:var(--muted);font-weight:500}
+    .card .bd{padding:14px 16px 16px}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}
+    .field label{font-size:12px;color:var(--muted)}
+    .input, select, textarea{
+      width:100%;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.84);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font:inherit;
+      transition:.18s border-color, .18s box-shadow;
+    }
+    textarea{min-height:86px;resize:vertical}
+    .input:focus, select:focus, textarea:focus{
+      border-color:rgba(14,165,233,.35);
+      box-shadow:0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .job{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      border-radius:12px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      cursor:pointer;
+      transition:border-color .16s ease, background .16s ease;
+    }
+    .job:hover{
+      border-color:rgba(14,165,233,.30);
+      background:#ffffff;
+    }
+    .jobTop{
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;
+    }
+    .job.pair{gap:6px}
+    .jobId{font-weight:900; letter-spacing:-.02em}
+    .meta{font-size:12px;color:var(--muted)}
+    .addr{font-weight:700}
+    .note{font-size:12px;color:rgba(15,23,42,.72)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .pairRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .pairCol{display:flex;flex-direction:column;gap:4px;min-width:180px}
+    .pairLabel{font-size:12px;color:var(--muted);font-weight:700}
+    .pairMeta{font-size:12.5px;font-weight:800;display:flex;gap:6px;align-items:center}
+    .pairActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn.toggled{border-color:rgba(14,165,233,.35);box-shadow:0 0 0 3px rgba(14,165,233,.14)}
+
+    .badge{font-size:12px; padding:6px 10px; border-radius:10px; border:1px solid rgba(15,23,42,.12); background:#fff; font-weight:900; display:inline-flex; align-items:center; gap:6px; width:max-content;}
+    .b-new{border-color:rgba(30,41,59,.25); background:rgba(30,41,59,.06)}
+    .b-accepted{border-color:rgba(22,163,74,.28); background:rgba(22,163,74,.10)}
+    .b-onway{border-color:rgba(217,119,6,.30); background:rgba(217,119,6,.10)}
+    .b-inwork{border-color:rgba(30,64,175,.25); background:rgba(30,64,175,.08)}
+    .b-ready{border-color:rgba(2,132,199,.28); background:rgba(2,132,199,.10)}
+    .b-delivered{border-color:rgba(22,163,74,.30); background:rgba(22,163,74,.10)}
+    .b-canceled{border-color:rgba(185,28,28,.34); background:rgba(185,28,28,.08)}
+
+    .muted{color:var(--muted)}
+    .kpi{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:1px;
+    }
+    .kpi .k{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:4px;
+      padding:2px 3px;
+      text-align:center;
+    }
+    .k .v{font-size:11px;font-weight:900;letter-spacing:-.03em}
+    .k .t{font-size:9px;color:var(--muted);margin-top:1px}
+
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.86);
+      color:white;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      display:none;
+      z-index:100;
+      max-width:min(720px, calc(100vw - 28px));
+      white-space:pre-wrap;
+    }
+
+    .hint{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.35}
+    .sep{height:1px;background:rgba(15,23,42,.06);margin:10px 0}
+
+    /* MODAL */
+    .modalBack{
+      position:fixed; inset:0;
+      background:rgba(2,8,23,.65);
+      backdrop-filter: blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:90; /* Above route overlay (70) and close button (80) */
+      padding:18px;
+      overflow-y:auto;
+    }
+    .modal{
+      width:min(980px, 100%);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.75));
+      box-shadow:0 26px 90px rgba(2,8,23,.22);
+      overflow:hidden;
+      max-height:calc(100vh - 40px);
+      display:flex;
+      flex-direction:column;
+    }
+    .modal .mh{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .mh .ttl{display:flex; flex-direction:column; gap:2px}
+    .mh h3{margin:0; font-size:14px; letter-spacing:-0.02em}
+    .mh p{margin:0; font-size:12px; color:var(--muted)}
+    .modal .mb{padding:14px 16px 16px; overflow-y:auto}
+    .modal .mf{
+      padding:12px 16px;
+      border-top:1px solid rgba(15,23,42,.06);
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .box{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.72);
+      border-radius:16px;
+      padding:12px;
+      margin-top:12px;
+    }
+    .box h4{margin:0 0 8px; font-size:13px}
+    .box .line{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed rgba(15,23,42,.10)}
+    .box .line:last-child{border-bottom:none}
+
+    .chip{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:13px;
+      font-weight:800;
+    }
+    .chip.good{border-color:rgba(34,197,94,.25); background:rgba(34,197,94,.10)}
+    .chip.bad{border-color:rgba(239,68,68,.25); background:rgba(239,68,68,.10)}
+    .chip.warn{border-color:rgba(245,158,11,.25); background:rgba(245,158,11,.10)}
+    
+    .box{border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.72);border-radius:16px;padding:12px;margin-top:12px}
+    .box h4{margin:0 0 8px;font-size:13px}
+    .box h5{margin:0 0 8px;font-size:12px;font-weight:700}
+    .contact-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(15,23,42,.06)}
+    .contact-item:last-child{border-bottom:none}
+    .contact-label{font-size:12px;color:var(--muted);min-width:80px}
+    .contact-value{font-size:12px;font-weight:600}
+    .contact-value a{color:var(--brand);text-decoration:none;cursor:pointer}
+    .contact-value a:hover{text-decoration:underline}
+
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 2px 0}
+    .tab{border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.62);border-radius:999px;padding:8px 10px;font-weight:800;font-size:12px;cursor:pointer;transition:background .16s ease, border-color .16s ease}
+    .tab:hover{background:#f2f6fa}
+    .tab.active{border-color:rgba(30,41,59,.32);background:#f4f7fb}
+    .hidden{display:none !important}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      header{position:sticky; top:8px}
+      .kpi{grid-template-columns: repeat(2, 1fr)}
+    }
+  </style>
+    <!-- Tabs -->
+    <style>
+      /* Hide header-embedded trigger; use floating open button instead */
+      .mobileOnly{display:none}
+
+      /* Base hidden state for close button; shown only when overlay is open */
+      .overlayCloseBtn{display:none}
+
+      /* Show close button only when overlay is open */
+      #routeToggle:checked ~ .overlayCloseBtn{display:inline-flex !important}
+
+      /* Show open button only when overlay is closed */
+      .overlayOpenBtn{display:inline-flex}
+      #routeToggle:checked ~ .overlayOpenBtn{display:none}
+
+      /* Overlay panel: bottom-fixed, 80vh, scroll inside; applies at all widths */
+      #routeToggle:checked ~ .container #tab-route{
+        position:fixed; left:0; right:0; bottom:0; height:80vh; z-index:70;
+        background:linear-gradient(180deg, var(--bg0), var(--bg1));
+        overflow:auto; padding:8px 10px 16px;
+        box-shadow:0 -16px 40px rgba(2,8,23,.18);
+        border-top-left-radius:12px; border-top-right-radius:12px;
+      }
+      /* Hide header, stats, nav, and filter rows while overlay is open */
+      #routeToggle:checked ~ .container header{display:none}
+      #routeToggle:checked ~ .container > .card:first-of-type{display:none}
+      #routeToggle:checked ~ .container .nav{display:none}
+      #routeToggle:checked ~ .container #tab-route .card .hd .row{display:none}
+      #routeToggle:checked ~ .container #tab-route .card .bd > .row{display:none}
+      /* Ensure visibility even if tab-route was hidden by tabs JS */
+      #routeToggle:checked ~ .container #tab-route.hidden{display:block !important}
+
+      /* Mobile refinements */
+      @media (max-width: 980px){
+        .grid{grid-template-columns:1fr}
+        header{padding:6px 8px}
+        .job{padding:10px}
+        .card .bd{padding:10px 12px 12px}
+        .card .hd{padding:12px 12px 8px}
+      }
+    </style>
+
+  </head>
+  <body>
+  <div class="pattern"></div>
+  <div class="toast" id="toast"></div>
+  <!-- Mobile route overlay toggle (no JS) -->
+  <input id="routeToggle" type="checkbox" style="display:none" />
+  <label for="routeToggle" class="overlayCloseBtn btn danger small" style="position:fixed; top:10px; right:10px; z-index:80">✕ Закрити маршрут</label>
+  <!-- Always-on top open button -->
+  <label for="routeToggle" class="overlayOpenBtn btn primary small" title="Маршрут" style="position:fixed; top:10px; right:10px; z-index:85">🗺 Маршрут</label>
+
+  <!-- MODAL: Деталі заявки -->
+  <div class="modalBack" id="detailsBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="detailsTitle">Деталі заявки</h3>
+          <p id="detailsSub">Накладна, контакти та статус</p>
+        </div>
+        <button class="btn" id="detailsClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <input type="hidden" id="quickReqId" />
+        <!-- Швидкі дії у модалі -->
+        <div class="box" id="quickActionsBox">
+          <h4>⚡ Швидкі дії</h4>
+          <div class="row">
+            <button class="btn primary" id="btnAccept">✅ Водій забрав брудну білизну</button>
+            <button class="btn warn" id="btnPickupPostponed">⏳ Забір перенесений</button>
+            <button class="btn green" id="btnDeliver">✅ Доставлено</button>
+            <button class="btn warn" id="btnNotDelivered">⚠️ Доставка перенесена</button>
+          </div>
+          
+          <div style="margin-top:12px">
+            <h5 style="margin:0 0 8px; font-size:12px">💰 Отримати оплату</h5>
+            <div class="row">
+              <div class="field" style="flex:1;min-width:120px">
+                <label style="font-size:11px">Сума (грн)</label>
+                <input class="input" id="payAmount" type="number" step="0.01" placeholder="0.00" style="padding:8px" />
+              </div>
+              <div class="field" style="flex:1;min-width:100px">
+                <label style="font-size:11px">Спосіб</label>
+                <select class="input" id="payMethod" style="padding:8px">
+                  <option value="cash">Готівка</option>
+                  <option value="card">Карта</option>
+                </select>
+              </div>
+              <div style="align-self:flex-end">
+                <button class="btn green" id="btnCollectPay" style="padding:8px 10px;font-size:11px">Оплата</button>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top:12px">
+            <h5 style="margin:0 0 8px; font-size:12px">📷 Фото</h5>
+            <input class="input" id="proofPhoto" type="file" accept="image/*" capture="environment" />
+            <button class="btn primary" id="btnUploadProof" style="margin-top:8px;width:100%">📤 Завантажити фото</button>
+          </div>
+        </div>
+
+        <div id="detailsContent">
+          <div class="muted">Завантаження…</div>
+        </div>
+        
+        <!-- Контакти точки доставки -->
+        <div class="box" id="contactsBox" style="display:none">
+          <h4>📞 Контакти точки доставки</h4>
+          <div id="contactsContent"></div>
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="detailsOk">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Driver Pro ∙ Додаток для водіїв</h1>
+          <p>Маршрут, GPS, оплата, фото ✨</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <label for="routeToggle" class="btn small primary mobileOnly">🗺 Маршрут</label>
+        <div class="pill" id="pillMe">Перевіряю…</div>
+        <button class="btn warn small" id="btnGps">📍 GPS: вимкнено</button>
+        <button class="btn primary" id="btnRefresh">⟳</button>
+        <a class="btn" href="/login">↩</a>
+      </div>
+    </header>
+
+    <!-- Статистика -->
+    <div class="card" style="margin-top:8px">
+      <div class="hd" style="padding:6px 10px 4px">
+        <div>
+          <h2 style="font-size:12px">Статистика за сьогодні</h2>
+          <p class="sub" style="font-size:10px;margin-top:1px">Доставки + зібрані кошти</p>
+        </div>
+      </div>
+      <div class="bd" style="padding:4px 10px 6px">
+        <div class="kpi">
+          <div class="k"><div class="v" id="kTotal">0</div><div class="t">Всього заявок</div></div>
+          <div class="k"><div class="v" id="kPending">0</div><div class="t">В процесі</div></div>
+          <div class="k"><div class="v" id="kDelivered">0</div><div class="t">Доставлено</div></div>
+          <div class="k"><div class="v" id="kCash">0 грн</div><div class="t">Зібрано коштів</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="tab active" data-tab="tab-route">🚗 Маршрут</button>
+      <button class="tab" data-tab="tab-workdays">📅 Календар робочих днів</button>
+    </div>
+
+    <!-- ВКЛАДКА: Маршрут -->
+    <section id="tab-route">
+      <div class="card">
+        <div class="hd">
+          <div>
+            <h2>Мої заявки</h2>
+            <p class="sub">Призначені тобі пральнею</p>
+          </div>
+          <div class="row">
+            <select class="input" id="filter" style="min-width:180px">
+              <option value="active" selected>Активні</option>
+              <option value="all">Всі</option>
+              <option value="new">Забір брудної білизни</option>
+              <option value="accepted">Прийняті</option>
+              <option value="inwork">В Роботі</option>
+              <option value="ready">Готово</option>
+              <option value="onway">В маршруті</option>
+              <option value="delivered">Доставлено</option>
+              <option value="pickup_postponed">Забір перенесений</option>
+              <option value="not_delivered">Доставка перенесена</option>
+            </select>
+            <button class="btn small" id="btnMergePairs" type="button">🔗 Злиття пар: вимк.</button>
+          </div>
+        </div>
+
+        <div class="bd">
+          <div class="row">
+            <div class="field">
+              <label>Фільтр по ходках</label>
+              <select class="input" id="filterRun">
+                <option value="">Усі ходки</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Дата забору</label>
+              <input class="input" id="filterPickup" type="date" />
+            </div>
+            <div class="field">
+              <label>Дата повернення</label>
+              <input class="input" id="filterReturn" type="date" />
+            </div>
+            <div style="align-self:flex-end">
+              <button class="btn green" id="btnAcceptedInwork" type="button">Виїхав на маршрут</button>
+              <button class="btn warn" id="btnReadyOnway" type="button">🚗 Завершив маршрут</button>
+            </div>
+          </div>
+
+          <div class="list" id="list">
+            <div class="muted">Натисни «⟳ Оновити»…</div>
+          </div>
+
+          <div class="hint">
+            Натисни на заявку щоб побачити деталі, накладну та суму до оплати
+          </div>
+        </div>
+      </section>
+      
+    </section>
+
+    <!-- TAB: Календар робочих днів -->
+    <section id="tab-workdays" class="hidden">
+      <div class="grid">
+        <aside class="card" style="width:100%">
+          <div class="hd">
+            <div>
+              <h2>Календар робочих днів</h2>
+              <p class="sub">Відміть потрібні дні за місяць і збережи</p>
+            </div>
+            <button class="btn small" id="btnRefreshWorkdays">⟳</button>
+          </div>
+
+          <div class="bd">
+            <div class="muted" style="font-size:12px; margin-bottom:8px">Познач кілька дат (макс. 45) за наступні 45 днів і натисни “Зберегти”.</div>
+            <div id="workdayCalendar" class="list" style="max-height:260px; overflow:auto; border:1px solid rgba(15,23,42,.08); border-radius:14px; padding:10px; background:rgba(255,255,255,.78)">
+              <div class="muted">Завантажую дати…</div>
+            </div>
+            <div class="row" style="margin-top:10px; justify-content:flex-end">
+              <button class="btn primary" id="btnSaveWorkdays" type="button">💾 Зберегти</button>
+            </div>
+
+            <div id="workdayList" class="list" style="margin-top:12px">
+              <div class="muted">Натисни “⟳” щоб оновити збережені дати</div>
+            </div>
+
+            <div style="margin-top:12px; border-top:1px solid rgba(15,23,42,.06); padding-top:10px">
+              <h4 style="margin:0 0 10px; font-size:13px; font-weight:800">📊 Заплановані візити</h4>
+              <table style="width:100%; border-collapse:separate; border-spacing:0; border:1px solid rgba(15,23,42,.12); border-radius:14px; overflow:hidden; background:rgba(255,255,255,.85); box-shadow:0 4px 12px rgba(2,8,23,.06)">
+                <thead>
+                  <tr style="background:linear-gradient(180deg, rgba(14,165,233,.12), rgba(14,165,233,.06))">
+                    <th style="padding:12px 14px; font-size:12px; font-weight:900; text-align:left; color:rgba(15,23,42,.75); border-bottom:2px solid rgba(14,165,233,.25)">Дата</th>
+                    <th style="padding:12px 14px; font-size:12px; font-weight:900; text-align:center; color:rgba(15,23,42,.75); border-bottom:2px solid rgba(14,165,233,.25); border-left:1px solid rgba(15,23,42,.08)">Візитів</th>
+                    <th style="padding:12px 14px; font-size:12px; font-weight:900; text-align:right; color:rgba(15,23,42,.75); border-bottom:2px solid rgba(14,165,233,.25); border-left:1px solid rgba(15,23,42,.08)">Вага (кг)</th>
+                    <th style="padding:12px 14px; font-size:12px; font-weight:900; text-align:right; color:rgba(15,23,42,.75); border-bottom:2px solid rgba(14,165,233,.25); border-left:1px solid rgba(15,23,42,.08)">ЗП (грн)</th>
+                  </tr>
+                </thead>
+                <tbody id="workdayVisits"><tr><td colspan="4" style="padding:12px; text-align:center; color:rgba(15,23,42,.62); font-size:12px">Немає даних</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  <script>
+    const $ = (s)=>document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    const toast = (msg)=>{
+      const el = $("#toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> el.style.display="none", 2600);
+    };
+
+    function escapeHtml(s){
+      return String(s||"")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;");
+    }
+
+    function badgeFor(status){
+      const map = {
+        new: ["b-new","🆕 Забір брудної білизни"],
+        accepted: ["b-accepted","✅ Водій забрав брудну білизну"],
+        onway: ["b-onway","🚗 В маршруті"],
+        inwork: ["b-inwork","🧺 В роботі"],
+        ready: ["b-ready","📦 Готово"],
+        delivered: ["b-delivered","🏁 Доставлено"],
+        not_delivered: ["b-canceled","⚠️ Доставка перенесена"],
+        pickup_postponed: ["b-canceled","⏳ Забір перенесений"],
+        canceled: ["b-canceled","❌ Скасовано"],
+      };
+      const x = map[status] || ["","—"];
+      return `<span class="badge ${x[0]}">${x[1]}</span>`;
+    }
+
+    function moneyFmt(n){
+      const x = Number(n || 0);
+      return x.toLocaleString("uk-UA", { maximumFractionDigits: 2 });
+    }
+
+    function addrToLink(addrText){
+      const q = encodeURIComponent(addrText);
+      return {
+        maps: `https://www.google.com/maps/search/?api=1&query=${q}`,
+        waze: `https://waze.com/ul?q=${q}&navigate=yes`
+      };
+    }
+
+    function isoToday(){
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${d.getFullYear()}-${m}-${dd}`;
+    }
+
+    const MERGE_KEY = "driver_merge_pairs";
+    let mergePairs = localStorage.getItem(MERGE_KEY) === "1";
+    
+      // Salary rates for current driver
+      let userSalaryPerVisit = 50;
+      let userSalaryPerKg = 1;
+    
+    function applyMergeBtnState(){
+      const btn = $("#btnMergePairs");
+      if(!btn) return;
+      btn.textContent = mergePairs ? "🔗 Злиття пар: увімк." : "🔗 Злиття пар: вимк.";
+      btn.classList.toggle("toggled", mergePairs);
+    }
+
+    async function apiMe(){
+      const r = await fetch("/api/auth/me", { credentials:"include" });
+      return r.json();
+    }
+
+    function setMe(me){
+      if(!me?.ok){
+        $("#pillMe").innerHTML = `Статус: <b>не увійшли</b>`;
+        toast("Потрібно увійти через /login");
+        return false;
+      }
+      $("#pillMe").innerHTML = `Ви: <b>${escapeHtml(me.name || me.login)}</b>`;
+      if(me.role !== "driver"){
+        toast("Це кабінет водія. Увійди користувачем з роллю driver.");
+          // Load salary rates
+          userSalaryPerVisit = me.salaryPerVisit || 50;
+          userSalaryPerKg = me.salaryPerKg || 1;
+        return false;
+      }
+      return true;
+    }
+
+    function updateLocalStats(list, today){
+      const scoped = (list || []).filter(x => (x.pickupDate === today) || (x.returnDate === today));
+      const total = scoped.length;
+      const delivered = scoped.filter(x => (x.status || "new") === "delivered").length;
+      const pending = scoped.filter(x => !["delivered","not_delivered","canceled"].includes((x.status || "new"))).length;
+
+      $("#kTotal").textContent = total;
+      $("#kPending").textContent = pending;
+      $("#kDelivered").textContent = delivered;
+    }
+
+    async function loadStats(){
+      const r = await fetch("/api/driver/stats", { credentials:"include" });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok) return;
+
+      $("#kCash").textContent = moneyFmt(j.collected || 0) + " грн";
+    }
+
+    let allRequests = [];
+    async function loadJobs(){
+      const filter = $("#filter").value;
+      const filterRun = $("#filterRun").value;
+      const filterPickup = $("#filterPickup").value;
+      const filterReturn = $("#filterReturn").value;
+      const today = isoToday();
+
+      const r = await fetch("/api/driver/requests", { credentials:"include" });
+      const rows = await r.json().catch(()=>[]);
+      if(!r.ok){
+        toast(rows?.error || "Помилка завантаження заявок");
+        $("#list").innerHTML = `<div class="muted">Помилка завантаження</div>`;
+        return;
+      }
+
+      let list = Array.isArray(rows) ? rows : [];
+      allRequests = list;
+
+      updateLocalStats(allRequests, today);
+
+      // Заповнити список ходок з отриманих заявок і зберегти попередній вибір
+      const prevRun = $("#filterRun").value;
+      allRuns.clear();
+      list.forEach(x => {
+        if(x.runId) allRuns.add(x.runId);
+      });
+      updateRunsDropdown(prevRun);
+
+      if(filterPickup || filterReturn){
+        list = list.filter(x => {
+          const pickupMatch = filterPickup ? (x.pickupDate || "") === filterPickup : false;
+          const returnMatch = filterReturn ? (x.returnDate || "") === filterReturn : false;
+          return pickupMatch || returnMatch;
+        });
+      } else {
+        // Статус-залежна фільтрація по датам:
+        // - Статус "new": показуємо тільки по pickupDate (дата забору)
+        // - Статус "ready": показуємо тільки по returnDate (дата повернення)
+        // - Інші статуси: показуємо по обом датам
+        list = list.filter(x => {
+          const status = String(x.status || "new");
+          if(status === "new") {
+            return (x.pickupDate === today);
+          } else if(status === "ready") {
+            return (x.returnDate === today);
+          } else {
+            return (x.pickupDate === today) || (x.returnDate === today);
+          }
+        });
+      }
+
+      if(filter === "active"){
+        list = list.filter(x => !["delivered","not_delivered","canceled"].includes((x.status||"new")));
+      }else if(filter !== "all"){
+        list = list.filter(x => (x.status||"new") === filter);
+      }
+
+      if(filterRun) list = list.filter(x => (x.runId || "") === filterRun);
+
+      // групуємо парні заявки поруч
+      list.sort((a, b) => {
+        const kA = a.pairId || a.pairKey || a.id;
+        const kB = b.pairId || b.pairKey || b.id;
+        if (kA === kB) {
+          return (a.pickupDate || "").localeCompare(b.pickupDate || "") ||
+                 (a.returnDate || "").localeCompare(b.returnDate || "") ||
+                 a.id.localeCompare(b.id);
+        }
+        return kA.localeCompare(kB);
+      });
+
+      const el = $("#list");
+      if(!list.length){
+        el.innerHTML = `<div class="muted">Немає заявок по фільтру</div>`;
+        return;
+      }
+
+      // карта парних заявок тільки серед відфільтрованих
+      const pairLookup = new Map();
+      const listMap = new Map();
+      list.forEach(r => {
+        listMap.set(r.id, r);
+        if(!r.pairId) return;
+        const arr = pairLookup.get(r.pairId) || [];
+        arr.push(r);
+        pairLookup.set(r.pairId, arr);
+      });
+
+      const todayFlagsFor = (req) => {
+        const flags = [];
+        if(req.pickupDate === today) flags.push("Забрати");
+        if(req.returnDate === today) flags.push("Доставити");
+        return flags;
+      };
+
+      const renderSingle = (x, routeNum) => {
+        const addr = `${(x.city||"").trim()} ${(x.address||"").trim()}`.trim() || "—";
+        const nav = addrToLink(addr);
+        const pickup = x.pickupDate ? `Забір: <b>${escapeHtml(x.pickupDate)}</b>` : "";
+        const ret = x.returnDate ? `Повернення: <b>${escapeHtml(x.returnDate)}</b>` : "";
+        const bags = (x.bagsCount!=null) ? `Мішки: <b>${escapeHtml(x.bagsCount)}</b>` : "";
+
+        const todayFlags = todayFlagsFor(x);
+        if(x.pairId && pairLookup.has(x.pairId)){
+          const partner = (pairLookup.get(x.pairId) || []).find(p => p.id !== x.id);
+          if(partner){
+            if(partner.pickupDate === today) todayFlags.push("Забрати (пара)");
+            if(partner.returnDate === today) todayFlags.push("Доставити (пара)");
+          }
+        }
+        const todayTag = todayFlags.length ? `<span class="chip warn">Сьогодні: ${escapeHtml(todayFlags.join(" + "))}</span>` : "";
+
+        const note = (x.note||"").trim();
+        const noteHtml = note ? `<div class="note">📝 ${escapeHtml(note)}</div>` : "";
+        const isPaid = x.isPaidToDriver ? `<span class="chip good">💰 Оплачено</span>` : "";
+
+        let pairChip = "";
+        if(x.pairId){
+          const partner = (pairLookup.get(x.pairId) || []).find(p => p.id !== x.id);
+          const roleLabel = x.pairRole === "delivery" ? "Доставка" : "Забір";
+          const partnerInfo = partner ? ` ∙ ID ${escapeHtml(partner.id.slice(0,8))}` : "";
+          pairChip = `<span class="chip">🔗 ${escapeHtml(roleLabel)}${partnerInfo}</span>`;
+        }
+
+        const routeNumBadge = routeNum ? `<span class="chip" style="font-size:14px; font-weight:900; padding:8px 12px; background:linear-gradient(135deg, rgba(14,165,233,.22), rgba(34,197,94,.18)); border-color:rgba(14,165,233,.35)">#${routeNum}</span>` : "";
+
+        return `
+          <div class="job single" data-id="${escapeHtml(x.id)}">
+            <div class="jobTop">
+              <div>
+                <div class="jobId">${routeNumBadge} ${badgeFor(x.status||"new")} <span style="margin-left:8px">${escapeHtml(addr)}</span></div>
+                <div class="meta">Клієнт: <b>${escapeHtml(x.clientName||"—")}</b></div>
+                ${pairChip}
+              </div>
+              <div class="actions">
+                ${todayTag}
+                ${isPaid}
+                <a class="btn small" href="${nav.maps}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🗺 Maps</a>
+                <a class="btn small" href="${nav.waze}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🚗 Waze</a>
+              </div>
+            </div>
+
+            <div class="meta">${pickup} ${pickup && ret ? " ∙ " : ""}${ret} ${(pickup||ret) && bags ? " ∙ " : ""}${bags}</div>
+            ${noteHtml}
+          </div>
+        `;
+      };
+
+      const renderPair = (pairList, routeNum) => {
+        const [a, b] = pairList;
+        const addr = `${(a.city||"").trim()} ${(a.address||"").trim()}`.trim() || "—";
+        const nav = addrToLink(addr);
+        const todayFlags = [...new Set([...todayFlagsFor(a), ...todayFlagsFor(b)])];
+        const todayTag = todayFlags.length ? `<span class="chip warn">Сьогодні: ${escapeHtml(todayFlags.join(" + "))}</span>` : "";
+
+        const column = (req) => {
+          const roleLabel = req.pairRole === "delivery" ? "Доставка" : "Забір";
+          const dates = [req.pickupDate ? `Забір: ${escapeHtml(req.pickupDate)}` : "", req.returnDate ? `Повернення: ${escapeHtml(req.returnDate)}` : ""].filter(Boolean).join(" ∙ ");
+          const bags = (req.bagsCount!=null) ? `Мішки: ${escapeHtml(req.bagsCount)}` : "";
+          const note = (req.note||"").trim();
+          const noteHtml = note ? `<div class="note">📝 ${escapeHtml(note)}</div>` : "";
+          const isPaid = req.isPaidToDriver ? `<span class="chip good">💰 Оплачено</span>` : "";
+
+          return `
+            <div class="pairCol">
+              <div class="pairLabel">${escapeHtml(roleLabel)}</div>
+              <div class="pairMeta">${badgeFor(req.status||"new")} ${dates}</div>
+              <div class="meta">${bags}</div>
+              ${isPaid}
+              ${noteHtml}
+              <div class="pairActions">
+                <button class="btn small primary" data-req="${escapeHtml(req.id)}">Деталі</button>
+              </div>
+            </div>
+          `;
+        };
+
+        const routeNumBadge = routeNum ? `<span class="chip" style="font-size:14px; font-weight:900; padding:8px 12px; background:linear-gradient(135deg, rgba(14,165,233,.22), rgba(34,197,94,.18)); border-color:rgba(14,165,233,.35)">#${routeNum}</span>` : "";
+
+        return `
+          <div class="job pair" data-pair="${escapeHtml(a.pairId||a.pairKey||"pair")}">
+            <div class="jobTop">
+              <div>
+                <div class="jobId">${routeNumBadge} 🔗 Пара ∙ ${escapeHtml(addr)}</div>
+                <div class="meta">Клієнт: <b>${escapeHtml(a.clientName||b.clientName||"—")}</b></div>
+              </div>
+              <div class="actions">
+                ${todayTag}
+                <a class="btn small" href="${nav.maps}" target="_blank" rel="noopener">🗺 Maps</a>
+                <a class="btn small" href="${nav.waze}" target="_blank" rel="noopener">🚗 Waze</a>
+              </div>
+            </div>
+            <div class="pairRow">
+              ${column(a)}
+              ${column(b)}
+            </div>
+          </div>
+        `;
+      };
+
+      const usedPairs = new Set();
+      const cards = [];
+      let routeNum = 1;
+      for (const x of list) {
+        if (mergePairs && x.pairId) {
+          if (usedPairs.has(x.pairId)) continue;
+          const members = (pairLookup.get(x.pairId) || []).filter(p => listMap.has(p.id));
+          if (members.length >= 2) {
+            usedPairs.add(x.pairId);
+            cards.push(renderPair(members.slice(0,2), routeNum));
+            routeNum++;
+            continue;
+          }
+        }
+        cards.push(renderSingle(x, routeNum));
+        routeNum++;
+      }
+
+      el.innerHTML = cards.join("");
+
+      el.querySelectorAll('.job.single').forEach(job=>{
+        job.addEventListener("click", ()=>{
+          const id = job.getAttribute("data-id");
+          $("#quickReqId").value = id;
+          openDetails(id);
+        });
+      });
+
+      el.querySelectorAll('[data-req]').forEach(btn=>{
+        btn.addEventListener("click", (e)=>{
+          e.stopPropagation();
+          const id = btn.getAttribute("data-req");
+          $("#quickReqId").value = id;
+          openDetails(id);
+        });
+      });
+    }
+
+    // ---- Workdays (self-service calendar)
+    let workdaysCache = [];
+    let selectedWorkdays = new Set();
+
+    async function loadWorkdays(){
+      const r = await fetch("/api/driver/workdays", { credentials:"include" });
+      const days = await r.json().catch(()=>[]);
+      if(!r.ok){
+        toast(days?.error || "Помилка завантаження робочих днів");
+        return;
+      }
+      workdaysCache = Array.isArray(days) ? days.slice().sort() : [];
+      calendarSelection = new Set();
+      calendarMonth = new Date();
+      renderCalendar();
+      renderWorkdays();
+      renderWorkdayVisits();
+    }
+
+    function renderWorkdays(){
+      const box = document.getElementById("workdayList");
+      if(!box) return;
+      if(!workdaysCache.length){
+        box.innerHTML = `<div class="muted">Немає робочих дат</div>`;
+        return;
+      }
+      box.innerHTML = workdaysCache.map((d)=>`
+        <div class="job" style="cursor:default;gap:6px" data-date="${d}">
+          <div class="jobTop" style="align-items:center">
+            <div class="jobId">📅 ${d}</div>
+            <div class="actions">
+              <button class="btn small danger" data-action="del" data-date="${d}">🗑 Видалити</button>
+            </div>
+          </div>
+          <div class="meta">Водій буде доступний у цей день</div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-action='del']").forEach((btn)=>{
+        btn.addEventListener("click", async (e)=>{
+          e.stopPropagation();
+          const date = btn.dataset.date;
+          const r = await fetch(`/api/driver/workdays/${encodeURIComponent(date)}`, {
+            method: "DELETE",
+            credentials: "include"
+          });
+          const j = await r.json().catch(()=>({}));
+          if(!r.ok){
+            toast(j.error || "Помилка видалення");
+            return;
+          }
+          workdaysCache = workdaysCache.filter((x)=>x !== date);
+          calendarSelection.delete(date);
+          renderCalendar();
+          renderWorkdays();
+          renderWorkdayVisits();
+          toast("✅ Видалено день");
+        });
+      });
+    }
+
+    function dateRange(days=45){
+      const arr=[];
+      const start = new Date();
+      for(let i=0;i<days;i++){
+        const d = new Date(start);
+        d.setDate(start.getDate()+i);
+        const iso = d.toISOString().slice(0,10);
+        arr.push(iso);
+      }
+      return arr;
+    }
+
+    let calendarMonth = new Date();
+    let calendarSelection = new Set();
+
+    function renderCalendar(){
+      const box = document.getElementById("workdayCalendar");
+      if(!box) return;
+
+      const year = calendarMonth.getFullYear();
+      const month = calendarMonth.getMonth();
+      const monthNames = ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
+      const monthName = monthNames[month];
+      const dayNames = ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"];
+
+      // Генеруємо календар (починаючи з понеділка)
+      let html = `<div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <button class="btn small" id="calPrev">◀</button>
+          <div style="font-weight:900;font-size:14px;text-align:center;flex:1">${monthName} ${year}</div>
+          <button class="btn small" id="calNext">▶</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px">`;
+      dayNames.forEach(d => {
+        html += `<div style="text-align:center;font-weight:900;font-size:11px;color:rgba(15,23,42,.65);padding:6px 0">${d}</div>`;
+      });
+      html += `</div>
+
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">`;
+
+      // 35 клітинок календаря (7×5)
+      const firstDay = new Date(year, month, 1);
+      const startDate = new Date(firstDay);
+      const dayOfWeek = firstDay.getDay();
+      const offsetDays = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+      startDate.setDate(startDate.getDate() - offsetDays);
+
+      const today = new Date().toISOString().slice(0,10);
+
+      for(let i=0; i<35; i++){
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + i);
+        const dateStr = d.toISOString().slice(0,10);
+        const isCurrentMonth = d.getMonth() === month;
+        const isSelected = calendarSelection.has(dateStr);
+        const isWorkday = workdaysCache.includes(dateStr);
+        const isToday = dateStr === today;
+
+        let bgColor = "rgba(255,255,255,.7)";
+        let borderColor = "rgba(15,23,42,.08)";
+        let textColor = "inherit";
+        let cursor = "default";
+        let opacity = "1";
+
+        if(!isCurrentMonth) opacity = "0.35";
+        if(isWorkday) bgColor = "rgba(34,197,94,.14)";
+        if(isSelected) {
+          bgColor = "rgba(14,165,233,.22)";
+          borderColor = "rgba(14,165,233,.35)";
+        }
+        if(isToday && isCurrentMonth) borderColor = "rgba(245,158,11,.35)";
+
+        const clickable = isCurrentMonth ? `data-datecell="${dateStr}"` : "";
+        if(isCurrentMonth) cursor = "pointer";
+
+        html += `<div ${clickable} style="
+          padding:8px;
+          border:1px solid ${borderColor};
+          border-radius:10px;
+          background:${bgColor};
+          text-align:center;
+          font-weight:700;
+          font-size:13px;
+          cursor:${cursor};
+          opacity:${opacity};
+          transition:.12s all;
+          user-select:none;
+        " onclick="this.dataset.datecell && toggleCalendarDate('${dateStr}')">
+          ${d.getDate()}
+        </div>`;
+      }
+
+      html += `</div>`;
+      html += `<div style="margin-top:12px;font-size:12px;color:rgba(15,23,42,.62);text-align:center">Вибрано: <b>${calendarSelection.size}</b> дат (макс. 45)</div>`;
+      html += `</div>`;
+
+      box.innerHTML = html;
+
+      // Навігація місяців
+      document.getElementById("calPrev")?.addEventListener("click", ()=>{
+        calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
+        renderCalendar();
+      });
+
+      document.getElementById("calNext")?.addEventListener("click", ()=>{
+        calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
+        renderCalendar();
+      });
+
+      // Оновлюємо кнопку Зберегти
+      const saveBtn = document.getElementById("btnSaveWorkdays");
+      if(saveBtn){
+        saveBtn.textContent = `💾 Зберегти (${calendarSelection.size})`;
+      }
+    }
+
+    function toggleCalendarDate(dateStr){
+      if(calendarSelection.has(dateStr)){
+        calendarSelection.delete(dateStr);
+      } else {
+        if(calendarSelection.size >= 45){
+          toast("Ліміт 45 дат");
+          return;
+        }
+        calendarSelection.add(dateStr);
+      }
+      renderCalendar();
+    }
+
+    async function saveWorkdays(){
+      const newList = Array.from(calendarSelection).sort();
+      const toAdd = newList.filter(d => !workdaysCache.includes(d));
+      const toRemove = workdaysCache.filter(d => !calendarSelection.has(d));
+
+      if(!toAdd.length && !toRemove.length){
+        toast("Зміни відсутні");
+        return;
+      }
+
+      for(const val of toAdd){
+        const r = await fetch("/api/driver/workdays", {
+          method: "POST",
+          headers: { "Content-Type":"application/json" },
+          credentials: "include",
+          body: JSON.stringify({ workDate: val })
+        });
+        const j = await r.json().catch(()=>({}));
+        if(!r.ok){
+          toast(j.error || `Помилка для ${val}`);
+          return;
+        }
+      }
+
+      for(const val of toRemove){
+        const r = await fetch(`/api/driver/workdays/${encodeURIComponent(val)}`, {
+          method: "DELETE",
+          credentials: "include"
+        });
+        const j = await r.json().catch(()=>({}));
+        if(!r.ok){
+          toast(j.error || `Помилка видалення ${val}`);
+          return;
+        }
+      }
+
+      workdaysCache = newList;
+      calendarSelection = new Set();
+      renderCalendar();
+      renderWorkdays();
+      renderWorkdayVisits();
+      toast("✅ Збережено робочі дні");
+    }
+
+    function renderWorkdayVisits(){
+      const tbody = document.getElementById("workdayVisits");
+      if(!tbody) return;
+      if(!workdaysCache.length){
+        tbody.innerHTML = `<tr><td colspan="4" class="muted">Немає робочих днів</td></tr>`;
+        return;
+      }
+
+      const rows = workdaysCache.map(d => {
+        let count = 0;
+        let totalWeight = 0;
+        for(const req of allRequests){
+          const hasPickup = req.pickupDate === d;
+          const hasReturn = req.returnDate === d;
+          if(hasPickup || hasReturn) {
+            count += 1; // один візит на заявку в конкретну дату
+            // Підраховуємо вагу з накладної якщо вона є
+            if(req.invoiceId){
+              // Тут буде запит до API для отримання ваги накладної
+              // Поки що залишаємо 0, буде реалізовано наступним кроком
+            }
+          }
+        }
+        const salary = count * (userSalaryPerVisit || 0) + totalWeight * (userSalaryPerKg || 0);
+        return { d, count, weight: totalWeight, salary };
+      });
+
+      if(!rows.length){
+        tbody.innerHTML = `<tr><td colspan="4" style="padding:12px; text-align:center; color:rgba(15,23,42,.62); font-size:12px">Немає даних</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map(r => `<tr style="border-bottom:1px solid rgba(15,23,42,.06)">
+          <td style="padding:10px 14px; font-size:12px; font-weight:600">${r.d}</td>
+          <td style="padding:10px 14px; font-size:12px; text-align:center; border-left:1px solid rgba(15,23,42,.06)">${r.count}</td>
+          <td style="padding:10px 14px; font-size:12px; text-align:right; font-weight:700; border-left:1px solid rgba(15,23,42,.06)">${moneyFmt(r.weight)}</td>
+          <td style="padding:10px 14px; font-size:12px; text-align:right; font-weight:800; border-left:1px solid rgba(15,23,42,.06)">${moneyFmt(r.salary)}</td>
+        </tr>`)
+        .join("");
+    }
+
+    // ---- GPS
+    let gpsOn = false;
+    let gpsWatchId = null;
+    let lastPushAt = 0;
+
+    async function pushLocation(lat,lng){
+      const now = Date.now();
+      if(now - lastPushAt < 4000) return;
+      lastPushAt = now;
+
+      const r = await fetch("/api/driver/location", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ lat, lng })
+      });
+
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){
+        toast(j.error || "Помилка GPS");
+        return;
+      }
+      console.log(`📍 GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+    }
+
+    function startGps(){
+      if(!navigator.geolocation){
+        toast("❌ Геолокація недоступна у браузері");
+        return;
+      }
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos)=>{
+          const { latitude, longitude } = pos.coords;
+          pushLocation(latitude, longitude).catch(()=>{});
+        },
+        (err)=>{
+          toast("❌ GPS помилка: " + (err?.message || err));
+          stopGps();
+        },
+        { enableHighAccuracy:true, maximumAge: 3000, timeout: 15000 }
+      );
+      gpsOn = true;
+      $("#btnGps").textContent = "📍 GPS: увімкнено";
+      $("#btnGps").classList.add("green");
+      toast("✅ GPS увімкнено");
+    }
+
+    function stopGps(){
+      if(gpsWatchId!=null) navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = null;
+      gpsOn = false;
+      $("#btnGps").textContent = "📍 GPS: вимкнено";
+      $("#btnGps").classList.remove("green");
+      toast("❌ GPS вимкнено");
+    }
+
+    // ---- Populate runs dropdown from requests
+    let allRuns = new Set();
+    function updateRunsDropdown(selectedRun){
+      const sel = $("#filterRun");
+      if(!sel) return;
+      sel.innerHTML = `<option value="">Усі ходки</option>`;
+      const runsList = Array.from(allRuns).sort();
+      runsList.forEach(runId => {
+        const label = `Ходка: ${runId.slice(0,8)}`;
+        sel.innerHTML += `<option value="${runId}">${label}</option>`;
+      });
+
+      if(selectedRun && runsList.includes(selectedRun)) sel.value = selectedRun;
+      else sel.value = "";
+    }
+
+    async function bulkReadyToOnwayForRun(){
+      const runId = $("#filterRun").value;
+      if(!runId){
+        toast("Вибери ходку для масової дії");
+        return;
+      }
+
+      const targets = allRequests.filter(r => (r.runId || "") === runId && String(r.status||"") === "ready");
+      if(!targets.length){
+        toast("Немає заявок зі статусом Готово у цій ходці");
+        return;
+      }
+
+      const confirmMsg = `Перевести ${targets.length} заявок зі статусу \"Готово\" у \"В маршруті\"?`;
+      if(!confirm(confirmMsg)) return;
+
+      for(const req of targets){
+        const r = await fetch(`/api/driver/request/${encodeURIComponent(req.id)}/status`, {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          credentials:"include",
+          body: JSON.stringify({ status:"onway" })
+        });
+        if(!r.ok){
+          const j = await r.json().catch(()=>({}));
+          toast(j.error || "Помилка масового оновлення");
+          return;
+        }
+      }
+
+      // оптимістично оновимо локальний список, щоб бейджі змінилися одразу
+      allRequests = allRequests.map(r =>
+        (r.runId === runId && String(r.status||"") === "ready")
+          ? { ...r, status: "onway" }
+          : r
+      );
+
+      toast("✅ Всі готові заявки у ходці → В маршруті");
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+    }
+
+    async function bulkAcceptedToInworkForRun(){
+      const runId = $("#filterRun").value;
+      if(!runId){
+        toast("Вибери ходку для масової дії");
+        return;
+      }
+
+      const targets = allRequests.filter(r => (r.runId || "") === runId && String(r.status || "") === "accepted");
+      if(!targets.length){
+        toast("Немає заявок зі статусом Водій забрав брудну білизну у цій ходці");
+        return;
+      }
+
+      if(!confirm(`Перевести ${targets.length} заявок зі статусу "Водій забрав брудну білизну" у "У роботі"?`)) return;
+
+      for(const req of targets){
+        const r = await fetch(`/api/driver/request/${encodeURIComponent(req.id)}/status`, {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          credentials:"include",
+          body: JSON.stringify({ status:"inwork" })
+        });
+        if(!r.ok){
+          const j = await r.json().catch(()=>({}));
+          toast(j.error || "Помилка масового оновлення");
+          return;
+        }
+      }
+
+      // оптимістично оновимо локальний список, щоб бейджі змінилися одразу
+      allRequests = allRequests.map(r =>
+        (r.runId === runId && String(r.status||"") === "accepted")
+          ? { ...r, status: "inwork" }
+          : r
+      );
+
+      toast("✅ Всі заявки зі статусу Водій забрав брудну білизну у ходці → У роботі");
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+    }
+
+    $("#btnGps").addEventListener("click", ()=>{
+      if(!gpsOn) startGps();
+      else stopGps();
+    });
+
+    $("#btnRefresh").addEventListener("click", async ()=> {
+      await loadStats().catch(()=>{});
+      await loadJobs().catch(()=>toast("Помилка завантаження"));
+      if($("#detailsBack").style.display === "flex"){
+        const rid = $("#quickReqId").value.trim();
+        if(rid) await openDetails(rid);
+      }
+      await loadWorkdays().catch(()=>{});
+    });
+
+    $("#btnAcceptedInwork").addEventListener("click", ()=> bulkAcceptedToInworkForRun().catch(()=>{}));
+    $("#btnReadyOnway").addEventListener("click", ()=> bulkReadyToOnwayForRun().catch(()=>{}));
+    $("#btnMergePairs").addEventListener("click", ()=>{
+      mergePairs = !mergePairs;
+      localStorage.setItem(MERGE_KEY, mergePairs ? "1" : "0");
+      applyMergeBtnState();
+      loadJobs().catch(()=>toast("Помилка завантаження"));
+    });
+
+    $("#btnSaveWorkdays").addEventListener("click", ()=> saveWorkdays().catch(()=>{}));
+    $("#btnRefreshWorkdays").addEventListener("click", ()=> loadWorkdays().catch(()=>{}));
+
+    // ---- Швидкі дії
+    $("#btnAccept").addEventListener("click", async ()=>{
+      const id = $("#quickReqId").value.trim();
+      if(!id){ toast("Вибери заявку"); return; }
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(id)}/status`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ status:"accepted" })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+      toast("✅ Статус оновлено: Водій забрав брудну білизну");
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+      await openDetails(id);
+    });
+
+    $("#btnDeliver").addEventListener("click", async ()=>{
+      const id = $("#quickReqId").value.trim();
+      if(!id){ toast("Вибери заявку"); return; }
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(id)}/status`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ status:"delivered", paid: false })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+      toast("✅ Статус оновлено: Доставлено");
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+      await openDetails(id);
+    });
+
+    $("#btnCollectPay").addEventListener("click", async ()=>{
+      const id = $("#quickReqId").value.trim();
+      const amount = Number($("#payAmount").value || 0);
+      const method = $("#payMethod").value;
+
+      if(!id){ toast("Вибери заявку"); return; }
+      if(amount <= 0){ toast("Вкажи суму > 0"); return; }
+
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(id)}/collect-payment`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ amount, method })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+      toast(`✅ Оплата ${moneyFmt(amount)} грн отримана (${method})`);
+      $("#payAmount").value = "";
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+    });
+
+    $("#btnUploadProof").addEventListener("click", async ()=>{
+      const id = $("#quickReqId").value.trim();
+      const file = $("#proofPhoto").files[0];
+
+      if(!id){ toast("Вибери заявку"); return; }
+      if(!file){ toast("Вибери фото"); return; }
+
+      const fd = new FormData();
+      fd.append("proof", file);
+
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(id)}/upload-proof`, {
+        method:"POST",
+        credentials:"include",
+        body: fd
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+      toast(`✅ Фото завантажено: ${j.photo}`);
+      $("#proofPhoto").value = "";
+    });
+
+    $("#btnPickupPostponed").addEventListener("click", async ()=>{
+      const id = $("#quickReqId").value.trim();
+      if(!id){ toast("Вибери заявку"); return; }
+      const reason = prompt("Вкажи причину перенесення забору:");
+      if(!reason) return;
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(id)}/status`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ status:"pickup_postponed", reason })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+      toast("✅ Статус оновлено: Забір перенесений");
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+      await openDetails(id);
+    });
+
+    $("#btnNotDelivered").addEventListener("click", async ()=>{
+      const id = $("#quickReqId").value.trim();
+      if(!id){ toast("Вибери заявку"); return; }
+      const reason = prompt("Вкажи причину перенесення доставки:");
+      if(!reason) return;
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(id)}/status`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        credentials:"include",
+        body: JSON.stringify({ status:"not_delivered", reason })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(j.error || "Помилка"); return; }
+      toast("✅ Статус оновлено: Доставка перенесена");
+      await loadJobs().catch(()=>{});
+      await loadStats().catch(()=>{});
+      await openDetails(id);
+    });
+
+    // ---- Деталі заявки
+    function showDetails(show){
+      $("#detailsBack").style.display = show ? "flex" : "none";
+    }
+
+    async function openDetails(requestId){
+      showDetails(true);
+      $("#detailsContent").innerHTML = `<div class="muted">Завантаження…</div>`;
+      
+      // Запамʼятати ID для швидких дій
+      $("#quickReqId").value = requestId;
+
+      const r = await fetch(`/api/driver/request/${encodeURIComponent(requestId)}/details`, { credentials:"include" });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){
+        $("#detailsContent").innerHTML = `<div class="muted">Помилка: ${j.error || "не вдалося завантажити"}</div>`;
+        return;
+      }
+
+      const req = j.request;
+      const client = j.client || {};
+      const invoice = j.invoice;
+      const items = j.invoiceItems || [];
+      const clientItems = j.clientItems || [];
+      const debt = j.debt || { debt: 0 };
+      const addresses = j.addresses || [];
+
+      // Показуємо кнопку "Водій забрав брудну білизну" лише для статусу "new"
+      const acceptBtn = document.getElementById("btnAccept");
+      if (acceptBtn) {
+        acceptBtn.style.display = String(req.status || "") === "new" ? "inline-flex" : "none";
+      }
+
+      // Показуємо кнопку "Забір перенесений" лише для статусу "new"
+      const pickupPostponedBtn = document.getElementById("btnPickupPostponed");
+      if (pickupPostponedBtn) {
+        pickupPostponedBtn.style.display = String(req.status || "") === "new" ? "inline-flex" : "none";
+      }
+
+      // Показуємо кнопку "Доставлено" лише для статусу "onway"
+      const deliverBtn = document.getElementById("btnDeliver");
+      if (deliverBtn) {
+        deliverBtn.style.display = String(req.status || "") === "onway" ? "inline-flex" : "none";
+      }
+
+      // Показуємо кнопку "Доставка перенесена" лише для статусу "onway"
+      const notDeliveredBtn = document.getElementById("btnNotDelivered");
+      if (notDeliveredBtn) {
+        notDeliveredBtn.style.display = String(req.status || "") === "onway" ? "inline-flex" : "none";
+      }
+
+      // парна заявка (якщо є) — беремо з кешу allRequests
+      let pairBlock = "";
+      if(req.pairId){
+        const partner = allRequests.find(r => r.pairId === req.pairId && r.id !== req.id);
+        if(partner){
+          const partnerDates = [partner.pickupDate ? `Забір: ${escapeHtml(partner.pickupDate)}` : "", partner.returnDate ? `Повернення: ${escapeHtml(partner.returnDate)}` : ""].filter(Boolean).join(" ∙ ");
+          const partnerInfo = [partnerDates, partner.status ? `Статус: ${escapeHtml(partner.status)}` : ""].filter(Boolean).join(" ∙ ");
+          const roleLabel = req.pairRole === "delivery" ? "Доставка" : "Забір";
+          pairBlock = `
+            <div class="box">
+              <h4>🔗 Парна заявка</h4>
+              <div class="line"><span>Роль:</span><span>${escapeHtml(roleLabel)}</span></div>
+              <div class="line"><span>Парний ID:</span><span>${escapeHtml(partner.id.slice(0,8))}</span></div>
+              ${partnerInfo ? `<div class="line"><span>Дати/статус:</span><span>${partnerInfo}</span></div>` : ""}
+            </div>
+          `;
+        }
+      }
+
+      // Контакти - формуємо зі всіх доступних джерел
+      let contactsHtml = "";
+      
+      // Спробуємо отримати контакти з addresses (доставки)
+      if(addresses.length){
+        // шукаємо адресу, що збігається з заявкою; якщо нема — беремо першу
+        const norm = (v) => String(v || "").trim().toLowerCase();
+        const addr = addresses.find(a => norm(a.city) === norm(req.city) && norm(a.address) === norm(req.address)) || addresses[0];
+        
+        // Контактна особа
+        if(addr.contactName){
+          contactsHtml += `
+            <div class="contact-item">
+              <span class="contact-label">Контакт:</span>
+              <span class="contact-value">${escapeHtml(addr.contactName)}</span>
+            </div>
+          `;
+        }
+        
+        // Телефон з можливістю дзвонити
+        if(addr.contactPhone){
+          const tel = String(addr.contactPhone).trim();
+          contactsHtml += `
+            <div class="contact-item">
+              <span class="contact-label">Телефон:</span>
+              <span class="contact-value"><a href="tel:${escapeHtml(tel)}">${escapeHtml(tel)}</a></span>
+            </div>
+          `;
+        }
+        
+        // Примітки до доставки (код, охорана, тощо)
+        if(addr.defaultNote){
+          contactsHtml += `
+            <div class="contact-item">
+              <span class="contact-label">Примітка:</span>
+              <span class="contact-value">${escapeHtml(addr.defaultNote)}</span>
+            </div>
+          `;
+        }
+        
+        // Адреса точки
+        contactsHtml += `
+          <div class="contact-item">
+            <span class="contact-label">Адреса:</span>
+            <span class="contact-value">${escapeHtml(addr.city||"")} ${escapeHtml(addr.address||"")}</span>
+          </div>
+        `;
+      }
+      
+      // Якщо є примітка до заявки - додамо
+      if(req.note && !contactsHtml.includes(req.note)){
+        contactsHtml += `
+          <div class="contact-item">
+            <span class="contact-label">Примітка:</span>
+            <span class="contact-value">${escapeHtml(req.note)}</span>
+          </div>
+        `;
+      }
+
+      // Показуємо/приховуємо box контактів
+      if(contactsHtml.trim()){
+        $("#contactsBox").style.display = "block";
+        $("#contactsContent").innerHTML = contactsHtml;
+      }else{
+        $("#contactsBox").style.display = "none";
+      }
+
+      // накладна
+      let invHtml = "";
+      if(invoice){
+        const total = Number(invoice.total || 0);
+        invHtml = `
+          <div class="box">
+            <h4>🧾 Накладна #${escapeHtml(invoice.id.slice(0,8))}</h4>
+            <div class="line"><span><b>Сума до оплати:</b></span><span class="chip warn">${moneyFmt(total)} грн</span></div>
+            <div class="line"><span>Статус:</span><span>${invoice.status==="open" ? "Відкрита" : "Закрита"}</span></div>
+          </div>
+        `;
+
+        if(items.length){
+          invHtml += `<div class="box">
+            <h4>🧺 Позиції при перерахунку (пральня)</h4>
+            ${items.map(it => `
+              <div class="line">
+                <span>${escapeHtml(it.name)}</span>
+                <span><b>${it.unit==="kg" ? moneyFmt(it.weightKg)+" кг" : it.qty+" шт"}</b> ∙ ${moneyFmt(it.lineTotal)} грн</span>
+              </div>
+            `).join("")}
+          </div>`;
+        }
+
+        if(clientItems.length){
+          invHtml += `<div class="box">
+            <h4>📋 Здано клієнтом (драфт)</h4>
+            ${clientItems.map(it => `
+              <div class="line">
+                <span>${escapeHtml(it.name)}</span>
+                <span>${it.unit==="kg" ? moneyFmt(it.weightKg)+" кг" : it.qty+" шт"}</span>
+              </div>
+            `).join("")}
+          </div>`;
+        }
+      }else{
+        invHtml = `<div class="box"><div class="muted">Накладна ще не створена</div></div>`;
+      }
+
+      // борг
+      const debtVal = Number(debt.debt || 0);
+      let debtChip = "";
+      if(debtVal > 0) debtChip = `<span class="chip bad">Борг: ${moneyFmt(debtVal)} грн</span>`;
+      else if(debtVal < 0) debtChip = `<span class="chip good">Переплата: ${moneyFmt(Math.abs(debtVal))} грн</span>`;
+      else debtChip = `<span class="chip">Борг: 0 грн</span>`;
+
+      $("#detailsTitle").textContent = `📍 ${req.city||"—"} ${req.address||"—"}`;
+      $("#detailsSub").textContent = `Клієнт: ${req.clientName||"—"} ∙ ID: ${req.id.slice(0,8)}`;
+
+      $("#detailsContent").innerHTML = `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px">
+            <div>
+              ${badgeFor(req.status||"new")}
+              <div class="muted" style="margin-top:6px">Створено: ${new Date(req.createdAt).toLocaleString("uk-UA")}</div>
+            </div>
+            ${debtChip}
+          </div>
+
+          <div class="box">
+            <h4>📦 Інформація про доставку</h4>
+            <div class="line"><span>Забір:</span><span><b>${escapeHtml(req.pickupDate||"—")}</b></span></div>
+            <div class="line"><span>Повернення:</span><span><b>${escapeHtml(req.returnDate||"—")}</b></span></div>
+            <div class="line"><span>Мішки:</span><span><b>${req.bagsCount||0}</b></span></div>
+            <div class="line"><span>Адреса:</span><span><b>${escapeHtml(req.city||"")} ${escapeHtml(req.address||"")}</b></span></div>
+            ${req.note ? `<div class="line"><span>Примітка:</span><span>${escapeHtml(req.note)}</span></div>` : ""}
+          </div>
+
+          ${pairBlock}
+
+          ${invHtml}
+
+          <div class="box">
+            <h4>🚗 Статус водія</h4>
+            <div class="line"><span>Оплачено водію:</span><span>${req.isPaidToDriver ? "✅ Так" : "❌ Ні"}</span></div>
+            ${req.deliveredAt ? `<div class="line"><span>Доставлено:</span><span>${new Date(req.deliveredAt).toLocaleString("uk-UA")}</span></div>` : ""}
+            ${req.driverNote ? `<div class="line"><span>Примітка водія:</span><span>${escapeHtml(req.driverNote)}</span></div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    $("#detailsClose").addEventListener("click", ()=> showDetails(false));
+    $("#detailsOk").addEventListener("click", ()=> showDetails(false));
+    $("#detailsBack").addEventListener("click", (e)=> { if(e.target === $("#detailsBack")) showDetails(false); });
+
+    $("#filter").addEventListener("change", ()=> loadJobs().catch(()=>{}));
+    $("#filterRun").addEventListener("change", ()=> loadJobs().catch(()=>{}));
+    $("#filterPickup").addEventListener("change", ()=> loadJobs().catch(()=>{}));
+    $("#filterReturn").addEventListener("change", ()=> loadJobs().catch(()=>{}));
+
+    // Auto-refresh mechanism (real-time updates)
+    let autoRefreshTimer = null;
+    function startAutoRefresh(){
+      if(autoRefreshTimer) return;
+      autoRefreshTimer = setInterval(async ()=>{
+        // Only refresh if no modal is open
+        if($("#detailsBack").style.display === "flex") return;
+        
+        await loadJobs().catch(()=>{});
+        await loadStats().catch(()=>{});
+      }, 10000); // refresh every 10 seconds
+    }
+
+    function stopAutoRefresh(){
+      if(autoRefreshTimer){
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+    }
+
+    // Stop auto-refresh when page hidden, resume when visible
+    document.addEventListener("visibilitychange", ()=>{
+      if(document.hidden) stopAutoRefresh();
+      else startAutoRefresh();
+    });
+
+    // Tabs
+    $$(".tab").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        $$(".tab").forEach(x=>x.classList.remove("active"));
+        btn.classList.add("active");
+        const tabId = btn.dataset.tab;
+        $$("section[id^='tab-']").forEach(el=>{
+          el.classList.toggle("hidden", el.id !== tabId);
+        });
+      });
+    });
+
+    // Ensure the "Маршрут" button only opens overlay, never closes it
+    document.addEventListener("DOMContentLoaded", () => {
+      const openBtn = document.querySelector('label[for="routeToggle"].mobileOnly');
+      const toggle = document.getElementById("routeToggle");
+      if (openBtn && toggle) {
+        openBtn.addEventListener("click", (e) => {
+          // Prevent default label toggle; force open state
+          e.preventDefault();
+          toggle.checked = true;
+        });
+      }
+    });
+
+    // init
+    (async ()=>{
+      const me = await apiMe().catch(()=>({ok:false}));
+      if(!setMe(me)) return;
+      const today = isoToday();
+      if(document.getElementById("filterPickup")) document.getElementById("filterPickup").value = today;
+      if(document.getElementById("filterReturn")) document.getElementById("filterReturn").value = today;
+      applyMergeBtnState();
+      await loadStats().catch(()=>{});
+      await loadJobs().catch(()=>toast("Помилка ініціалізації"));
+      await loadWorkdays().catch(()=>{});
+      renderWorkdayVisits();
+      
+      // Start auto-refresh after initial load
+      startAutoRefresh();
+    })();
+  </script>
+  
+  <style>
+    /* Theme overrides — appended 2026-01-07 (non-breaking, CSS-only) */
+    :root{
+      --bg0:#f8fafc;
+      --bg1:#edf2f7;
+      --stroke:rgba(15,23,42,.12);
+      --text:#0f172a;
+      --muted:rgba(15,23,42,.62);
+      --brand:#0f172a;   /* utilitarian, darker accents */
+      --brand2:#16a34a;  /* green confirms */
+    }
+
+    /* Flatten buttons a bit more, keep existing classes intact */
+    .btn{
+      border-radius:12px;
+      background:#ffffff;
+      box-shadow:none;
+    }
+    .btn:hover{ background:#f6f8fb }
+    .btn.primary{ background:#f5f7fb }
+    .btn.green{ background:#eef8f1 }
+    .btn.warn{ background:#fbf3e7 }
+    .btn.danger{ background:#faeeee }
+
+    /* Stricter cards: subtler shadow, consistent radius/border */
+    .card{
+      border-color:rgba(15,23,42,.12);
+      box-shadow:0 6px 16px rgba(2,8,23,.05);
+      border-radius:12px;
+    }
+
+    /* Chips/badges contrast on light backgrounds */
+    .chip{ background:#fff; border-color:rgba(15,23,42,.12) }
+    .badge{ background:#fff; border-color:rgba(15,23,42,.12) }
+
+    /* Mobile route overlay polish: subtle elevation on overlay and close button */
+    @media (max-width: 980px){
+      #routeToggle:checked ~ .container #tab-route{ box-shadow:0 16px 60px rgba(2,8,23,.20) }
+      #routeToggle:checked ~ .overlayCloseBtn{ box-shadow:0 8px 24px rgba(2,8,23,.18) }
+    }
+  </style>
+</body>
+</html>

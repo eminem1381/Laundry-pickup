@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Пральня — Адмінка</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#f7fbff;
+      --bg1:#eef7ff;
+      --card:rgba(255,255,255,.78);
+      --stroke:rgba(15,23,42,.10);
+      --text:#0f172a;
+      --muted:rgba(15,23,42,.62);
+      --brand:#0ea5e9;
+      --brand2:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 18px 60px rgba(2, 8, 23, .08);
+      --shadow2:0 10px 26px rgba(2, 8, 23, .08);
+      --r:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 12% 10%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(900px 500px at 88% 18%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .pattern{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.45;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230ea5e9' stroke-opacity='.10'%3E%3Cpath d='M90 120c0-26 21-47 47-47h70c26 0 47 21 47 47v78c0 26-21 47-47 47h-70c-26 0-47-21-47-47v-78z'/%3E%3Cpath d='M150 118h44c16 0 29 13 29 29v22c0 16-13 29-29 29h-44c-16 0-29-13-29-29v-22c0-16 13-29 29-29z'/%3E%3Cpath d='M320 130c0-30 24-54 54-54s54 24 54 54-24 54-54 54-54-24-54-54z'/%3E%3Cpath d='M330 340h150'/%3E%3Cpath d='M74 350h210'/%3E%3Cpath d='M360 380c0-18 15-33 33-33h58c18 0 33 15 33 33v60c0 18-15 33-33 33h-58c-18 0-33-15-33-33v-60z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:22px 18px 40px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 16px;border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 6px);
+      background:linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.62));
+      box-shadow:var(--shadow2);
+      backdrop-filter: blur(14px);
+      position:sticky;top:12px;z-index:5;
+    }
+
+    .brand{display:flex; align-items:center; gap:12px; min-width:240px;}
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      background:conic-gradient(from 210deg, var(--brand), #38bdf8, #34d399, var(--brand));
+      box-shadow:0 10px 22px rgba(14,165,233,.18);
+      position:relative; overflow:hidden;
+    }
+    .logo::after{
+      content:""; position:absolute; inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform:rotate(22deg);
+    }
+    .brand h1{margin:0;font-size:16px;line-height:1.2;letter-spacing:-0.02em;}
+    .brand p{margin:2px 0 0;font-size:12px;color:var(--muted);}
+
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;border:1px solid var(--stroke);
+      border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter: blur(10px);
+    }
+    .pill label{font-size:12px;color:var(--muted)}
+    .pill input[type="date"]{border:none;background:transparent;font:inherit;padding:0;outline:none;color:var(--text);}
+
+    .btn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.78);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      transition:.18s transform, .18s box-shadow, .18s background;
+      display:inline-flex;align-items:center;gap:8px;
+      user-select:none;
+      text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{border-color:rgba(14,165,233,.25);background:linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.08));}
+    .btn.green{border-color:rgba(34,197,94,.25);background:linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.08));}
+    .btn.small{padding:8px 10px; font-weight:600; font-size:12px}
+    .btn.link{background:transparent}
+
+    .nav{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin:14px 2px 0;
+    }
+    .tab{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.58);
+      border-radius:999px;
+      padding:8px 10px;
+      font-weight:700;
+      font-size:12px;
+      cursor:pointer;
+      transition:.18s transform, .18s box-shadow, .18s background;
+    }
+    .tab:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .tab.active{
+      border-color:rgba(14,165,233,.28);
+      background:linear-gradient(180deg, rgba(14,165,233,.14), rgba(14,165,233,.06));
+    }
+
+    .grid{display:grid;grid-template-columns: 1.15fr .85fr;gap:16px;margin-top:16px;}
+    .grid2{display:grid;grid-template-columns: 1fr 1fr;gap:16px;margin-top:16px;}
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 8px);
+      background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+    }
+    .card .hd h2{margin:0;font-size:14px;letter-spacing:-0.02em;}
+    .card .hd .sub{margin:0;font-size:12px;color:var(--muted);font-weight:500;}
+    .card .bd{padding:14px 16px 16px}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .field{display:flex; flex-direction:column; gap:6px; flex:1; min-width:180px;}
+    .field label{font-size:12px; color:var(--muted)}
+    .input, select, textarea{
+      width:100%;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.84);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font:inherit;
+      transition:.18s border-color, .18s box-shadow;
+    }
+    textarea{min-height:84px; resize:vertical}
+    .input:focus, select:focus, textarea:focus{
+      border-color:rgba(14,165,233,.35);
+      box-shadow:0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,.08);
+      border-radius:16px;
+      background:rgba(255,255,255,.72);
+    }
+    .table th, .table td{
+      padding:10px 10px;
+      font-size:12.5px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      vertical-align:top;
+    }
+    .table th{
+      text-align:left;
+      color:rgba(15,23,42,.65);
+      font-weight:700;
+      background:rgba(14,165,233,.06);
+    }
+    .table tr:last-child td{border-bottom:none}
+
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      font-weight:700;
+      display:inline-flex; align-items:center; gap:6px;
+    }
+    .b-new{border-color:rgba(14,165,233,.25); background:rgba(14,165,233,.08)}
+    .b-accepted{border-color:rgba(34,197,94,.25); background:rgba(34,197,94,.10)}
+    .b-onway{border-color:rgba(245,158,11,.25); background:rgba(245,158,11,.10)}
+    .b-inwork{border-color:rgba(59,130,246,.25); background:rgba(59,130,246,.08)}
+    .b-ready{border-color:rgba(147,51,234,.25); background:rgba(147,51,234,.08)}
+    .b-delivered{border-color:rgba(16,185,129,.25); background:rgba(16,185,129,.10)}
+    .b-canceled{border-color:rgba(239,68,68,.25); background:rgba(239,68,68,.10)}
+    .b-notdel{border-color:rgba(239,68,68,.25); background:rgba(239,68,68,.08)}
+
+    .muted{color:var(--muted)}
+    .kpi{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:10px;
+    }
+    .kpi .k{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:16px;
+      padding:12px;
+    }
+    .k .v{font-size:18px; font-weight:800; letter-spacing:-.03em}
+    .k .t{font-size:12px; color:var(--muted); margin-top:4px}
+
+    .footer-note{
+      margin-top:12px;
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.86);
+      color:white;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      display:none;
+      z-index:10;
+      max-width:min(520px, calc(100vw - 28px));
+      white-space:pre-line;
+    }
+
+    .hidden{display:none !important}
+
+    .photos{
+      display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;
+    }
+    .thumb{
+      width:72px; height:72px; border-radius:14px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.85);
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; color:rgba(15,23,42,.55);
+    }
+    .thumb img{width:100%; height:100%; object-fit:cover}
+
+    @media (max-width: 980px){
+      .grid, .grid2{grid-template-columns:1fr}
+      header{position:relative; top:auto}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pattern"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Пральня ∙ Адмін панель</h1>
+          <p>Чисті процеси, чисті цифри ✨</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="pill">
+          <label for="datePick">Дата:</label>
+          <input id="datePick" type="date" />
+        </div>
+
+        <button class="btn primary" id="btnRefresh">⟳ Оновити</button>
+        <a class="btn" id="btnCsv" href="/admin/export.csv" target="_blank" rel="noopener">⬇ CSV</a>
+        <a class="btn" id="btnXlsx" href="/admin/export.xlsx" target="_blank" rel="noopener">⬇ XLSX</a>
+        <a class="btn" href="/laundry">🧺 Laundry</a>
+      </div>
+    </header>
+
+    <div class="nav">
+      <button class="tab active" data-tab="tab-requests">Заявки</button>
+      <button class="tab" data-tab="tab-clients">Клієнти</button>
+      <button class="tab" data-tab="tab-drivers">Водії</button>
+      <button class="tab" data-tab="tab-points">Точки</button>
+      <button class="tab" data-tab="tab-routes">Рейси</button>
+    </div>
+
+    <!-- ===================== -->
+    <!-- TAB: REQUESTS -->
+    <!-- ===================== -->
+    <section id="tab-requests">
+      <div class="grid">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Заявки на доставку</h2>
+              <p class="sub">Швидкий перегляд + статуси від Telegram</p>
+            </div>
+            <div class="row">
+              <button class="btn small" id="btnClearFilter">Очистити фільтр</button>
+            </div>
+          </div>
+
+          <div class="bd">
+            <div class="kpi" style="margin-bottom:12px">
+              <div class="k"><div class="v" id="kAll">0</div><div class="t">Всього</div></div>
+              <div class="k"><div class="v" id="kNew">0</div><div class="t">Нові</div></div>
+              <div class="k"><div class="v" id="kToday">0</div><div class="t">На вибрану дату</div></div>
+            </div>
+
+            <table class="table" id="tbl">
+              <thead>
+                <tr>
+                  <th style="width:90px">Статус</th>
+                  <th>ID</th>
+                  <th>Клієнт</th>
+                  <th>Адреса</th>
+                  <th style="width:120px">Дата</th>
+                  <th style="width:120px">Файл</th>
+                </tr>
+              </thead>
+              <tbody id="tbody">
+                <tr><td colspan="6" class="muted">Натисни «Оновити»…</td></tr>
+              </tbody>
+            </table>
+
+            <div class="footer-note">
+              <span>Порада: статуси змінюються кнопками у Telegram — тут просто відображення.</span>
+              <span class="muted">/admin ∙ v2</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Додати клієнта</h2>
+              <p class="sub">Базово: login + пароль</p>
+            </div>
+          </div>
+          <div class="bd">
+            <form id="clientForm">
+              <div class="row">
+                <div class="field">
+                  <label>Назва / login клієнта</label>
+                  <input class="input" name="name" placeholder="Напр. hotel_slavutych" required minlength="2" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>Пароль / PIN</label>
+                  <input class="input" type="password" name="password" placeholder="Мін. 4 символи" required minlength="4" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:10px">
+                <button class="btn green" type="submit">＋ Створити</button>
+                <button class="btn link" type="button" id="btnDemoFill">Заповнити приклад</button>
+              </div>
+
+              <p class="muted" style="font-size:12px; margin:10px 0 0">
+                ВАЖЛИВО: цей файл працює з сесіями (cookies). Якщо API відповідає 401/403 — значить сесія не активна.
+              </p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- TAB: CLIENTS -->
+    <!-- ===================== -->
+    <section id="tab-clients" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Список клієнтів</h2>
+              <p class="sub">Виводиться з /api/admin/clients</p>
+            </div>
+            <div class="row">
+              <button class="btn small" id="btnReloadClients">⟳ Оновити</button>
+            </div>
+          </div>
+          <div class="bd">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Клієнт</th>
+                  <th style="width:120px">Баланс</th>
+                  <th style="width:140px">Дія</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTbody">
+                <tr><td colspan="3" class="muted">Натисни «Оновити»…</td></tr>
+              </tbody>
+            </table>
+            <div class="footer-note">
+              <span>Баланс = дебіторка (+борг, -переплата).</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Швидкий баланс</h2>
+              <p class="sub">Перевірити дебіторку клієнта</p>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="row">
+              <div class="field">
+                <label>Клієнт</label>
+                <select id="balanceClient"></select>
+              </div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary" id="btnCheckBalance" type="button">Перевірити</button>
+              <span class="badge" id="balanceBadge">—</span>
+            </div>
+            <p class="muted" style="font-size:12px; margin-top:10px">
+              Якщо бачиш “Route not found / 404” — значить цих admin-ендпоінтів немає в server.js.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- TAB: DRIVERS -->
+    <!-- ===================== -->
+    <section id="tab-drivers" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Водії</h2>
+              <p class="sub">Перелік з /api/admin/drivers</p>
+            </div>
+            <div class="row">
+              <button class="btn small" id="btnReloadDrivers">⟳ Оновити</button>
+              <a class="btn small" href="/driver" target="_blank" rel="noopener">Відкрити Driver</a>
+            </div>
+          </div>
+          <div class="bd">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Імʼя</th>
+                  <th>Телефон/login</th>
+                  <th style="width:120px">Статус</th>
+                </tr>
+              </thead>
+              <tbody id="driversTbody">
+                <tr><td colspan="3" class="muted">Натисни «Оновити»…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Додати водія</h2>
+              <p class="sub">name + phone(login) + password</p>
+            </div>
+          </div>
+          <div class="bd">
+            <form id="driverForm">
+              <div class="row">
+                <div class="field">
+                  <label>Імʼя</label>
+                  <input class="input" name="name" placeholder="Напр. Андрій" required minlength="2" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>Телефон (буде login)</label>
+                  <input class="input" name="phone" placeholder="+380…" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>Пароль / PIN</label>
+                  <input class="input" type="password" name="password" placeholder="Мін. 4 символи" required minlength="4" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:10px">
+                <button class="btn green" type="submit">＋ Створити</button>
+                <button class="btn link" type="button" id="btnDriverDemo">Заповнити приклад</button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- TAB: POINTS -->
+    <!-- ===================== -->
+    <section id="tab-points" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Точки доставки</h2>
+              <p class="sub">Потрібні ендпоінти /api/admin/points + /api/admin/create-point</p>
+            </div>
+            <div class="row">
+              <button class="btn small" id="btnReloadPoints">⟳ Оновити</button>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="row" style="margin-bottom:10px">
+              <div class="field">
+                <label>Фільтр по клієнту</label>
+                <select id="pointsClient"></select>
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button class="btn primary" id="btnFilterPoints" type="button">Показати</button>
+              </div>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Точка</th>
+                  <th>Адреса</th>
+                  <th style="width:140px">Контакт</th>
+                </tr>
+              </thead>
+              <tbody id="pointsTbody">
+                <tr><td colspan="3" class="muted">Оберіть клієнта і натисніть «Показати»…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Додати точку</h2>
+              <p class="sub">До 6 фото для водія</p>
+            </div>
+          </div>
+          <div class="bd">
+            <form id="pointForm">
+              <div class="row">
+                <div class="field">
+                  <label>Клієнт</label>
+                  <select name="clientId" id="pointClient"></select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Назва точки</label>
+                  <input class="input" name="label" placeholder="Напр. Рецепція / Склад" required minlength="2" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Місто</label>
+                  <input class="input" name="city" placeholder="Київ" required minlength="2" />
+                </div>
+                <div class="field">
+                  <label>Адреса</label>
+                  <input class="input" name="address" placeholder="Вулиця, будинок…" required minlength="5" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Контакт (ПІБ)</label>
+                  <input class="input" name="contactName" placeholder="Олена" />
+                </div>
+                <div class="field">
+                  <label>Телефон контакту</label>
+                  <input class="input" name="contactPhone" placeholder="+380…" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Нюанси / примітки</label>
+                  <textarea name="notes" placeholder="Код домофону, де парковка, як зайти…"></textarea>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Фото (до 6)</label>
+                  <input class="input" id="pointPhotos" name="photos" type="file" accept="image/*" multiple />
+                  <div class="photos" id="photosPreview"></div>
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:10px">
+                <button class="btn green" type="submit">＋ Створити точку</button>
+                <button class="btn link" type="button" id="btnPointDemo">Приклад</button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- TAB: ROUTES -->
+    <!-- ===================== -->
+    <section id="tab-routes" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Рейси (маршрути)</h2>
+              <p class="sub">Потрібні ендпоінти /api/admin/create-route + add-stop</p>
+            </div>
+          </div>
+          <div class="bd">
+            <form id="routeForm">
+              <div class="row">
+                <div class="field">
+                  <label>Дата</label>
+                  <input class="input" name="date" type="date" required />
+                </div>
+                <div class="field">
+                  <label>Водій</label>
+                  <select name="driverId" id="routeDriver" required></select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>Назва/примітка (опціонально)</label>
+                  <input class="input" name="title" placeholder="Ранковий рейс / Південь" />
+                </div>
+              </div>
+              <div class="row" style="margin-top:10px">
+                <button class="btn green" type="submit">＋ Створити рейс</button>
+                <span class="badge" id="routeCreated">—</span>
+              </div>
+            </form>
+
+            <div style="height:12px"></div>
+
+            <div class="row">
+              <div class="field">
+                <label>Route ID (для додавання стопів)</label>
+                <input class="input" id="stopRouteId" placeholder="Встав ID рейсу після створення" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Точка</label>
+                <select id="stopPoint"></select>
+              </div>
+              <div class="field">
+                <label>Порядок</label>
+                <input class="input" id="stopOrder" type="number" value="1" min="0" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary" id="btnAddStop" type="button">＋ Додати стоп</button>
+              <span class="badge" id="stopAdded">—</span>
+            </div>
+
+            <p class="muted" style="font-size:12px; margin-top:10px">
+              Якщо тут 404 — значить ти ще не додав маршрути в server.js.
+            </p>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Підказка</h2>
+              <p class="sub">Як це працює зараз</p>
+            </div>
+          </div>
+          <div class="bd">
+            <ol class="muted" style="margin:0; padding-left:18px; font-size:12.5px; line-height:1.5">
+              <li>Створи клієнта.</li>
+              <li>Додай точки доставки клієнту (з фото/контактами).</li>
+              <li>Створи водія.</li>
+              <li>Створи рейс на дату з водієм.</li>
+              <li>Додай в рейс стопи (точки) в потрібному порядку.</li>
+              <li>Водій у /driver бачить свої рейси на дату, ставить статуси.</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    const toast = (msg) => {
+      const el = $("#toast");
+      el.textContent = String(msg || "");
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> el.style.display="none", 3200);
+    };
+
+    function badgeFor(status){
+      const s = String(status || "new");
+      const map = {
+        new: ["b-new","🆕 Забір брудної білизни"],
+        accepted: ["b-accepted","✅ Водій забрав брудну білизну"],
+        onway: ["b-onway","🚗 Виїхав"],
+        inwork: ["b-inwork","🧺 В роботі"],
+        ready: ["b-ready","📦 Готово"],
+        delivered: ["b-delivered","🏁 Доставлено"],
+        pickup_postponed: ["b-canceled","⏳ Забір перенесений"],
+        not_delivered: ["b-notdel","⚠️ Доставка перенесена"],
+        canceled: ["b-canceled","❌ Скасовано"],
+      };
+      const x = map[s] || ["","—"];
+      return `<span class="badge ${x[0]}">${x[1]}</span>`;
+    }
+
+    function setExportLinks(date){
+      const q = date ? `?pickupDate=${encodeURIComponent(date)}` : "";
+      $("#btnCsv").href = "/admin/export.csv" + q;
+      $("#btnXlsx").href = "/admin/export.xlsx" + q;
+    }
+
+    async function api(url, opts={}){
+      const r = await fetch(url, { credentials:"include", ...opts });
+      const text = await r.text().catch(()=> "");
+      let j = {};
+      try { j = text ? JSON.parse(text) : {}; } catch { j = { raw: text }; }
+      if(!r.ok){
+        const msg = j?.error || j?.message || (typeof j?.raw === "string" && j.raw.trim()) || `HTTP ${r.status}`;
+        throw new Error(msg);
+      }
+      return j;
+    }
+
+    // Tabs
+    $$(".tab").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        $$(".tab").forEach(x=>x.classList.remove("active"));
+        btn.classList.add("active");
+        const tabId = btn.dataset.tab;
+        ["tab-requests","tab-clients","tab-drivers","tab-points","tab-routes"].forEach(id=>{
+          const el = document.getElementById(id);
+          if(!el) return;
+          el.classList.toggle("hidden", id !== tabId);
+        });
+      });
+    });
+
+    // Requests
+    async function loadRequests(){
+      const date = $("#datePick").value || "";
+      setExportLinks(date);
+
+      const url = date ? `/api/requests?pickupDate=${encodeURIComponent(date)}` : "/api/requests";
+      const rows = await api(url);
+      if(!Array.isArray(rows)) throw new Error("Невірний формат відповіді /api/requests");
+
+      $("#kAll").textContent = rows.length;
+      $("#kNew").textContent = rows.filter(x => String(x.status||"new")==="new").length;
+      $("#kToday").textContent = date ? rows.length : 0;
+
+      const body = $("#tbody");
+      if(!rows.length){
+        body.innerHTML = `<tr><td colspan="6" class="muted">Немає заявок</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map(x => {
+        const file = x.photo
+          ? `<a class="btn small" href="/uploads/${encodeURIComponent(x.photo)}" target="_blank" rel="noopener">Файл</a>`
+          : `<span class="muted">—</span>`;
+        const addr = `${(x.city||"").trim()} ${(x.address||"").trim()}`.trim() || "—";
+        return `
+          <tr>
+            <td>${badgeFor(x.status || "new")}</td>
+            <td><span class="muted">${x.id || ""}</span></td>
+            <td>${(x.clientName||"—")}</td>
+            <td>${addr}<div class="muted" style="font-size:12px;margin-top:2px">${x.note ? x.note : ""}</div></td>
+            <td><span class="muted">${x.pickupDate || "—"}</span></td>
+            <td>${file}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    $("#btnRefresh").addEventListener("click", () => loadRequests().catch(e=>toast(e.message)));
+    $("#btnClearFilter").addEventListener("click", () => { $("#datePick").value=""; loadRequests().catch(e=>toast(e.message)); });
+
+    // ✅ Create client (ВИПРАВЛЕНО: відправляємо login)
+    $("#clientForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.querySelector('input[name="name"]').value.trim();
+      const password = form.querySelector('input[name="password"]').value.trim();
+
+      try{
+        await api("/api/admin/create-client", {
+          method:"POST",
+          headers: { "Content-Type":"application/json" },
+          body: JSON.stringify({ login: name, password })
+        });
+
+        toast("✅ Клієнт створений");
+        form.reset();
+        await reloadClientsAll();
+      } catch (err) {
+  const m = String(err.message || "");
+  if (m.toLowerCase().includes("exists")) {
+    toast("⚠️ Такий клієнт вже існує. Введи інший login.");
+  } else {
+    toast("❌ " + m);
+  }
+}
+
+    });
+
+    $("#btnDemoFill").addEventListener("click", ()=>{
+      const form = $("#clientForm");
+      form.querySelector('input[name="name"]').value = "hotel_slavutych";
+      form.querySelector('input[name="password"]').value = "1234";
+    });
+
+    // Clients list + balance
+ async function reloadClientsAll(){
+  const payload = await api("/api/admin/clients");
+
+  // приймаємо різні формати відповіді
+  const clients =
+    Array.isArray(payload) ? payload :
+    Array.isArray(payload.clients) ? payload.clients :
+    Array.isArray(payload.rows) ? payload.rows :
+    Array.isArray(payload.data) ? payload.data :
+    Array.isArray(payload.items) ? payload.items :
+    [];
+
+  if(!Array.isArray(clients)) throw new Error("Невірний формат відповіді /api/admin/clients");
+
+  // нормалізуємо поля (на випадок login замість name)
+  const norm = clients.map(c => ({
+    id: c.id ?? c.clientId ?? c._id ?? c.uuid ?? "",
+    name: c.name ?? c.login ?? c.clientName ?? c.title ?? ""
+  })).filter(x => x.id || x.name);
+
+  const opts = norm.map(c=>`<option value="${c.id}">${c.name || c.id}</option>`).join("");
+  ["balanceClient","pointsClient","pointClient"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = `<option value="">— обери —</option>` + opts;
+  });
+
+  const tb = $("#clientsTbody");
+  if(!norm.length){
+    tb.innerHTML = `<tr><td colspan="3" class="muted">Немає клієнтів</td></tr>`;
+    return;
+  }
+
+  tb.innerHTML = norm.map(c=>`
+    <tr>
+      <td><b>${c.name || "—"}</b><div class="muted" style="font-size:12px">${c.id}</div></td>
+      <td><span class="badge" id="bal-${c.id}">…</span></td>
+      <td><button class="btn small" data-bal="${c.id}" type="button">Оновити баланс</button></td>
+    </tr>
+  `).join("");
+
+  $$("#clientsTbody [data-bal]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const id = btn.getAttribute("data-bal");
+      const el = document.getElementById("bal-"+id);
+      try{
+        el.textContent = "…";
+        const j = await api(`/api/admin/client/${encodeURIComponent(id)}/balance`);
+        el.textContent = `${j.balance} грн`;
+      }catch(err){
+        el.textContent = "—";
+        toast(err.message);
+      }
+    });
+  });
+
+  for (const c of norm.slice(0, 12)){
+    try{
+      const j = await api(`/api/admin/client/${encodeURIComponent(c.id)}/balance`);
+      const el = document.getElementById("bal-"+c.id);
+      if(el) el.textContent = `${j.balance} грн`;
+    }catch{}
+  }
+}
+
+
+    $("#btnReloadClients").addEventListener("click", ()=> reloadClientsAll().catch(e=>toast(e.message)));
+    $("#btnCheckBalance").addEventListener("click", async ()=>{
+      const cid = $("#balanceClient").value;
+      if(!cid){ toast("Оберіть клієнта"); return; }
+      try{
+        const j = await api(`/api/admin/client/${encodeURIComponent(cid)}/balance`);
+        $("#balanceBadge").textContent = `${j.balance} грн`;
+      }catch(err){ toast(err.message); }
+    });
+
+    // Drivers
+    async function reloadDrivers(){
+      const payload = await api("/api/admin/drivers");
+      const rows = Array.isArray(payload) ? payload : (payload.rows || payload.data || payload.items || payload);
+      if(!Array.isArray(rows)) throw new Error("Невірний формат відповіді /api/admin/drivers");
+
+      const tb = $("#driversTbody");
+      if(!rows.length){
+        tb.innerHTML = `<tr><td colspan="3" class="muted">Немає водіїв</td></tr>`;
+        $("#routeDriver").innerHTML = `<option value="">— обери —</option>`;
+        return;
+      }
+
+      tb.innerHTML = rows.map(d=>{
+        const name = d.name || d.driverName || d.login || "—";
+        const phone = d.phone || d.login || "—";
+        const isActive = (d.isActive === undefined) ? true : !!d.isActive;
+        return `
+          <tr>
+            <td><b>${name}</b><div class="muted" style="font-size:12px">${d.id || ""}</div></td>
+            <td>${phone ? phone : "<span class='muted'>—</span>"}</td>
+            <td><span class="badge">${isActive ? "🟢 Active" : "⚪ Off"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      const opt = rows
+        .filter(d => (d.isActive === undefined ? true : !!d.isActive))
+        .map(d=>{
+          const label = d.name || d.driverName || d.login || d.id;
+          return `<option value="${d.id}">${label}</option>`;
+        }).join("");
+      $("#routeDriver").innerHTML = `<option value="">— обери —</option>` + opt;
+    }
+
+    $("#btnReloadDrivers").addEventListener("click", ()=> reloadDrivers().catch(e=>toast(e.message)));
+
+    $("#driverForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const form = e.target;
+      const name = form.querySelector('input[name="name"]').value.trim();
+      const phone = form.querySelector('input[name="phone"]').value.trim();
+      const password = form.querySelector('input[name="password"]').value.trim();
+
+      try{
+        await api("/api/admin/create-driver", {
+          method:"POST",
+          headers: { "Content-Type":"application/json" },
+          body: JSON.stringify({ name, phone, password })
+        });
+
+        toast("✅ Водій створений");
+        form.reset();
+        await reloadDrivers();
+      }catch(err){
+        toast("❌ " + err.message);
+      }
+    });
+
+    $("#btnDriverDemo").addEventListener("click", ()=>{
+      const form = $("#driverForm");
+      form.querySelector('input[name="name"]').value = "Driver5";
+      form.querySelector('input[name="phone"]').value = "+380931234567";
+      form.querySelector('input[name="password"]').value = "1234";
+    });
+
+    // Points
+    async function loadPointsByClient(clientId){
+      const url = clientId ? `/api/admin/points?clientId=${encodeURIComponent(clientId)}` : "/api/admin/points";
+      const rows = await api(url);
+      if(!Array.isArray(rows)) throw new Error("Невірний формат відповіді /api/admin/points");
+
+      const tb = $("#pointsTbody");
+      if(!rows.length){
+        tb.innerHTML = `<tr><td colspan="3" class="muted">Немає точок</td></tr>`;
+        $("#stopPoint").innerHTML = `<option value="">— обери —</option>`;
+        return;
+      }
+
+      tb.innerHTML = rows.map(p=>{
+        const contact = (p.contactName || p.contactPhone)
+          ? `${p.contactName || ""}<div class="muted" style="font-size:12px">${p.contactPhone || ""}</div>`
+          : "<span class='muted'>—</span>";
+        return `
+          <tr>
+            <td><b>${p.label}</b><div class="muted" style="font-size:12px">${p.id}</div></td>
+            <td>${p.city}, ${p.address}<div class="muted" style="font-size:12px;margin-top:2px">${p.notes || ""}</div></td>
+            <td>${contact}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const stopOpt = rows.map(p=>`<option value="${p.id}">${p.label} ∙ ${p.city}</option>`).join("");
+      $("#stopPoint").innerHTML = `<option value="">— обери —</option>` + stopOpt;
+    }
+
+    $("#btnReloadPoints").addEventListener("click", async ()=>{
+      const cid = $("#pointsClient").value;
+      if(!cid){ toast("Оберіть клієнта"); return; }
+      await loadPointsByClient(cid).catch(e=>toast(e.message));
+    });
+    $("#btnFilterPoints").addEventListener("click", async ()=>{
+      const cid = $("#pointsClient").value;
+      if(!cid){ toast("Оберіть клієнта"); return; }
+      await loadPointsByClient(cid).catch(e=>toast(e.message));
+    });
+
+    $("#pointPhotos").addEventListener("change", (e)=>{
+      const files = Array.from(e.target.files || []).slice(0,6);
+      const box = $("#photosPreview");
+      box.innerHTML = "";
+      files.forEach(f=>{
+        const div = document.createElement("div");
+        div.className = "thumb";
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f);
+        div.appendChild(img);
+        box.appendChild(div);
+      });
+      if((e.target.files||[]).length > 6) toast("⚠️ Максимум 6 фото — зайві ігноруються");
+    });
+
+    $("#pointForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+
+      const files = Array.from($("#pointPhotos").files || []).slice(0,6);
+      fd.delete("photos");
+      files.forEach(f=> fd.append("photos", f));
+
+      try{
+        const r = await fetch("/api/admin/users", { // залишив як у твоєму файлі
+          method:"POST",
+          credentials:"include",
+          body: fd
+        });
+        const txt = await r.text().catch(()=> "");
+        let j = {};
+        try{ j = txt ? JSON.parse(txt) : {}; }catch{ j = { raw: txt }; }
+        if(!r.ok) throw new Error(j.error || j.message || j.raw || `HTTP ${r.status}`);
+
+        toast("✅ Точку створено");
+        e.target.reset();
+        $("#photosPreview").innerHTML = "";
+        const cid = $("#pointsClient").value || $("#pointClient").value;
+        if(cid) await loadPointsByClient(cid);
+      }catch(err){ toast("❌ " + err.message); }
+    });
+
+    $("#btnPointDemo").addEventListener("click", ()=>{
+      const form = $("#pointForm");
+      form.querySelector('input[name="label"]').value = "Рецепція";
+      form.querySelector('input[name="city"]').value = "Київ";
+      form.querySelector('input[name="address"]').value = "вул. Хрещатик, 10";
+      form.querySelector('input[name="contactName"]').value = "Олена";
+      form.querySelector('input[name="contactPhone"]').value = "+380501112233";
+      form.querySelector('textarea[name="notes"]').value = "Парковка з двору. Домофон 12К. Здавати на рецепції.";
+    });
+
+    // Routes
+    $("#routeForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const form = e.target;
+      const payload = {
+        date: form.querySelector('input[name="date"]').value,
+        driverId: form.querySelector('select[name="driverId"]').value,
+        title: form.querySelector('input[name="title"]').value
+      };
+      try{
+        const j = await api("/api/admin/create-route", {
+          method:"POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(payload)
+        });
+        $("#routeCreated").textContent = "✅ " + (j.id || "OK");
+        $("#stopRouteId").value = (j.id || "");
+        toast("✅ Рейс створено");
+      }catch(err){
+        toast("❌ " + err.message);
+      }
+    });
+
+    $("#btnAddStop").addEventListener("click", async ()=>{
+      const routeId = $("#stopRouteId").value.trim();
+      const pointId = $("#stopPoint").value;
+      const stopOrder = Number($("#stopOrder").value || 0);
+
+      if(!routeId){ toast("Вкажи Route ID"); return; }
+      if(!pointId){ toast("Оберіть точку"); return; }
+
+      try{
+        const j = await api(`/api/admin/route/${encodeURIComponent(routeId)}/add-stop`, {
+          method:"POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ pointId, stopOrder })
+        });
+        $("#stopAdded").textContent = "＋ " + (j.id || "OK");
+        toast("✅ Стоп додано");
+        $("#stopOrder").value = String(stopOrder + 1);
+      }catch(err){ toast("❌ " + err.message); }
+    });
+
+    // Init
+    (() => {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const mm = String(d.getMonth()+1).padStart(2,"0");
+      const dd = String(d.getDate()).padStart(2,"0");
+      const tomorrow = `${d.getFullYear()}-${mm}-${dd}`;
+
+      $("#datePick").value = tomorrow;
+      setExportLinks(tomorrow);
+
+      const t = new Date();
+      const mm2 = String(t.getMonth()+1).padStart(2,"0");
+      const dd2 = String(t.getDate()).padStart(2,"0");
+      $("#routeForm").querySelector('input[name="date"]').value = `${t.getFullYear()}-${mm2}-${dd2}`;
+
+      loadRequests().catch(e=>toast(e.message));
+      reloadClientsAll().catch(e=>toast(e.message));
+      reloadDrivers().catch(e=>toast(e.message));
+    })();
+  </script>
+
+</body>
+</html>

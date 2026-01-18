@@ -1,0 +1,2366 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Пральня — Адміністратор Pro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#f7fbff;
+      --bg1:#eef7ff;
+      --card:rgba(255,255,255,.78);
+      --stroke:rgba(15,23,42,.10);
+      --text:#0f172a;
+      --muted:rgba(15,23,42,.62);
+      --brand:#0ea5e9;
+      --brand2:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 18px 60px rgba(2, 8, 23, .08);
+      --shadow2:0 10px 26px rgba(2, 8, 23, .08);
+      --r:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 12% 10%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(900px 500px at 88% 18%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .pattern{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.45;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230ea5e9' stroke-opacity='.10'%3E%3Cpath d='M90 120c0-26 21-47 47-47h70c26 0 47 21 47 47v78c0 26-21 47-47 47h-70c-26 0-47-21-47-47v-78z'/%3E%3Cpath d='M150 118h44c16 0 29 13 29 29v22c0 16-13 29-29 29h-44c-16 0-29-13-29-29v-22c0-16 13-29 29-29z'/%3E%3Cpath d='M320 130c0-30 24-54 54-54s54 24 54 54-24 54-54 54-54-24-54-54z'/%3E%3Cpath d='M330 340h150'/%3E%3Cpath d='M74 350h210'/%3E%3Cpath d='M360 380c0-18 15-33 33-33h58c18 0 33 15 33 33v60c0 18-15 33-33 33h-58c-18 0-33-15-33-33v-60z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:520px 520px;
+    }
+
+    .container{max-width:1400px;margin:0 auto;padding:22px 18px 40px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 16px;border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 6px);
+      background:linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.62));
+      box-shadow:var(--shadow2);
+      backdrop-filter: blur(14px);
+      position:sticky;top:12px;z-index:5;
+      flex-wrap:wrap;
+    }
+
+    .brand{display:flex; align-items:center; gap:12px; min-width:240px;}
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      background:conic-gradient(from 210deg, var(--brand), #38bdf8, #34d399, var(--brand));
+      box-shadow:0 10px 22px rgba(14,165,233,.18);
+      position:relative; overflow:hidden;
+    }
+    .logo::after{
+      content:""; position:absolute; inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform:rotate(22deg);
+    }
+    .brand h1{margin:0;font-size:16px;line-height:1.2;letter-spacing:-0.02em;}
+    .brand p{margin:2px 0 0;font-size:12px;color:var(--muted);}
+
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+
+    .btn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.78);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      transition:.18s transform, .18s box-shadow, .18s background;
+      display:inline-flex;align-items:center;gap:8px;
+      user-select:none;
+      text-decoration:none;
+      font-size:13px;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{border-color:rgba(14,165,233,.25);background:linear-gradient(180deg, rgba(14,165,233,.18), rgba(14,165,233,.08));}
+    .btn.green{border-color:rgba(34,197,94,.25);background:linear-gradient(180deg, rgba(34,197,94,.18), rgba(34,197,94,.08));}
+    .btn.warn{border-color:rgba(245,158,11,.25);background:linear-gradient(180deg, rgba(245,158,11,.16), rgba(245,158,11,.06));}
+    .btn.danger{border-color:rgba(239,68,68,.25);background:linear-gradient(180deg, rgba(239,68,68,.16), rgba(239,68,68,.06));}
+    .btn.small{padding:8px 10px; font-weight:600; font-size:12px}
+    .btn.link{background:transparent}
+
+    .nav{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin:14px 2px 0;
+    }
+    .tab{
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.58);
+      border-radius:999px;
+      padding:8px 10px;
+      font-weight:700;
+      font-size:12px;
+      cursor:pointer;
+      transition:.18s transform, .18s box-shadow, .18s background;
+    }
+    .tab:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(2,8,23,.08)}
+    .tab.active{
+      border-color:rgba(14,165,233,.28);
+      background:linear-gradient(180deg, rgba(14,165,233,.14), rgba(14,165,233,.06));
+    }
+
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius:calc(var(--r) + 8px);
+      background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:16px 16px 12px;
+      display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      flex-wrap:wrap;
+    }
+    .card .hd h2{margin:0;font-size:14px;letter-spacing:-0.02em;}
+    .card .hd .sub{margin:0;font-size:12px;color:var(--muted);font-weight:500;}
+    .card .bd{padding:14px 16px 16px}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .field{display:flex; flex-direction:column; gap:6px; flex:1; min-width:180px;}
+    .field label{font-size:12px; color:var(--muted)}
+    .input, select, textarea{
+      width:100%;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.84);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font:inherit;
+      transition:.18s border-color, .18s box-shadow;
+    }
+    textarea{min-height:84px; resize:vertical}
+    .input:focus, select:focus, textarea:focus{
+      border-color:rgba(14,165,233,.35);
+      box-shadow:0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,.08);
+      border-radius:16px;
+      background:rgba(255,255,255,.72);
+    }
+    .table th, .table td{
+      padding:10px 10px;
+      font-size:12.5px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      vertical-align:top;
+    }
+    .table th{
+      text-align:left;
+      color:rgba(15,23,42,.65);
+      font-weight:700;
+      background:rgba(14,165,233,.06);
+    }
+    .table tr:last-child td{border-bottom:none}
+
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.78);
+      font-weight:700;
+      display:inline-flex; align-items:center; gap:6px;
+    }
+
+    .muted{color:var(--muted)}
+    .kpi{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:10px;
+    }
+    .kpi .k{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:16px;
+      padding:12px;
+    }
+    .k .v{font-size:18px; font-weight:800; letter-spacing:-.03em}
+    .k .t{font-size:12px; color:var(--muted); margin-top:4px}
+
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.86);
+      color:white;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      display:none;
+      z-index:10;
+      max-width:min(520px, calc(100vw - 28px));
+      white-space:pre-line;
+    }
+
+    .hidden{display:none !important}
+
+    .user-card{
+      border:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.74);
+      border-radius:16px;
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+
+    .user-card .info{display:flex; flex-direction:column; gap:2px; min-width:200px;}
+    .user-card .info b{font-weight:700}
+    .user-card .info .sub{font-size:12px; color:var(--muted)}
+    .user-card .actions{display:flex; gap:8px; flex-wrap:wrap}
+
+    /* MODAL */
+    .modalBack{
+      position:fixed; inset:0;
+      background:rgba(2,8,23,.65);
+      backdrop-filter: blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:60;
+      padding:18px;
+      overflow-y:auto;
+    }
+    .modal{
+      width:min(900px, 100%);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.75));
+      box-shadow:0 26px 90px rgba(2,8,23,.22);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+    .modal .mh{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(15,23,42,.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .mh .ttl{display:flex; flex-direction:column; gap:2px}
+    .mh h3{margin:0; font-size:14px; letter-spacing:-0.02em}
+    .mh p{margin:0; font-size:12px; color:var(--muted)}
+    .modal .mb{padding:14px 16px 16px; overflow-y:auto; max-height:70vh}
+    .modal .mf{
+      padding:12px 16px;
+      border-top:1px solid rgba(15,23,42,.06);
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 980px){
+      .grid, .grid2{grid-template-columns:1fr}
+      header{position:relative; top:auto}
+      .kpi{grid-template-columns: repeat(2, 1fr)}
+      .user-card{flex-direction:column; align-items:flex-start}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pattern"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL: Результат додавання користувача -->
+  <div class="modalBack" id="userCreatedBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3>✅ Користувача створено!</h3>
+          <p>Дані для входу</p>
+        </div>
+      </div>
+
+      <div class="mb">
+        <div style="background:rgba(34,197,94,.10); border:1px solid rgba(34,197,94,.25); border-radius:16px; padding:14px; margin-bottom:14px">
+          <div style="display:grid; gap:10px">
+            <div>
+              <label style="font-size:12px; color:rgba(15,23,42,.62)">Login:</label>
+              <div style="font-weight:800; font-size:14px; padding:8px; background:rgba(255,255,255,.85); border-radius:12px; border:1px solid rgba(14,165,233,.25); color:var(--brand)">
+                <span id="createdLogin">—</span>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:12px; color:rgba(15,23,42,.62)">Пароль:</label>
+              <div style="font-weight:800; font-size:14px; padding:8px; background:rgba(255,255,255,.85); border-radius:12px; border:1px solid rgba(14,165,233,.25); color:var(--brand)">
+                <span id="createdPassword">—</span>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:12px; color:rgba(15,23,42,.62)">Тип:</label>
+              <div style="font-weight:800; font-size:14px; padding:8px; background:rgba(255,255,255,.85); border-radius:12px; border:1px solid rgba(14,165,233,.25); color:var(--brand)">
+                <span id="createdRole">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:12px; background:rgba(245,158,11,.10); border-radius:12px; border:1px solid rgba(245,158,11,.25); font-size:12px; color:rgba(15,23,42,.72); line-height:1.5">
+          <b>📌 Посилання для входу:</b><br>
+          <a id="createdLink" href="/login" style="color:var(--brand); text-decoration:none; font-weight:800">Перейти на сторінку входу</a>
+        </div>
+
+        <div style="margin-top:14px; padding:12px; background:rgba(14,165,233,.08); border-radius:12px; border:1px solid rgba(14,165,233,.18); font-size:12px; color:rgba(15,23,42,.72); line-height:1.5">
+          Користувачу буде надіслано посилання або дані вручну можуть бути передані йому для входу в відповідний кабінет.
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn primary" id="btnCopyCreated">📋 Скопіювати дані</button>
+        <button class="btn" id="btnCloseCreated">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Управління користувачем -->
+  <div class="modalBack" id="userModalBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="userModalTitle">Управління користувачем</h3>
+          <p id="userModalSub">Змінення даних та паролю</p>
+        </div>
+        <button class="btn" id="userModalClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <form id="userModalForm">
+          <input type="hidden" id="userModalId" />
+          
+          <div class="row">
+            <div class="field">
+              <label>Login</label>
+              <input class="input" id="userModalLogin" readonly />
+            </div>
+            <div class="field">
+              <label>Ім'я</label>
+              <input class="input" id="userModalName" placeholder="ПІБ" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Телефон</label>
+              <input class="input" id="userModalPhone" placeholder="+380..." />
+            </div>
+            <div class="field">
+              <label>Новий пароль (опц.)</label>
+              <input class="input" type="password" id="userModalPassword" placeholder="Залишити порожнім якщо не змінювати" />
+            </div>
+          </div>
+
+          <div class="row" id="userModalSalaryFields" style="display:none; padding-top:10px; border-top:1px solid rgba(15,23,42,.08); margin-top:10px">
+            <div class="field">
+              <label>💰 ЗП за 1 візит (грн)</label>
+              <input class="input" id="userModalSalaryPerVisit" type="number" step="0.01" min="0" placeholder="50.00" />
+            </div>
+            <div class="field">
+              <label>💰 ЗП за 1 кг (грн)</label>
+              <input class="input" id="userModalSalaryPerKg" type="number" step="0.01" min="0" placeholder="1.00" />
+            </div>
+          </div>
+
+          <div class="row" id="userModalClientPriceFields" style="display:none; padding-top:10px; border-top:1px solid rgba(15,23,42,.08); margin-top:10px">
+            <div class="field">
+              <label>💲 Ціна за 1 кг білизни (грн)</label>
+              <input class="input" id="userModalPricePerKg" type="number" step="0.01" min="0" placeholder="30.00" />
+            </div>
+            <div class="field">
+              <label>💲 Ціна за доставку (грн)</label>
+              <input class="input" id="userModalDeliveryPrice" type="number" step="0.01" min="0" placeholder="50.00" />
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="mf">
+        <button class="btn danger" id="userModalDelete">🗑 Видалити</button>
+        <button class="btn" id="userModalCancel">Скасувати</button>
+        <button class="btn primary" id="userModalSave">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Додавання адреси клієнта -->
+  <div class="modalBack" id="addressModalBack">
+    <div class="modal">
+      <div class="mb" id="addressModalBody" style="min-height:180px"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Вибір часу виконання (введення цифр) -->
+  <div class="modalBack" id="hoursModalBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="hoursTitle">Час виконання</h3>
+          <p id="hoursSub">Введіть кількість годин</p>
+        </div>
+        <button class="btn" id="hoursClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px; flex-direction:column; align-items:center">
+          <input 
+            class="input" 
+            id="hoursInput" 
+            type="number" 
+            min="1" 
+            max="3" 
+            placeholder="Введи кількість днів (1, 2 або 3)" 
+            style="width:220px; text-align:center; font-size:16px; padding:12px; font-weight:700" 
+          />
+          <div class="hint" style="text-align:center; max-width:280px">Рекомендовано: 1, 2 або 3 дні</div>
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="hoursCancel">Скасувати</button>
+        <button class="btn primary" id="hoursSave">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Маршрут для точки -->
+  <div class="modalBack" id="routeModalBack" style="display:none">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="routeTitle">Маршрут точки</h3>
+          <p id="routeSub">Прив’язка маршруту для адреси</p>
+        </div>
+        <button class="btn" id="routeClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <input type="hidden" id="routeAddressId" />
+        <div id="routeBody">
+          <div class="muted">Тут буде налаштування маршруту для цієї точки. Поки що без збереження.</div>
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="routeCancel">Скасувати</button>
+        <button class="btn primary" id="routeSave">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Інформація про клієнта -->
+  <div class="modalBack" id="clientInfoBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="clientInfoTitle">Інформація про клієнта</h3>
+          <p id="clientInfoSub">Деталі, адреси та борг</p>
+        </div>
+        <button class="btn" id="clientInfoClose">✕</button>
+      </div>
+
+      <div class="mb" id="clientInfoBody" style="max-height:70vh; overflow-y:auto">
+        <div class="muted">Завантаження...</div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="clientInfoOk">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Редагування специфікацій клієнта -->
+  <div class="modalBack" id="specModalBack">
+    <div class="modal">
+      <div class="mh">
+        <div class="ttl">
+          <h3 id="specTitle">Редагування специфікацій</h3>
+          <p id="specSub">Найменування товарів/послуг, якими користується клієнт</p>
+        </div>
+        <button class="btn" id="specClose">✕</button>
+      </div>
+
+      <div class="mb">
+        <input type="hidden" id="specClientId" />
+        <div class="box">
+          <h4>📋 Специфікація продуктів</h4>
+          <div class="hint">Введи найменування товарів/послуг, розділені комою. Приклад: Сорочки, Штани, Куртки, Скатертини</div>
+          <textarea 
+            id="specItems" 
+            placeholder="Сорочки, Штани, Куртки, Скатертини, Постільна білизна..."
+            style="margin-top:8px; min-height:120px"></textarea>
+        </div>
+
+        <div class="box">
+          <h4>ℹ️ Сумісність з системою</h4>
+          <div class="hint">Ці найменування будуть доступні при формуванні накладної для цього клієнта та допоможуть точніше описати замовлення.</div>
+        </div>
+      </div>
+
+      <div class="mf">
+        <button class="btn" id="specCancel">Скасувати</button>
+        <button class="btn primary" id="specSave">💾 Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Пральня ∙ Адмін Pro</h1>
+          <p>Управління • контроль • аналітика ✨</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn primary" id="btnRefresh">⟳ Оновити</button>
+        <a class="btn" href="/client">👥 Client</a>
+        <a class="btn" href="/driver">🚗 Driver</a>
+        <a class="btn" href="/laundry">🧺 Laundry</a>
+      </div>
+    </header>
+
+    <div class="nav">
+      <button class="tab active" data-tab="tab-users">➕ Додати користувача</button>
+      <button class="tab" data-tab="tab-clients">🏪 Клієнти</button>
+      <button class="tab" data-tab="tab-drivers">🚗 Водії</button>
+      <button class="tab" data-tab="tab-workers">🧺 Робітники</button>
+      <button class="tab" data-tab="tab-locations">📍 Локації</button>
+      <button class="tab" data-tab="tab-orders">📅 Замовлення</button>
+      <button class="tab" data-tab="tab-routes">🚚 Маршрути</button>
+      <button class="tab" data-tab="tab-analytics">📊 Аналітика</button>
+    </div>
+
+    <!-- TAB: USERS -->
+    <section id="tab-users">
+      <div class="grid">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Додати нового користувача</h2>
+              <p class="sub">Клієнт • Робітник пральні • Водій</p>
+            </div>
+          </div>
+
+          <div class="bd">
+            <form id="addUserForm">
+              <div class="row">
+                <div class="field">
+                  <label>Login (назва користувача)</label>
+                  <input class="input" name="login" placeholder="username123" required minlength="2" />
+                </div>
+                <div class="field">
+                  <label>Пароль</label>
+                  <input class="input" type="password" name="password" placeholder="Мін. 4 символи" required minlength="4" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Ім'я / Прізвище (опційно)</label>
+                  <input class="input" name="name" placeholder="Іван Петренко" />
+                </div>
+                <div class="field">
+                  <label>Телефон (опційно)</label>
+                  <input class="input" name="phone" placeholder="+380..." />
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label>Тип користувача</label>
+                  <select class="input" name="role" required>
+                    <option value="">-- Вибери тип --</option>
+                    <option value="client">👥 Клієнт</option>
+                    <option value="laundry">🧺 Робітник пральні</option>
+                    <option value="driver">🚗 Водій</option>
+                  </select>
+                </div>
+
+                <div class="field" id="salaryFieldsGroup" style="display:none">
+                  <label>💰 ЗП за 1 візит (грн)</label>
+                  <input class="input" name="salaryPerVisit" type="number" step="0.01" min="0" placeholder="50.00" />
+                </div>
+              </div>
+
+              <div class="row" id="salaryFieldsGroup2" style="display:none">
+                <div class="field">
+                  <label>💰 ЗП за 1 кг (грн)</label>
+                  <input class="input" name="salaryPerKg" type="number" step="0.01" min="0" placeholder="1.00" />
+                </div>
+              </div>
+
+              <button class="btn green" type="submit" style="width:100%; justify-content:center; margin-top:10px">＋ Додати користувача</button>
+            </form>
+
+            <div style="margin-top:20px; padding:12px; background:rgba(14,165,233,.08); border-radius:12px; border:1px solid rgba(14,165,233,.18); font-size:12px; color:rgba(15,23,42,.72); line-height:1.5">
+              <b>ℹ️ Після додавання:</b> Користувач отримає дані для входу у відповідний кабінет (Клієнт, Пральня або Водій).
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Управління користувачами</h2>
+              <p class="sub">Редагування та видалення</p>
+            </div>
+            <button class="btn small primary" id="btnRefreshUsers">⟳ Оновити</button>
+          </div>
+
+          <div class="bd">
+            <div id="usersList">
+              <div class="muted">Завантажую...</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Швидка зміна паролю користувача -->
+      <section class="card" style="margin-top:16px">
+        <div class="hd">
+          <div>
+            <h2>Швидка зміна паролю</h2>
+            <p class="sub">За логіном користувача (будь-яка роль)</p>
+          </div>
+        </div>
+        <div class="bd">
+          <form id="pwdResetForm">
+            <div class="row">
+              <div class="field">
+                <label>Login користувача</label>
+                <input class="input" name="login" placeholder="username або телефон" required minlength="2" />
+              </div>
+              <div class="field">
+                <label>Новий пароль</label>
+                <input class="input" type="password" name="password" placeholder="Мін. 4 символи" required minlength="4" />
+              </div>
+            </div>
+            <button class="btn primary" type="submit" style="width:100%; justify-content:center; margin-top:8px">💾 Змінити пароль</button>
+          </form>
+          <div class="hint" style="margin-top:10px">Доступно лише адміністраторам. Пароль оновлюється одразу для вибраного логіну.</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB: CLIENTS -->
+    <section id="tab-clients" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Клієнти</h2>
+              <p class="sub">Управління клієнтами та їх адресами</p>
+            </div>
+            <button class="btn small primary" id="btnRefreshClients">⟳ Оновити</button>
+          </div>
+
+          <div class="bd">
+            <div id="clientsList">
+              <div class="muted">Завантажую...</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card" id="clientDetailPanel" style="display:none">
+          <div class="hd">
+            <div>
+              <h2 id="clientDetailTitle">Деталі клієнта</h2>
+              <p class="sub" id="clientDetailSub">Інформація та ціни</p>
+            </div>
+            <button class="btn small" id="btnCloseClientDetail">✕ Закрити</button>
+          </div>
+          <div class="bd">
+            <div id="clientDetailContent">
+              <div class="muted">Виберіть клієнта зі списку</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: DRIVERS -->
+    <section id="tab-drivers" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Водії</h2>
+              <p class="sub">Управління водіями</p>
+            </div>
+            <button class="btn small primary" id="btnRefreshDrivers">⟳ Оновити</button>
+          </div>
+
+          <div class="bd">
+            <div id="driversList">
+              <div class="muted">Завантажую...</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Додати водія</h2>
+              <p class="sub">Новий водій</p>
+            </div>
+          </div>
+          <div class="bd">
+            <form id="driverForm">
+              <div class="field">
+                <label>Ім'я</label>
+                <input class="input" name="name" placeholder="Андрій" required minlength="2" />
+              </div>
+              <div class="field">
+                <label>Телефон (login)</label>
+                <input class="input" name="phone" placeholder="+380..." />
+              </div>
+              <div class="field">
+                <label>Пароль</label>
+                <input class="input" type="password" name="password" placeholder="Мін. 4 символи" required minlength="4" />
+              </div>
+              <button class="btn green" type="submit">＋ Додати водія</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: WORKERS -->
+    <section id="tab-workers" class="hidden">
+      <div class="grid2">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Робітники пральні</h2>
+              <p class="sub">Управління персоналом</p>
+            </div>
+            <button class="btn small primary" id="btnRefreshWorkers">⟳ Оновити</button>
+          </div>
+
+          <div class="bd">
+            <div id="workersList">
+              <div class="muted">Завантажую...</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="hd">
+            <div>
+              <h2>Додати робітника</h2>
+              <p class="sub">Персонал пральні</p>
+            </div>
+          </div>
+          <div class="bd">
+            <form id="workerForm">
+              <div class="field">
+                <label>Ім'я</label>
+                <input class="input" name="name" placeholder="Василь" required minlength="2" />
+              </div>
+              <div class="field">
+                <label>Телефон (login)</label>
+                <input class="input" name="phone" placeholder="+380..." />
+              </div>
+              <div class="field">
+                <label>Пароль</label>
+                <input class="input" type="password" name="password" placeholder="Мін. 4 символи" required minlength="4" />
+              </div>
+              <button class="btn green" type="submit">＋ Додати робітника</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: LOCATIONS -->
+    <section id="tab-locations" class="hidden">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Локації водіїв (GPS)</h2>
+            <p class="sub">Реальна локація водіїв на карті</p>
+          </div>
+          <button class="btn small primary" id="btnRefreshLocations">⟳ Оновити</button>
+        </div>
+
+        <div class="bd">
+          <div id="locationsList">
+            <div class="muted">Завантажую локації...</div>
+          </div>
+          <p class="muted" style="font-size:12px; margin-top:10px">
+            Карта інтегрується через Google Maps. Кожна локація показує останнє оновлення GPS координат.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB: ORDERS -->
+    <section id="tab-orders" class="hidden">
+      <div class="grid">
+        <section class="card">
+          <div class="hd">
+            <div>
+              <h2>Календар замовлень</h2>
+              <p class="sub">Переносення дат замовлень</p>
+            </div>
+            <button class="btn small primary" id="btnRefreshOrders">⟳ Оновити</button>
+          </div>
+
+          <div class="bd">
+            <div class="row" style="margin-bottom:10px">
+              <div class="field">
+                <label>Виберіть дату</label>
+                <input class="input" id="orderDate" type="date" />
+              </div>
+              <div class="field">
+                <label>Статус</label>
+                <select class="input" id="orderStatus">
+                  <option value="">Всі статуси</option>
+                  <option value="new">🆕 Забір брудної білизни</option>
+                  <option value="accepted">✅ Водій забрав брудну білизну</option>
+                  <option value="onway">🚗 Курʼєр виїхав</option>
+                  <option value="inwork">🧺 В роботі</option>
+                  <option value="ready">📦 Готово</option>
+                  <option value="delivered">🏁 Доставлено</option>
+                  <option value="pickup_postponed">⏳ Забір перенесений</option>
+                  <option value="not_delivered">⚠️ Доставка перенесена</option>
+                  <option value="canceled">❌ Скасовано</option>
+                </select>
+              </div>
+              <button class="btn primary" id="btnShowOrdersForDate">Показати</button>
+            </div>
+
+            <div id="ordersList">
+              <div class="muted">Виберіть дату</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- MODAL: Створення маршруту -->
+    <div class="modalBack" id="createRunBack" style="display:none">
+      <div class="modal">
+        <div class="mh">
+          <div class="ttl">
+            <h3>Створити маршрут</h3>
+            <p>Призначити заявки водію</p>
+          </div>
+          <button class="btn" id="createRunClose">✕</button>
+        </div>
+
+        <div class="mb">
+          <form id="createRunForm">
+            <div class="row">
+              <div class="field">
+                <label>Назва маршруту</label>
+                <input class="input" id="runTitle" placeholder="Ходка 1" required />
+              </div>
+              <div class="field">
+                <label>Водії (можна декілька)</label>
+                <select class="input" id="runDriver" multiple size="4" required>
+                  <option value="">-- Виберіть водіїв --</option>
+                </select>
+              </div>
+            </div>
+            <div class="hint" style="margin-top:8px">Дата та номер маршруту виставляються автоматично (сьогодні, №1) для кожного обраного водія.</div>
+          </form>
+        </div>
+
+        <div class="mf">
+          <button class="btn" id="createRunCancel">Скасувати</button>
+          <button class="btn green" id="createRunSave">✅ Створити ходку</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ROUTES -->
+    <section id="tab-routes" class="hidden">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Маршрути</h2>
+            <p class="sub">Управління маршрутами та призначеннями</p>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn small green" id="btnCreateRun">＋ Створити маршрут</button>
+            <button class="btn small primary" id="btnRefreshRoutes">⟳ Оновити</button>
+          </div>
+        </div>
+
+        <div class="bd">
+          <div class="row" style="margin-bottom:10px">
+            <div class="field">
+              <label>Маршрут</label>
+              <select class="input" id="filterRouteSelect">
+                <option value="">Усі маршрути</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Дата маршруту</label>
+              <input class="input" id="filterRouteDate" type="date" />
+            </div>
+            <div class="field">
+              <label>Водій</label>
+              <select class="input" id="filterRouteDriver">
+                <option value="">Усі водії</option>
+              </select>
+            </div>
+            <div style="align-self:flex-end">
+              <button class="btn primary" id="btnFilterRoutes">🔍 Фільтр</button>
+              <button class="btn" id="btnClearRouteFilter">✕</button>
+            </div>
+          </div>
+
+          <table class="table" style="width:100%; margin-top:10px">
+            <thead>
+              <tr>
+                <th>Маршрут (ID)</th>
+                <th style="width:120px">Водій</th>
+                <th style="width:100px">Дата</th>
+                <th style="width:80px">Статус</th>
+                <th style="width:100px">Заявок</th>
+              </tr>
+            </thead>
+            <tbody id="routesTableBody">
+              <tr><td colspan="5" class="muted">Натисни «⟳ Оновити»…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB: ANALYTICS -->
+    <section id="tab-analytics" class="hidden">
+      <section class="card">
+        <div class="hd">
+          <div>
+            <h2>Аналітика системи</h2>
+            <p class="sub">Статистика та показники</p>
+          </div>
+        </div>
+
+        <div class="bd">
+          <div class="kpi">
+            <div class="k"><div class="v" id="kClients">0</div><div class="t">Клієнтів</div></div>
+            <div class="k"><div class="v" id="kDrivers">0</div><div class="t">Водіїв</div></div>
+            <div class="k"><div class="v" id="kWorkers">0</div><div class="t">Робітників</div></div>
+            <div class="k"><div class="v" id="kOrders">0</div><div class="t">Замовлень</div></div>
+          </div>
+
+          <div style="margin-top:20px; padding-top:20px; border-top:1px solid rgba(15,23,42,.06)">
+            <h3 style="margin:0 0 10px; font-size:14px">Активні замовлення за статусом</h3>
+            <div class="kpi">
+              <div class="k"><div class="v" id="kNew">0</div><div class="t">Забір брудної білизни</div></div>
+              <div class="k"><div class="v" id="kOnway">0</div><div class="t">В маршруті</div></div>
+              <div class="k"><div class="v" id="kReady">0</div><div class="t">Готові</div></div>
+              <div class="k"><div class="v" id="kDelivered">0</div><div class="t">Доставлено</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    const toast = (msg) => {
+      const el = $("#toast");
+      el.textContent = String(msg || "");
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> el.style.display="none", 3200);
+    };
+
+    const esc = (s) => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    async function api(url, opts={}){
+      const r = await fetch(url, { credentials:"include", ...opts });
+      const text = await r.text().catch(()=> "");
+      let j = {};
+      try { j = text ? JSON.parse(text) : {}; } catch { j = { raw: text }; }
+      
+      // Якщо 401 - користувач не авторизований
+      if(r.status === 401 || (j.error && j.error.includes("авторизов"))){
+        window.location.href = '/login';
+        throw new Error("Не авторизовано");
+      }
+      
+      // Якщо 403 - користувач не має доступу (може не бути адміном)
+      if(r.status === 403 || (j.error && j.error.includes("Немає доступу"))){
+        console.warn("⚠️ Доступ заборонено. Можливо, недостатньо прав.");
+        window.location.href = '/login';
+        throw new Error("Немає доступу");
+      }
+      
+      if(!r.ok){
+        const msg = j?.error || j?.message || (typeof j?.raw === "string" && j.raw.trim()) || `HTTP ${r.status}`;
+        throw new Error(msg);
+      }
+      return j;
+    }
+
+    // ===== AUTHORIZATION CHECK =====
+    // Перевірка ролі користувача при завантаженні сторінки
+    let authCheckDone = false;
+    (async function checkAdminAccess() {
+      try {
+        const user = await api('/api/auth/me');
+        if (!user.ok) {
+          console.log('❌ Not authenticated, redirecting to login');
+          window.location.href = '/login';
+          return;
+        }
+        
+        // Якщо користувач не адмін - перенаправляємо на відповідну сторінку
+        if (user.role !== 'admin') {
+          console.log('⚠️ User is', user.role, '- redirecting from admin panel');
+          const redirects = {
+            'client': '/client.html',
+            'driver': '/driver.html',
+            'laundry': '/laundry.html'
+          };
+          window.location.href = redirects[user.role] || '/login';
+          return;
+        }
+        
+        // Користувач є адміном - продовжуємо ініціалізацію
+        console.log('✅ Admin access granted:', user.name || user.login);
+        authCheckDone = true;
+        initializeAdmin();
+      } catch(e) {
+        console.error('❌ Auth check failed:', e);
+        window.location.href = '/login';
+      }
+    })();
+
+    // Init function that runs AFTER auth check
+    function initializeAdmin() {
+      // Tabs
+      $$(".tab").forEach(btn=>{
+      btn.addEventListener("click", async ()=>{
+        $$(".tab").forEach(x=>x.classList.remove("active"));
+        btn.classList.add("active");
+        const tabId = btn.dataset.tab;
+        $$("section[id^='tab-']").forEach(el=>{
+          el.classList.toggle("hidden", !el.id.endsWith(tabId.replace("tab-", "")));
+        });
+        
+        // Auto-load routes when switching to routes tab
+        if (tabId === "tab-routes") {
+          await loadRoutes().catch(()=>{});
+        }
+      });
+    });
+
+    // Load users by role
+    async function loadUsersByRole(role){
+      try{
+        const rows = await api(`/api/admin/users/${role}`);
+        return Array.isArray(rows) ? rows : [];
+      }catch(e){
+        toast(`Помилка: ${e.message}`);
+        return [];
+      }
+    }
+
+    // Display users list
+    async function renderUsers(role, containerId){
+      const rows = await loadUsersByRole(role);
+      const el = $(containerId);
+      
+      if(!rows.length){
+        el.innerHTML = `<div class="muted">Немає ${role === 'client' ? 'клієнтів' : role === 'driver' ? 'водіїв' : 'робітників'}</div>`;
+        return;
+      }
+
+      el.innerHTML = rows.map(u => `
+        <div class="user-card">
+          <div class="info">
+            <b style="font-size:15px">${u.login}</b>
+            <span class="sub">${u.name || '—'}</span>
+            ${u.phone ? `<span class="sub">☎️ ${u.phone}</span>` : ""}
+          </div>
+          <div class="actions">
+            ${role === 'client' ? `<button class="btn small primary" data-user="${u.id}" data-action="edit">⚙️ Змінити</button>` : ""}
+            ${role === 'client' ? `<button class="btn small" data-user="${u.id}" data-action="spec">📋 Специфікація</button>` : ""}
+            ${role === 'client' ? `<button class="btn small" data-user="${u.id}" data-action="addresses">📍 Точки</button>` : ""}
+            ${role === 'client' ? `<button class="btn small" data-user="${u.id}" data-action="info">ℹ️ Інформація</button>` : ""}
+            ${role !== 'client' ? `<button class="btn small primary" data-user="${u.id}" data-action="edit">⚙️ Змінити</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      // Attach listeners
+      el.querySelectorAll("[data-action]").forEach(btn=>{
+        btn.addEventListener("click", async ()=>{
+          const action = btn.dataset.action;
+          const userId = btn.dataset.user;
+          if(action === "edit") window.openUserModal(userId);
+          if(action === "spec") window.openSpecModal(userId);
+          if(action === "addresses") window.openAddressesModal(userId);
+          if(action === "info") window.showClientDetails(userId);
+          if(action === "details") window.showClientDetails(userId);
+        });
+      });
+    }
+
+    // User modal
+    // Робимо функцію глобальною щоб event listeners могли її викликати
+    window.openUserModal = async function(userId){
+      try {
+        const rows = await api("/api/admin/users/all");
+        const user = rows.find(u => u.id === userId);
+        if(!user) return;
+
+        $("#userModalId").value = user.id;
+        $("#userModalLogin").value = user.login;
+        $("#userModalName").value = user.name || "";
+        $("#userModalPhone").value = user.phone || "";
+        $("#userModalPassword").value = "";
+        
+        // Показуємо поля зарплати тільки для водіїв та робітників пральні
+        const salaryFields = $("#userModalSalaryFields");
+        if(user.role === "driver" || user.role === "laundry"){
+          salaryFields.style.display = "flex";
+          $("#userModalSalaryPerVisit").value = user.salaryPerVisit || "50.00";
+          $("#userModalSalaryPerKg").value = user.salaryPerKg || "1.00";
+        } else {
+          salaryFields.style.display = "none";
+        }
+        
+        // Показуємо поля тарифів тільки для клієнтів
+        const priceFields = $("#userModalClientPriceFields");
+        if(user.role === "client"){
+          priceFields.style.display = "flex";
+          // Отримуємо дані клієнта (включаючи ціни)
+          const clientList = await api("/api/admin/clients");
+          const clientData = clientList.rows?.find(c => c.name === user.login) || {};
+          
+          // Якщо в базі є індивідуальні ціни - показуємо їх, інакше показуємо базові
+          $("#userModalPricePerKg").value = clientData.pricePerKg || "30.00";
+          $("#userModalDeliveryPrice").value = clientData.deliveryPrice || "50.00";
+        } else {
+          priceFields.style.display = "none";
+        }
+        
+        $("#userModalTitle").textContent = `Управління користувачем • ${user.login}`;
+        $("#userModalSub").textContent = `Роль: ${user.role} • Створено: ${new Date(user.createdAt).toLocaleString("uk-UA")}`;
+        
+        $("#userModalBack").style.display = "flex";
+      } catch (e) {
+        toast(`Помилка: ${e.message}`);
+      }
+    }
+
+    // Address modal — показуємо список точок клієнта (назва + адреса + водій)
+    window.openAddressesModal = async function(clientUserId){
+      const back = $("#addressModalBack");
+      const body = $("#addressModalBody");
+      if (body) {
+        body.innerHTML = "Завантаження...";
+        body.dataset.clientUserId = clientUserId; // Зберігаємо ID клієнта для повторного завантаження
+      }
+
+      try {
+        let clientId = null;
+        let clientLogin = null;
+
+        const users = await api("/api/admin/users/all");
+        const user = users.find((u) => u.id === clientUserId);
+        if (user) clientLogin = user.login;
+
+        if (clientLogin) {
+          const clientResp = await api("/api/admin/clients");
+          const clientData = clientResp.rows?.find((c) => c.name === clientLogin);
+          clientId = clientData?.id || null;
+        }
+
+        if (!clientId) throw new Error("Клієнта не знайдено");
+
+        // Завантажуємо водіїв для відображення
+        const driversResp = await api("/api/admin/drivers");
+        const driverMap = new Map();
+        const driversList = driversResp.rows || [];
+        driversList.forEach(d => driverMap.set(d.id, d.login || d.name || d.id));
+
+        const addrs = await api(`/api/admin/client/${clientId}/addresses`);
+
+          if (body) {
+          if (Array.isArray(addrs) && addrs.length) {
+            const rowsHtml = addrs
+              .map((a) => {
+                const label = esc(a.label || "Точка");
+                const city = esc(a.city || "");
+                const addr = esc(a.address || "");
+                const driverName = a.defaultDriverId ? esc(driverMap.get(a.defaultDriverId) || a.defaultDriverId.slice(0,8)) : "—";
+                const driverOptions = driversList.map(d => {
+                  const dName = esc(d.login || d.name || d.id);
+                  const selected = d.id === a.defaultDriverId ? 'selected' : '';
+                  return `<option value="${d.id}" ${selected}>${dName}</option>`;
+                }).join('');
+
+                const btnLabel = a.defaultDriverId ? (driverMap.get(a.defaultDriverId) || "Всі") : "Всі";
+                const daysLabel = a.executionHours ? `${a.executionHours / 24}д` : "—д";
+
+                return `
+                  <tr>
+                    <td style="font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
+                      ${label}
+                      <div class="muted" style="font-size:12px; font-weight:500">${city} ${addr}</div>
+                    </td>
+                    <td>
+                      <button class="btn small" onclick="openRouteModal('${a.id}', '${label}')" style="padding:6px 8px; font-size:11px; width:100%">🗺 Маршрут</button>
+                    </td>
+                    <td style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
+                      <div style="position:relative">
+                        <button class="btn small primary" id="toggle_h_${a.id}" onclick="openHoursModal('${a.id}', ${Number(a.executionHours||0) || 0})" style="padding:6px 8px; font-size:11px; width:100%; justify-content:flex-start; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
+                          📅 ${daysLabel}
+                        </button>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="position:relative">
+                        <button class="btn small primary" id="toggle_${a.id}" onclick="toggleDriverSelect('select_${a.id}')" style="padding:6px 8px; font-size:11px; width:100%; justify-content:flex-start; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
+                          🚗 ${btnLabel}
+                        </button>
+                        <div id="select_${a.id}" style="display:none; position:absolute; right:0; top:100%; margin-top:4px; background:white; border:1px solid rgba(14,165,233,.35); border-radius:12px; padding:8px; min-width:220px; box-shadow:0 10px 30px rgba(2,8,23,.15); z-index:100">
+                          <select class="input" style="padding:8px; font-size:12px; margin-bottom:8px; width:100%" data-address-id="${a.id}">
+                            <option value="">Всі водії</option>
+                            ${driverOptions}
+                          </select>
+                          <button class="btn small green" onclick="assignDriver('${a.id}')" style="width:100%; justify-content:center">✅ Зберегти</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join("");
+
+            body.innerHTML = `
+              <table class="table" style="width:100%; table-layout:fixed; font-size:12px; overflow:visible">
+                <colgroup>
+                  <col style="width:44%">
+                  <col style="width:16%">
+                  <col style="width:20%">
+                  <col style="width:20%">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Назва точки</th>
+                    <th>Маршрут</th>
+                    <th>Час виконання</th>
+                    <th>Присвоїти водія</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            `;
+              
+            // Додаємо обробник для закриття dropdown при кліку поза ним
+            setTimeout(() => {
+              document.addEventListener('click', function(e) {
+                const isDriverToggle = e.target.closest('button[onclick^="toggleDriverSelect"]');
+                const isDriverMenu = e.target.closest('[id^="select_"]');
+                const isHoursToggle = e.target.closest('button[onclick^="toggleHoursSelect"]');
+                const isHoursMenu = e.target.closest('[id^="hours_"]');
+                if (!isDriverToggle && !isDriverMenu) {
+                  document.querySelectorAll('[id^="select_"]').forEach(sel => sel.style.display = 'none');
+                }
+                if (!isHoursToggle && !isHoursMenu) {
+                  document.querySelectorAll('[id^="hours_"]').forEach(sel => sel.style.display = 'none');
+                }
+              });
+            }, 100);
+
+            // Підв'язуємо слухачі для дропдаунів водіїв після рендера
+            attachDriverSelectListeners(body);
+          } else {
+            body.innerHTML = `<div class="muted">Немає точок</div>`;
+          }
+        }
+
+        if (back) back.style.display = "flex";
+      } catch (e) {
+        if (back) back.style.display = "none";
+        toast(`Помилка: ${e.message || e}`);
+      }
+    }
+    
+    // Функція для перемикання dropdown вибору водія
+    window.toggleDriverSelect = function(selectId) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      
+      // Закриваємо всі інші dropdown
+      document.querySelectorAll('[id^="select_"]').forEach(s => {
+        if (s.id !== selectId) s.style.display = 'none';
+      });
+
+        // Перемикаємо поточний (враховуємо початковий порожній display)
+        const isHidden = sel.style.display === 'none' || !sel.style.display;
+        sel.style.display = isHidden ? 'block' : 'none';
+
+        // Оновлюємо текст кнопки згідно з поточним вибором (допомагає при повторному відкритті)
+        const selectEl = sel.querySelector('select[data-address-id]');
+        if (selectEl) {
+          const addrId = selectEl.dataset.addressId;
+          const btn = document.getElementById(`toggle_${addrId}`);
+          if (btn) {
+            const label = selectEl.value ? (selectEl.options[selectEl.selectedIndex]?.text || 'Всі') : 'Всі';
+            btn.textContent = `🚗 ${label}`;
+          }
+        }
+    }
+
+    // Відкриваємо модал вибору часу виконання
+    window.openHoursModal = function(addressId, executionHours) {
+      const back = document.getElementById("hoursModalBack");
+      if (!back) return;
+
+      back.style.display = "flex";
+
+      // Зберігаємо вибрану адресу у дата-атрибуті модалю
+      back.dataset.addressId = addressId;
+
+      // Проставляємо активний стан кнопок 24/48
+      document.querySelectorAll('#hoursModalBack button[data-val]').forEach(btn => {
+        const val = Number(btn.dataset.val || 0);
+        btn.classList.toggle('primary', val === Number(executionHours));
+      });
+    }
+    
+    // Функція для призначення водія до точки
+    window.assignDriver = async function(addressId) {
+      try {
+        const selectEl = document.querySelector(`select[data-address-id="${addressId}"]`);
+        if (!selectEl) {
+          toast("Помилка: елемент вибору не знайдено");
+          return;
+        }
+        
+        const driverId = selectEl.value || null;
+        
+        // Оновлюємо водія через API
+        const response = await fetch(`/api/admin/address/${addressId}/driver`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ defaultDriverId: driverId })
+        });
+        
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({}));
+          throw new Error(error.error || 'Помилка збереження');
+        }
+        
+        toast("✅ Водія призначено");
+        
+        // Закриваємо dropdown
+        const dropdown = document.getElementById(`select_${addressId}`);
+        if (dropdown) dropdown.style.display = 'none';
+        
+        // Перезавантажуємо модальне вікно для оновлення відображення
+        const modalBody = document.getElementById("addressModalBody");
+        if (modalBody) {
+          const clientUserId = modalBody.dataset.clientUserId;
+          if (clientUserId) {
+            await window.openAddressesModal(clientUserId);
+          }
+        }
+      } catch (e) {
+        toast(`❌ ${e.message || e}`);
+      }
+    }
+
+    window.setExecutionHours = async function(addressId, hours) {
+      try {
+        const val = Number(hours);
+        if (!addressId || ![24, 48].includes(val)) {
+          toast("❌ Некоректні дані");
+          return;
+        }
+
+        const response = await fetch(`/api/admin/address/${addressId}/execution-hours`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ executionHours: val })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Помилка збереження часу виконання");
+
+        toast(`✅ Час виконання: ${val} год`);
+        return data;
+      } catch (error) {
+        toast(`❌ ${error.message || error}`);
+      }
+    }
+
+    // Обробка кліку в меню 24/48: оновлюємо час, закриваємо меню і перезавантажуємо точки
+    window.selectExecutionHours = async function(addressId, hours) {
+      try {
+        await window.setExecutionHours(addressId, hours);
+
+        closeHoursModal();
+
+        const modalBody = document.getElementById("addressModalBody");
+        const clientUserId = modalBody?.dataset?.clientUserId;
+        if (clientUserId) await window.openAddressesModal(clientUserId);
+      } catch (e) {
+        toast(`❌ ${e.message || e}`);
+      }
+    }
+
+    // Закриваємо модал вибору часу
+    window.closeHoursModal = function() {
+      const back = document.getElementById("hoursModalBack");
+      if (back) back.style.display = "none";
+    }
+
+    // Події модалки часу виконання
+    function currentHoursAddress(){
+      return document.getElementById("hoursModalBack")?.dataset?.addressId || null;
+    }
+
+    // Відкриття модалю часу виконання
+    window.openHoursModal = function(addressId, executionHours) {
+      const back = document.getElementById("hoursModalBack");
+      if (!back) return;
+
+      back.style.display = "flex";
+
+      // Зберігаємо вибрану адресу у дата-атрибуті модалю
+      back.dataset.addressId = addressId;
+
+      // Пропонуємо старе значення у полі введення (конвертуємо години в дні)
+      const input = document.getElementById("hoursInput");
+      if (input) {
+        // В базі зберігаються години (24, 48, 72), показуємо дні (1, 2, 3)
+        const hours = Number(executionHours || 0);
+        const days = hours > 0 ? hours / 24 : "";
+        input.value = days;
+        input.focus();
+      }
+    }
+
+    // Обробник кліку на кнопку "Зберегти"
+    document.getElementById("hoursSave")?.addEventListener("click", async ()=>{
+      const input = document.getElementById("hoursInput");
+      const addrId = currentHoursAddress();
+      const days = Number(input?.value || 0);
+
+      if (!addrId) {
+        toast("❌ Адресу не знайдено");
+        return;
+      }
+
+      if (![1, 2, 3].includes(days)) {
+        toast("❌ Введіть 1, 2 або 3 дні");
+        input?.focus();
+        return;
+      }
+
+      // Конвертуємо дні в години: 1д=24ч, 2д=48ч, 3д=72ч
+      const hours = days * 24;
+      await selectExecutionHours(addrId, hours);
+    });
+
+    // Дозволяємо Enter для збереження
+    document.getElementById("hoursInput")?.addEventListener("keypress", (e)=>{
+      if (e.key === "Enter") {
+        document.getElementById("hoursSave")?.click();
+      }
+    });
+
+    ["hoursClose","hoursCancel"].forEach(id => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.addEventListener("click", closeHoursModal);
+    });
+
+    // Закриття по кліку на фон
+    const hoursBack = document.getElementById("hoursModalBack");
+    if(hoursBack){
+      hoursBack.addEventListener("click", (e)=>{
+        if(e.target === hoursBack) closeHoursModal();
+      });
+    }
+
+    function attachDriverSelectListeners(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('select[data-address-id]').forEach((selectEl) => {
+        selectEl.addEventListener('change', () => {
+          const addrId = selectEl.dataset.addressId;
+          const btn = document.getElementById(`toggle_${addrId}`);
+          if (!btn) return;
+          const label = selectEl.value ? (selectEl.options[selectEl.selectedIndex]?.text || 'Всі') : 'Всі';
+          btn.textContent = `🚗 ${label}`;
+        });
+      });
+    }
+
+    // Specification modal - робимо глобальною
+    window.openSpecModal = async function(clientUserId){
+      try {
+        const rows = await api("/api/admin/users/all");
+        const user = rows.find(u => u.id === clientUserId);
+        if(!user) throw new Error("Користувача не знайдено");
+
+        // Знаходимо реальний clientId з таблиці clients за логіном користувача
+        const clientResp = await api("/api/admin/clients");
+        const clientData = clientResp.rows?.find(c => c.name === user.login);
+        if(!clientData || !clientData.id) throw new Error("Клієнта не знайдено (clients)");
+
+        $("#specClientId").value = clientData.id; // використовуємо ID з clients для коректного API
+        $("#specTitle").textContent = `Редагування специфікацій • ${user.login}`;
+        $("#specSub").textContent = `Найменування товарів/послуг для ${user.name || user.login}`;
+        $("#specItems").value = clientData.specifications || "";
+        
+        $("#specModalBack").style.display = "flex";
+      } catch (e) {
+        toast(`Помилка: ${e.message}`);
+      }
+    }
+
+    // Modal close
+    $$("[id*='Close']").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        $(`#${btn.id.replace("Close", "Back")}`).style.display = "none";
+      });
+    });
+
+    // Modal: User save
+    $("#userModalSave").addEventListener("click", async ()=>{
+      const userId = $("#userModalId").value;
+      const name = $("#userModalName").value.trim();
+      const phone = $("#userModalPhone").value.trim();
+      const password = $("#userModalPassword").value.trim();
+      
+      // Збираємо ставки зарплати якщо поля видимі
+      const salaryFields = $("#userModalSalaryFields");
+      let salaryPerVisit = null;
+      let salaryPerKg = null;
+      if(salaryFields.style.display !== "none"){
+        const visitValue = $("#userModalSalaryPerVisit").value.trim();
+        const kgValue = $("#userModalSalaryPerKg").value.trim();
+        if(visitValue) salaryPerVisit = Number(visitValue);
+        if(kgValue) salaryPerKg = Number(kgValue);
+      }
+
+      // Збираємо тарифи клієнта якщо поля видимі
+      const priceFields = $("#userModalClientPriceFields");
+      let pricePerKg = null;
+      let deliveryPrice = null;
+      if(priceFields.style.display !== "none"){
+        const kgValue = $("#userModalPricePerKg").value.trim();
+        const delivValue = $("#userModalDeliveryPrice").value.trim();
+        if(kgValue) pricePerKg = Number(kgValue);
+        if(delivValue) deliveryPrice = Number(delivValue);
+      }
+
+      try {
+        // Оновити дані користувача
+        const userUpdatePayload = { name, phone, salaryPerVisit, salaryPerKg };
+        
+        // Якщо редагуємо клієнта - додаємо тарифи
+        if(pricePerKg !== null || deliveryPrice !== null){
+          userUpdatePayload.pricePerKg = pricePerKg;
+          userUpdatePayload.deliveryPrice = deliveryPrice;
+        }
+        
+        await api(`/api/admin/user/${userId}/update`, {
+          method:"POST",
+          headers: { "Content-Type":"application/json" },
+          body: JSON.stringify(userUpdatePayload)
+        });
+
+        // Якщо вкажив новий пароль
+        if (password.length >= 4) {
+          await api(`/api/admin/user/${userId}/password`, {
+            method:"POST",
+            headers: { "Content-Type":"application/json" },
+            body: JSON.stringify({ password })
+          });
+        }
+
+        toast("✅ Користувача оновлено");
+        $("#userModalBack").style.display = "none";
+        
+        // Перезавантажимо список
+        const activeTab = $$(".tab.active")[0];
+        if (activeTab.dataset.tab === "tab-users") {
+          await renderUsers("client", "#clientsList");
+          await renderUsers("driver", "#driversList");
+          await renderUsers("laundry", "#workersList");
+        }
+      } catch (err) {
+        toast(`❌ ${err.message}`);
+      }
+    });
+
+    // Modal: User delete
+    $("#userModalDelete").addEventListener("click", async ()=>{
+      const userId = $("#userModalId").value;
+      const login = $("#userModalLogin").value;
+
+      if (!confirm(`Ви впевнені, що хочете видалити користувача "${login}"?`)) {
+        return;
+      }
+
+      try {
+        await api(`/api/admin/user/${userId}`, {
+          method:"DELETE"
+        });
+
+        toast("✅ Користувача видалено");
+        $("#userModalBack").style.display = "none";
+        
+        const activeTab = $$(".tab.active")[0];
+        if (activeTab.dataset.tab === "tab-users") {
+          await renderUsers("client", "#clientsList");
+          await renderUsers("driver", "#driversList");
+          await renderUsers("laundry", "#workersList");
+        }
+      } catch (err) {
+        toast(`❌ ${err.message}`);
+      }
+    });
+
+    // Modal: User cancel
+    $("#userModalCancel").addEventListener("click", ()=>{
+      $("#userModalBack").style.display = "none";
+    });
+
+    // Modal: Specification save
+    $("#specSave").addEventListener("click", async ()=>{
+      const clientId = $("#specClientId").value;
+      const specifications = $("#specItems").value.trim();
+
+      if(!clientId) {
+        toast("❌ Помилка: ID клієнта не знайдено");
+        return;
+      }
+
+      // Якщо порожнє - просто закриваємо
+      if(!specifications.length){
+        $("#specModalBack").style.display = "none";
+        return;
+      }
+
+      try {
+        await api(`/api/admin/client/${clientId}/specifications`, {
+          method:"POST",
+          headers: { "Content-Type":"application/json" },
+          body: JSON.stringify({ specifications })
+        });
+
+        toast("✅ Специфікації збережені");
+        $("#specModalBack").style.display = "none";
+      } catch (err) {
+        toast(`❌ ${err.message}`);
+      }
+    });
+
+    // Modal: Specification cancel
+    $("#specCancel").addEventListener("click", ()=>{
+      $("#specModalBack").style.display = "none";
+    });
+
+    // Modal: Specification close (✕)
+    $("#specClose").addEventListener("click", ()=>{
+      $("#specModalBack").style.display = "none";
+    });
+
+    // ===== НОВИЙ УНІВЕРСАЛЬНИЙ ФОРМ ДОДАВАННЯ КОРИСТУВАЧА =====
+    const roleTypeMap = {
+      "client": { label: "👥 Клієнт", icon: "👤" },
+      "laundry": { label: "🧺 Робітник пральні", icon: "🧺" },
+      "driver": { label: "🚗 Водій", icon: "🚗" }
+    };
+
+    // Показуємо/приховуємо поля зарплати в залежності від типу
+    function updateSalaryFieldsVisibility(){
+      const role = $("#addUserForm").querySelector('[name="role"]')?.value;
+      const group1 = document.getElementById("salaryFieldsGroup");
+      const group2 = document.getElementById("salaryFieldsGroup2");
+      
+      if(role === "driver" || role === "laundry"){
+        if(group1) group1.style.display = "flex";
+        if(group2) group2.style.display = "flex";
+      } else {
+        if(group1) group1.style.display = "none";
+        if(group2) group2.style.display = "none";
+      }
+    }
+
+    $("#addUserForm").querySelector('[name="role"]')?.addEventListener("change", updateSalaryFieldsVisibility);
+
+    $("#addUserForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+
+      const form = e.target;
+      const login = form.querySelector('[name="login"]').value.trim();
+      const password = form.querySelector('[name="password"]').value.trim();
+      const name = form.querySelector('[name="name"]').value.trim() || null;
+      const phone = form.querySelector('[name="phone"]').value.trim() || null;
+      const role = form.querySelector('[name="role"]').value;
+
+      if(!login || !password || !role){
+        toast("❌ Заповніть login, пароль та тип користувача");
+        return;
+      }
+
+      const payload = {
+        login,
+        password,
+        name,
+        phone,
+        role
+      };
+
+      // Додаємо поля зарплати для водіїв та робітників
+      if(role === "driver" || role === "laundry"){
+        payload.salaryPerVisit = Number(form.querySelector('[name="salaryPerVisit"]')?.value || 50);
+        payload.salaryPerKg = Number(form.querySelector('[name="salaryPerKg"]')?.value || 1);
+      }
+
+      try{
+        const r = await fetch("/api/admin/users", {
+          method:"POST",
+          headers: { "Content-Type":"application/json" },
+          credentials: "include",
+          body: JSON.stringify(payload)
+        });
+
+        const j = await r.json().catch(()=>({}));
+
+        if(!r.ok){
+          toast(`❌ ${j.error || "Помилка створення"}`);
+          return;
+        }
+
+        // Показуємо модаль з результатом
+        const roleLabel = roleTypeMap[role]?.label || role;
+        $("#createdLogin").textContent = j.login || login;
+        $("#createdPassword").textContent = password;
+        $("#createdRole").textContent = roleLabel;
+        $("#userCreatedBack").style.display = "flex";
+
+        // Очищуємо форму
+        form.reset();
+        updateSalaryFieldsVisibility();
+
+        // Оновлюємо списки користувачів
+        await renderUsers("client", "#clientsList");
+        await renderUsers("driver", "#driversList");
+        await renderUsers("laundry", "#workersList");
+
+      }catch(err){
+        toast(`❌ ${err.message}`);
+      }
+    });
+
+    // Close client info modal (OK button)
+    const clientInfoOkBtn = document.getElementById("clientInfoOk");
+    if(clientInfoOkBtn){
+      clientInfoOkBtn.addEventListener("click", ()=>{
+        const back = document.getElementById("clientInfoBack");
+        if(back) back.style.display = "none";
+      });
+    }
+
+    // Модаль результату
+    $("#btnCloseCreated").addEventListener("click", ()=>{
+      $("#userCreatedBack").style.display = "none";
+    });
+
+    $("#btnCopyCreated").addEventListener("click", async ()=>{
+      const login = $("#createdLogin").textContent;
+      const password = $("#createdPassword").textContent;
+      const role = $("#createdRole").textContent;
+      
+      const text = `Login: ${login}\nПароль: ${password}\nТип: ${role}\n\nПосилання для входу: /login`;
+      
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("✅ Дані скопійовані");
+      }catch(e){
+        toast("❌ Помилка копіювання");
+      }
+    });
+
+    // Швидка зміна паролю за логіном (admin only)
+    const pwdForm = document.getElementById("pwdResetForm");
+    if(pwdForm){
+      pwdForm.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        const login = (pwdForm.login?.value || "").trim();
+        const password = (pwdForm.password?.value || "").trim();
+
+        if(login.length < 2){
+          toast("Вкажи логін (мін. 2 символи)");
+          return;
+        }
+        if(password.length < 4){
+          toast("Пароль мінімум 4 символи");
+          return;
+        }
+
+        try{
+          const r = await fetch("/api/admin/set-password", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            credentials:"include",
+            body: JSON.stringify({ login, newPassword: password })
+          });
+          const j = await r.json().catch(()=>({}));
+          if(!r.ok){
+            toast(j.error || "Помилка зміни паролю");
+            return;
+          }
+          toast("✅ Пароль оновлено для " + (j.login || login));
+          pwdForm.reset();
+        }catch(err){
+          toast("❌ " + (err?.message || err));
+        }
+      });
+    }
+
+
+
+    // Locations
+    async function loadLocations(){
+      try{
+        const rows = await api("/api/admin/drivers-locations");
+        const el = $("#locationsList");
+        if(!rows.length){
+          el.innerHTML = `<div class="muted">Немає активних локацій</div>`;
+          return;
+        }
+        el.innerHTML = rows.map(d=> {
+          const mapsUrl = `https://www.google.com/maps?q=${d.lat},${d.lng}`;
+          const time = new Date(d.updatedAt).toLocaleString("uk-UA");
+          return `
+            <div style="border:1px solid rgba(15,23,42,.08); padding:10px; border-radius:12px; margin-bottom:8px">
+              <div><b>${d.name || d.login}</b></div>
+              <div class="muted" style="font-size:12px">Координати: ${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}</div>
+              <div class="muted" style="font-size:12px">Оновлено: ${time}</div>
+              <a class="btn small" href="${mapsUrl}" target="_blank" style="margin-top:8px">🗺 Карта</a>
+            </div>
+          `;
+        }).join("");
+      }catch(e){
+        toast(`Помилка: ${e.message}`);
+      }
+    }
+
+    // Orders
+    async function loadOrdersForDate(dateStr){
+      try{
+        const status = $("#orderStatus").value || "";
+        const rows = await api(`/api/requests?pickupDate=${encodeURIComponent(dateStr)}`);
+        const filtered = status ? rows.filter(x => (x.status || "new") === status) : rows;
+        const el = $("#ordersList");
+        if(!filtered.length){
+          el.innerHTML = `<div class="muted">Немає замовлень по фільтру</div>`;
+          return;
+        }
+        el.innerHTML = filtered.map(r=> `
+          <div style="border:1px solid rgba(15,23,42,.08); padding:10px; border-radius:12px; margin-bottom:8px">
+            <div><b>${r.clientName}</b> • ${r.city} ${r.address}</div>
+            <div class="muted" style="font-size:12px">Статус: ${r.status || "new"} • ID: ${r.id.slice(0,8)}</div>
+            <div style="display:flex; gap:10px; margin-top:8px; align-items:center; flex-wrap:wrap">
+              <input class="input" type="date" value="${r.pickupDate}" style="flex:1; min-width:150px" data-req="${r.id}" data-field="pickup" />
+              <input class="input" type="date" value="${r.returnDate||""}" style="flex:1; min-width:150px" data-req="${r.id}" data-field="return" placeholder="Опційно" />
+              <button class="btn small primary" data-req="${r.id}" data-action="moveDate">↻ Перенести</button>
+            </div>
+          </div>
+        `).join("");
+
+        el.querySelectorAll("[data-action='moveDate']").forEach(btn=>{
+          btn.addEventListener("click", async ()=>{
+            const reqId = btn.dataset.req;
+            const pickupInput = el.querySelector(`input[data-req="${reqId}"][data-field="pickup"]`);
+            const returnInput = el.querySelector(`input[data-req="${reqId}"][data-field="return"]`);
+            
+            const pickupDate = pickupInput.value;
+            const returnDate = returnInput.value;
+            
+            if(!pickupDate) {
+              toast("Заповніть дату забору");
+              return;
+            }
+            
+            try{
+              await api(`/api/admin/request/${reqId}/date`, {
+                method:"POST",
+                headers: { "Content-Type":"application/json" },
+                body: JSON.stringify({ pickupDate, returnDate: returnDate || null })
+              });
+              toast("✅ Дати оновлено");
+              await loadOrdersForDate(dateStr);
+            }catch(e){
+              toast(`❌ ${e.message}`);
+            }
+          });
+        });
+      }catch(e){
+        toast(`Помилка: ${e.message}`);
+      }
+    }
+
+
+    // Analytics
+    async function loadAnalytics(){
+      try{
+        const [clients, drivers, workers, orders] = await Promise.all([
+          api("/api/admin/users/client"),
+          api("/api/admin/users/driver"),
+          api("/api/admin/users/laundry"),
+          api("/api/requests")
+        ]);
+
+        $("#kClients").textContent = (clients || []).length;
+        $("#kDrivers").textContent = (drivers || []).length;
+        $("#kWorkers").textContent = (workers || []).length;
+        $("#kOrders").textContent = (orders || []).length;
+
+        const ordersByStatus = {
+          new: (orders || []).filter(x=> x.status === "new").length,
+          onway: (orders || []).filter(x=> x.status === "onway").length,
+          ready: (orders || []).filter(x=> x.status === "ready").length,
+          delivered: (orders || []).filter(x=> x.status === "delivered").length
+        };
+
+        $("#kNew").textContent = ordersByStatus.new;
+        $("#kOnway").textContent = ordersByStatus.onway;
+        $("#kReady").textContent = ordersByStatus.ready;
+        $("#kDelivered").textContent = ordersByStatus.delivered;
+      }catch(e){
+        toast(`Помилка аналітики: ${e.message}`);
+      }
+    }
+
+    // Show client details - робимо глобальною
+    window.showClientDetails = async function(userId){
+      try {
+        const rows = await api("/api/admin/users/all");
+        const user = rows.find(u => u.id === userId);
+        if(!user) return;
+
+        const client = await api(`/api/admin/clients`);
+        const clientData = client.rows?.find(c => c.name === user.login);
+
+        // addresses by clientId (primary) with fallback to userId-based endpoint for legacy records
+        let addresses = [];
+        const addrOwnerId = clientData?.id || userId;
+        if (clientData?.id) {
+          try {
+            addresses = await api(`/api/admin/client/${clientData.id}/addresses`);
+          } catch (_) {}
+        }
+        if ((!addresses || !addresses.length) && addrOwnerId) {
+          try {
+            addresses = await api(`/api/admin/client/${addrOwnerId}/addresses`);
+          } catch (_) {}
+        }
+
+        const officeAddr = addresses && addresses.length
+          ? `${addresses[0].city || ''} ${addresses[0].address || ''}`.trim()
+          : "—";
+        const contactPhone = (addresses && addresses.length && addresses[0].contactPhone) || user.phone || "—";
+        const contactName = user.name || addresses?.[0]?.contactName || user.login;
+
+        const addressesHtml = (addresses && addresses.length)
+          ? addresses.map(a => {
+              const note = (a.defaultNote || "").trim();
+              const contact = [a.contactName, a.contactPhone].filter(Boolean).join(" • ");
+              return `
+                <div class="line" style="flex-direction:column; align-items:flex-start">
+                  <span><b>${a.label || "Точка"}</b></span>
+                  <span class="muted">${(a.city || "").trim()} ${(a.address || "").trim()}</span>
+                  ${contact ? `<span class="muted">👤 ${contact}</span>` : ""}
+                  ${note ? `<span class="muted">📝 ${note}</span>` : ""}
+                </div>
+              `;
+            }).join("")
+          : `<div class="muted">Немає збережених адрес</div>`;
+
+        const infoHtml = `
+          <div style="display:flex; flex-direction:column; gap:16px">
+            <div class="box">
+              <h4>📋 Основна інформація</h4>
+              <div class="line"><span>Login:</span><span><b>${user.login}</b></span></div>
+              <div class="line"><span>Імʼя:</span><span>${contactName || '—'}</span></div>
+              <div class="line"><span>Телефон:</span><span>${contactPhone || '—'}</span></div>
+              <div class="line"><span>Адреса офісу:</span><span>${officeAddr || '—'}</span></div>
+              <div class="line"><span>Створено:</span><span>${new Date(user.createdAt).toLocaleString("uk-UA")}</span></div>
+            </div>
+
+            <div class="box">
+              <h4>📍 Адреси доставки</h4>
+              ${addressesHtml}
+            </div>
+
+            <div class="box">
+              <h4>💰 Фінанси</h4>
+              <div class="line"><span>Накладні (всього):</span><span class="chip">${clientData ? clientData.invoicesTotal + ' грн' : '—'}</span></div>
+              <div class="line"><span>Платежі:</span><span class="chip good">${clientData ? clientData.paymentsTotal + ' грн' : '—'}</span></div>
+              <div class="line"><span>Борг:</span><span class="chip ${clientData && clientData.debt > 0 ? 'bad' : clientData && clientData.debt < 0 ? 'good' : ''}">${clientData ? clientData.debt + ' грн' : '—'}</span></div>
+            </div>
+
+            <div class="box">
+              <h4>💲 Тарифи</h4>
+              <div class="line"><span>Ціна за 1 кг білизни:</span><span class="chip">30 грн/кг</span></div>
+              <div class="line"><span>Ціна за доставку:</span><span class="chip">50 грн</span></div>
+              <p class="muted" style="font-size:12px; margin-top:8px">Індивідуальні ціни можна встановити в пральні (вкладка Пральня)</p>
+            </div>
+          </div>
+        `;
+
+        $("#clientInfoTitle").textContent = `Клієнт: ${user.login}`;
+        $("#clientInfoSub").textContent = `Створено: ${new Date(user.createdAt).toLocaleString("uk-UA")}`;
+        $("#clientInfoBody").innerHTML = infoHtml;
+        $("#clientInfoBack").style.display = "flex";
+      } catch (e) {
+        toast(`Помилка: ${e.message}`);
+      }
+    }
+
+    $("#btnCloseClientDetail").addEventListener("click", ()=>{
+      $("#clientDetailPanel").style.display = "none";
+    });
+
+      // Init
+      $("#btnRefresh").addEventListener("click", async ()=>{
+        await renderUsers("client", "#clientsList");
+        await renderUsers("driver", "#driversList");
+        await renderUsers("laundry", "#workersList");
+        await loadLocations();
+        await loadAnalytics();
+        toast("✅ Оновлено");
+      });
+
+      $("#btnRefreshUsers").addEventListener("click", async ()=> {
+        await renderUsers("client", "#clientsList");
+        await renderUsers("driver", "#driversList");
+        await renderUsers("laundry", "#workersList");
+        toast("✅ Користувачей оновлено");
+      });
+      $("#btnRefreshClients").addEventListener("click", ()=> renderUsers("client", "#clientsList"));
+      $("#btnRefreshDrivers").addEventListener("click", ()=> renderUsers("driver", "#driversList"));
+      $("#btnRefreshWorkers").addEventListener("click", ()=> renderUsers("laundry", "#workersList"));
+      $("#btnRefreshLocations").addEventListener("click", ()=> loadLocations());
+      $("#btnShowOrdersForDate").addEventListener("click", ()=>{
+        const date = $("#orderDate").value;
+        if(!date) return toast("Виберіть дату");
+        loadOrdersForDate(date);
+      });
+      $("#orderStatus").addEventListener("change", ()=>{
+        const date = $("#orderDate").value;
+        if(date) loadOrdersForDate(date);
+      });
+
+
+      // Close modals by Escape
+      window.addEventListener("keydown", (e)=>{
+        if(e.key === "Escape"){
+          $("#userModalBack").style.display = "none";
+          $("#addressModalBack").style.display = "none";
+          $("#userCreatedBack").style.display = "none";
+        }
+      });
+
+      // Close modals by background click
+      $$(".modalBack").forEach(el=>{
+        el.addEventListener("click", (e)=>{
+          if(e.target === el) el.style.display = "none";
+        });
+      });
+
+      // Модаль результату створення користувача - додаткові слухачі
+      const createdBackEl = document.getElementById("userCreatedBack");
+      if(createdBackEl){
+        createdBackEl.addEventListener("click", (e)=>{
+          if(e.target === createdBackEl) createdBackEl.style.display = "none";
+        });
+      }
+
+      // Initialize after auth check
+      (async ()=>{
+        const today = new Date().toISOString().split("T")[0];
+        $("#orderDate").value = today;
+        
+        // Завантажити та показати всіх користувачів при старті
+        await renderUsers("client", "#clientsList").catch(()=>{});
+        await renderUsers("driver", "#driversList").catch(()=>{});
+        await renderUsers("laundry", "#workersList").catch(()=>{});
+        
+        await loadLocations().catch(()=>{});
+        await loadAnalytics().catch(()=>{});
+      })();
+    }
+
+    // --------- ROUTES MODAL ---------
+    const showCreateRunModal = (show) => {
+      const back = document.getElementById("createRunBack");
+      if (back) back.style.display = show ? "flex" : "none";
+    };
+
+    const fillRunDrivers = async () => {
+      try {
+        const drivers = await api("/api/admin/users/driver");
+        const sel = document.getElementById("runDriver");
+        if (!sel) return;
+        sel.innerHTML = ``;
+        (drivers || []).forEach((d) => {
+          sel.innerHTML += `<option value="${d.id}">${d.login || d.name}</option>`;
+        });
+      } catch (e) {
+        toast(`Помилка завантаження водіїв: ${e.message}`);
+      }
+    };
+
+    // Завантаження та фільтрація маршрутів (винесено на глобальний рівень для доступу)
+    let allRunsData = [];
+    
+    async function loadRoutes() {
+      try {
+        const r = await fetch("/api/laundry/runs", { credentials: "include" });
+        const rows = await r.json().catch(() => []);
+        allRunsData = Array.isArray(rows) ? rows : [];
+        
+        // Заповнити селект маршрутів
+        const sel = document.getElementById("filterRouteSelect");
+        if (sel) {
+          const currentVal = sel.value;
+          sel.innerHTML = '<option value="">Усі маршрути</option>';
+          allRunsData.forEach(run => {
+            const opt = document.createElement('option');
+            opt.value = run.id;
+            opt.textContent = `${run.title || 'Маршрут'} (${run.driverName || run.driverLogin || '—'})`;
+            sel.appendChild(opt);
+          });
+          if (currentVal) sel.value = currentVal;
+        }
+        
+        renderRoutesTable();
+      } catch (e) {
+        toast(`Помилка завантаження маршрутів: ${e.message}`);
+      }
+    }
+    
+    function renderRoutesTable() {
+      const tbody = document.getElementById("routesTableBody");
+      if (!tbody) return;
+      
+      const filterRunId = document.getElementById("filterRouteSelect")?.value || "";
+      const filterDate = document.getElementById("filterRouteDate")?.value || "";
+      const filterDriver = document.getElementById("filterRouteDriver")?.value || "";
+      
+      let filtered = [...allRunsData];
+      
+      if (filterRunId) {
+        filtered = filtered.filter(r => r.id === filterRunId);
+      }
+      if (filterDate) {
+        filtered = filtered.filter(r => r.runDate === filterDate);
+      }
+      if (filterDriver) {
+        filtered = filtered.filter(r => r.driverId === filterDriver);
+      }
+      
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="muted">Немає маршрутів по фільтру</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = filtered.map(r => {
+        const driverName = r.driverName || r.driverLogin || "—";
+        const status = r.status === "closed" ? "Закрита" : "Відкрита";
+        // TODO: підрахувати кількість заявок для цієї ходки
+        return `
+          <tr>
+            <td><b>${esc(r.title || 'Маршрут')}</b><div class="muted" style="font-size:11px">${esc(r.id.slice(0, 8))}</div></td>
+            <td>${esc(driverName)}</td>
+            <td>${esc(r.runDate || '—')}</td>
+            <td>${esc(status)}</td>
+            <td>
+              <button class="btn small primary" data-run-id="${r.id}" data-action="edit">⚙️ Змінити</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+      
+      // Додаємо обробник для кнопок змінити
+      tbody.querySelectorAll("[data-action='edit']").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const runId = btn.dataset.runId;
+          const run = allRunsData.find(r => r.id === runId);
+          if (!run) return;
+          
+          // Поки показуємо простий alert, пізніше можна додати модальне вікно для редагування
+          toast(`📝 Редагування маршруту: ${run.title || run.id.slice(0,8)}`);
+        });
+      });
+    }
+
+    const attachRoutesModalHandlers = () => {
+      const btnCreateRun = document.getElementById("btnCreateRun");
+      const btnRefreshRoutes = document.getElementById("btnRefreshRoutes");
+      const btnFilterRoutes = document.getElementById("btnFilterRoutes");
+      const btnClearRouteFilter = document.getElementById("btnClearRouteFilter");
+      const back = document.getElementById("createRunBack");
+
+      if (btnCreateRun) {
+        btnCreateRun.addEventListener("click", async () => {
+          await fillRunDrivers();
+          showCreateRunModal(true);
+        });
+      }
+
+      document.getElementById("createRunClose")?.addEventListener("click", () => showCreateRunModal(false));
+      document.getElementById("createRunCancel")?.addEventListener("click", () => showCreateRunModal(false));
+      back?.addEventListener("click", (e) => {
+        if (e.target === back) showCreateRunModal(false);
+      });
+
+      document.getElementById("createRunSave")?.addEventListener("click", async () => {
+        const title = (document.getElementById("runTitle")?.value || "").trim();
+        const sel = document.getElementById("runDriver");
+        const selected = sel ? Array.from(sel.selectedOptions).map(o => o.value).filter(Boolean) : [];
+
+        if (!title || !selected.length) {
+          toast("❌ Заповни назву та обери хоча б одного водія");
+          return;
+        }
+
+        const today = new Date().toISOString().split("T")[0];
+        let created = 0;
+        for (const driverId of selected) {
+          try {
+            const r = await fetch("/api/laundry/runs", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({ driverId, runNo: 1, runDate: today, title }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(j.error || "Помилка створення ходки");
+            created += 1;
+          } catch (e) {
+            toast(e.message || "Помилка створення ходки");
+            break;
+          }
+        }
+
+        if (created) toast(`✅ Створено маршрутів: ${created}`);
+        document.getElementById("createRunForm")?.reset();
+        showCreateRunModal(false);
+        await loadRoutes();
+      });
+      
+      btnRefreshRoutes?.addEventListener("click", () => loadRoutes());
+      btnFilterRoutes?.addEventListener("click", () => renderRoutesTable());
+      btnClearRouteFilter?.addEventListener("click", () => {
+        const d = document.getElementById("filterRouteDate");
+        const drv = document.getElementById("filterRouteDriver");
+        const run = document.getElementById("filterRouteSelect");
+        if (d) d.value = "";
+        if (drv) drv.value = "";
+        if (run) run.value = "";
+        renderRoutesTable();
+      });
+    };
+
+    // Підв'язуємо обробники після завантаження DOM
+    attachRoutesModalHandlers();
+
+    // ------- Route modal handlers -------
+    window.openRouteModal = function(addressId, label){
+      try{
+        const back = document.getElementById("routeModalBack");
+        const title = document.getElementById("routeTitle");
+        const sub = document.getElementById("routeSub");
+        const idInput = document.getElementById("routeAddressId");
+        const body = document.getElementById("routeBody");
+        if(!back || !title || !sub || !idInput || !body) return;
+
+        idInput.value = addressId;
+        title.textContent = "Маршрут точки";
+        sub.textContent = `Прив’язка для: ${label || addressId}`;
+        body.innerHTML = `<div class="muted">Налаштування маршруту в розробці. Тут зʼявиться вибір доступних маршрутів і закріплення.</div>`;
+        back.style.display = "flex";
+      }catch(e){ toast(e.message || "Помилка відкриття модалю маршруту"); }
+    }
+
+    const routeBack = document.getElementById("routeModalBack");
+    const routeClose = document.getElementById("routeClose");
+    const routeCancel = document.getElementById("routeCancel");
+    const routeSave = document.getElementById("routeSave");
+    function closeRoute(){ if(routeBack) routeBack.style.display = "none"; }
+    routeClose?.addEventListener("click", closeRoute);
+    routeCancel?.addEventListener("click", closeRoute);
+    routeBack?.addEventListener("click", (e)=>{ if(e.target === routeBack) closeRoute(); });
+    routeSave?.addEventListener("click", ()=>{ toast("✅ Збережено (плейсхолдер)"); closeRoute(); });
+
+    // ===== Initialize on page load =====
+    (async ()=>{
+      // Load routes on initial page load if routes tab is active
+      const activeTab = $$(".tab.active")[0];
+      if (activeTab?.dataset.tab === "tab-routes") {
+        await loadRoutes().catch(()=>{});
+      }
+    })();
+  </script>
+</body>
+</html>
